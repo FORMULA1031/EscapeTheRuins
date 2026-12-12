@@ -28,15 +28,17 @@ body.ttl .h,body.ttl #mm{display:none}
 body.ttl #ov{background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 38%,rgba(0,0,0,.78) 100%);justify-content:flex-end;padding-bottom:6vh}
 #ov h1{color:var(--red);font-size:clamp(34px,8vw,78px);font-weight:normal;margin:0 0 8px;letter-spacing:4px;text-shadow:4px 4px 0 #000,0 0 22px #5a0000}
 body.ttl #ov h1{position:absolute;top:11vh;left:0;right:0}
-#sub{display:none;position:absolute;top:calc(11vh + clamp(48px,10.5vw,104px));left:0;right:0;font-size:18px;color:#cfc8b8;text-shadow:2px 2px 0 #000;letter-spacing:3px}
 #ov p{margin:6px;font-size:15px;max-width:640px;text-shadow:2px 2px 0 #000}
 #ov button{display:block;margin:8px auto;min-width:270px;background:rgba(6,6,16,.86);color:var(--fg);border:2px solid var(--line);box-shadow:inset 0 0 0 2px #000,3px 3px 0 #000;padding:10px 22px;font:inherit;font-size:19px;letter-spacing:1px;cursor:pointer;border-radius:0}
 #ov button:hover,#ov button:focus-visible{color:#fff;border-color:#ff5a48;outline:none}
 #ov button:hover::before,#ov button:focus-visible::before{content:'▶ ';color:#ff5a48}
 #ov input{font:inherit;font-size:17px;padding:8px;background:#050508;color:#eee;border:2px solid var(--line);border-radius:0;text-align:center}
-#howto{max-width:660px;background:rgba(4,4,14,.92);border:2px solid var(--line);box-shadow:inset 0 0 0 2px #000,3px 3px 0 #000;padding:12px 16px;text-align:left}
+#howto{max-height:78vh;overflow:auto;max-width:660px;background:rgba(4,4,14,.92);border:2px solid var(--line);box-shadow:inset 0 0 0 2px #000,3px 3px 0 #000;padding:12px 16px;text-align:left}
 #howto p{max-width:none}
 #howto b{color:#ff5a48;font-weight:normal}
+#ver{position:fixed;left:0;right:0;bottom:10px;text-align:center;font-size:14px;color:#9a96a4;text-shadow:2px 2px 0 #000;letter-spacing:2px;pointer-events:none;display:none;z-index:5}
+body.ttl #ver{display:block}
+body.ttl.how #ov h1{display:none}body.ttl.how #ov{justify-content:center;padding-bottom:16px}
 </style>
 </head>
 <body>
@@ -48,7 +50,7 @@ body.ttl #ov h1{position:absolute;top:11vh;left:0;right:0}
 <div class="h" id="msg"></div><div class="h" id="el" style="left:8px;top:50%;font-size:34px;opacity:0">◀</div><div class="h" id="er" style="right:8px;top:50%;font-size:34px;opacity:0">▶</div><div class="h" id="lk" style="bottom:58px;left:50%;transform:translateX(-50%);font-size:13px;opacity:.8"></div>
 <div class="h" id="kh"><b>操作</b><br>WASD 移動 / Shift ダッシュ<br>マウス・矢印キー 視点<br>ホイール・Q 武器切替<br>右クリック長押し 構え<br>左クリック・Space 攻撃<br>F ライト / Esc メニュー</div><div class="h" id="ar"><div id="arr">▲</div><div id="dst"></div></div>
 <div id="bl" style="position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(90,0,0,0) 25%,rgba(120,0,0,.92) 100%)"></div>
-<div id="ov"><h1>EscapeTheRuins</h1><div id="sub">― 嵐の夜の廃墟からの脱出 ―</div>
+<div id="ov"><h1>EscapeTheRuins</h1>
 <p id="ot"></p>
 <div id="cd" style="display:none"><p>2人プレイ用ルームコード(2人とも同じ文字を入力)<br><input id="code" placeholder="例: ruins1"></p></div>
 <div id="mb"><button id="b1">1人でプレイ</button><button id="b2">2人で協力プレイ(オンライン)</button><button id="b3">あそびかた</button></div>
@@ -62,6 +64,7 @@ body.ttl #ov h1{position:absolute;top:11vh;left:0;right:0}
 <p><b>二人で挑むなら</b><br>同じ合言葉(ルームコード)を決め、「2人で協力プレイ」を選べ。はぐれた相棒の居場所は分からない。倒れた相棒のそばで5秒、手を貸せば再び立ち上がらせられる。</p>
 <button id="b4">もどる</button></div>
 </div>
+<div id="ver"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 addEventListener('error',e=>{const m=document.getElementById('msg');m.style.opacity=1;m.textContent='エラー: '+e.message});
@@ -69,6 +72,7 @@ addEventListener('error',e=>{const m=document.getElementById('msg');m.style.opac
 const SNAP='vec2 ps1g=vec2(256.,192.);gl_Position.xy=floor(gl_Position.xy/gl_Position.w*ps1g+.5)/ps1g*gl_Position.w;';
 const DITH='{float q=(mod(gl_FragCoord.x,2.)+mod(gl_FragCoord.y,2.)*2.)/4.-.375;gl_FragColor.rgb=floor(gl_FragColor.rgb*20.+.5+q)/20.;}';
 for(const k of ['MeshLambertMaterial','MeshBasicMaterial']){const O=THREE[k];THREE[k]=class extends O{constructor(p){super(p);this.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n'+SNAP);sh.fragmentShader=sh.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\n'+DITH)}}}}
+const VERSION='1.0.0';
 const $=i=>document.getElementById(i),NAMES={F:'ガソリン',B:'バッテリー',K:'カギ'},COL={F:0xff4433,B:0xffee33,K:0xffbb22};
 // building grid: C=corridor, R=room cell. 2 floors
 const PAT='CRRCRRCRRCRRC',N=13,NN=N*N,T=.3,WH=3.6,FH=3.8,keys={};
@@ -618,11 +622,11 @@ document.addEventListener('pointerlockchange',()=>{const was=locked;locked=docum
 function lock(){try{const r=$('cv').requestPointerLock();if(r&&r.catch)r.catch(()=>{})}catch(e){}}
 function go(m){if(started)return;if(m===2&&!HAS_RT&&!$('code').value.trim()){$('ot').textContent='ルームコードを入力してください';return}
   mode=m;respawn(0);started=true;showOv('');audio();if(!rainOn){rainOn=1;rainSnd()}if(m===2)connect();lock();pres()}
-$('b1').onclick=e=>{e.stopPropagation();go(1)};$('b3').onclick=e=>{e.stopPropagation();$('mb').style.display='none';$('cd').style.display='none';$('howto').style.display='block'};$('b4').onclick=e=>{e.stopPropagation();showOv('title')};$('b2').onclick=e=>{e.stopPropagation();go(2)};
+$('b1').onclick=e=>{e.stopPropagation();go(1)};$('b3').onclick=e=>{e.stopPropagation();document.body.classList.add('how');$('mb').style.display='none';$('cd').style.display='none';$('howto').style.display='block'};$('b4').onclick=e=>{e.stopPropagation();showOv('title')};$('b2').onclick=e=>{e.stopPropagation();go(2)};
 $('ov').addEventListener('click',()=>{if(started&&!ovMode&&!(W&&W.over))lock()});
 $('cv').addEventListener('click',()=>{if(started&&!locked)lock()});
 const HAS_RT=!!(window.claude&&claude.use);let ovMode='title',rainOn=0;
-function showOv(m){ovMode=m;const o=$('ov');o.style.display=m?'flex':'none';$('mb').style.display=m==='title'?'block':'none';$('cd').style.display=(m==='title'&&!HAS_RT)?'block':'none';$('gb').style.display=m==='over'?'block':'none';$('pmb').style.display=m==='menu'?'block':'none';document.body.classList.toggle('ttl',m==='title');$('sub').style.display=m==='title'?'block':'none';$('howto').style.display='none';TD=false;
+function showOv(m){ovMode=m;const o=$('ov');o.style.display=m?'flex':'none';$('mb').style.display=m==='title'?'block':'none';$('cd').style.display=(m==='title'&&!HAS_RT)?'block':'none';$('gb').style.display=m==='over'?'block':'none';$('pmb').style.display=m==='menu'?'block':'none';document.body.classList.toggle('ttl',m==='title');document.body.classList.remove('how');$('howto').style.display='none';TD=false;
   const h=o.querySelector('h1');
   if(m==='over'){const can=mode===1||isHost;h.textContent=W.over===2?'ESCAPED':'YOU ARE DEAD';$('ot').textContent=W.over===2?'エンジンが唸りを上げる。車は嵐の夜道を走り去った――':can?'廃墟の闇が、またひとつ命を飲み込んだ。':'廃墟の闇が、またひとつ命を飲み込んだ。(ホストの再開を待っています)';$('g1').disabled=!can;$('g1').style.opacity=can?1:.4}
   else if(m==='title'){h.textContent='EscapeTheRuins';$('ot').textContent=''}
@@ -661,6 +665,7 @@ function p2p(code){return new Promise(resolve=>{
   pr=new Peer(base);pr.on('open',id=>{myId=id;fin(api)});pr.on('connection',hook);
   pr.on('error',err=>{if(err&&err.type==='unavailable-id'&&!done){pr=new Peer();pr.on('connection',hook);pr.on('open',id=>{myId=id;hook(pr.connect(base,{reliable:true}));fin(api)});pr.on('error',()=>fin(null))}else if(!done)fin(null)});
   setTimeout(()=>fin(null),12000)})}
+$('ver').textContent='Ver '+VERSION;
 newWorld(Math.floor(Math.random()*1e9));respawn(0);showOv('title');
 async function connect(){
   try{if(HAS_RT)room=await claude.use('room')}catch(e){}
