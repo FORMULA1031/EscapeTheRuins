@@ -79,8 +79,8 @@ addEventListener('error',e=>{const m=document.getElementById('msg');m.style.opac
 const SNAP='vec2 ps1g=vec2(256.,192.);gl_Position.xy=floor(gl_Position.xy/gl_Position.w*ps1g+.5)/ps1g*gl_Position.w;';
 const DITH='{float q=(mod(gl_FragCoord.x,2.)+mod(gl_FragCoord.y,2.)*2.)/4.-.375;gl_FragColor.rgb=floor(gl_FragColor.rgb*20.+.5+q)/20.;}';
 for(const k of ['MeshLambertMaterial','MeshBasicMaterial']){const O=THREE[k];THREE[k]=class extends O{constructor(p){super(p);this.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n'+SNAP);sh.fragmentShader=sh.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\n'+DITH)}}}}
-const VERSION='1.3.1';
-const DIFFS={easy:{n:'イージー',zc:18,dmg:8,bd:30,sp:2.7,am:15,pk:14,wp:[25,40]},normal:{n:'ノーマル',zc:24,dmg:10,bd:40,sp:3,am:12,pk:12,wp:[16,30]},hard:{n:'ハード',zc:34,dmg:15,bd:55,sp:3.5,am:8,pk:8,wp:[9,18]}};
+const VERSION='1.4.0';
+const DIFFS={easy:{n:'イージー',zc:14,dmg:7,bd:25,sp:2.6,am:16,pk:14,wp:[30,45]},normal:{n:'ノーマル',zc:20,dmg:9,bd:35,sp:2.9,am:13,pk:12,wp:[20,34]},hard:{n:'ハード',zc:28,dmg:13,bd:50,sp:3.3,am:9,pk:9,wp:[12,22]}};
 let DIFF='normal';const DF=()=>DIFFS[DIFF]||DIFFS.normal;
 const $=i=>document.getElementById(i),NAMES={F:'ガソリン',B:'バッテリー',K:'カギ'},COL={F:0xff4433,B:0xffee33,K:0xffbb22};
 // building grid: C=corridor, R=room cell. 2 floors
@@ -103,7 +103,7 @@ const say=t=>{$('msg').textContent=t;mt=3.5};
 // ---- world generation
 function build(seed){
   const rnd=rng(seed),r=(a,b)=>a+rnd()*(b-a),ri=(a,b)=>Math.floor(r(a,b+1)),pick=a=>a[Math.floor(rnd()*a.length)];
-  XS=[0];PAT.split('').forEach((ch,i)=>XS.push(XS[i]+(ch==='C'?(i===6?r(5,7.5):r(3.4,4.4)):r(7,10))));MAP=XS[N];
+  XS=[0];PAT.split('').forEach((ch,i)=>XS.push(XS[i]+(ch==='C'?(i===6?r(4.5,6):r(3.2,4)):r(6,8))));MAP=XS[N];
   const blocks=[];for(let i=0;i<16;i++)blocks.push([i>>2,i&3]);blocks.sort(()=>rnd()-.5);const courts=blocks.slice(0,ri(1,3));
   const isCourt=(bi,bj)=>courts.some(q=>q[0]===bi&&q[1]===bj),cellCourt=(a,b)=>a%3!==0&&b%3!==0&&isCourt((a-1)/3|0,(b-1)/3|0);
   const cand=[];for(let a=1;a<N-1;a++)for(const b of[0,3,6,9,12])if(a%3!==0&&!(b>0&&cellCourt(a,b-1))&&!(b<N-1&&cellCourt(a,b+1)))cand.push({r:a,c:b});
@@ -154,10 +154,10 @@ function build(seed){
   const F=cc(...pickRoom(1,0,6,7,12)),Bt=cc(...pickRoom(0,7,12,7,12)),K=cc(...pickRoom(1,7,12,0,5));
   w.items=[{id:w.nid++,t:'F',x:F.x,y:F.y,f:1},{id:w.nid++,t:'B',x:Bt.x,y:Bt.y,f:0},{id:w.nid++,t:'K',x:K.x,y:K.y,f:1}];
   w.boss={x:K.x+1.8,y:K.y,f:1,dx:0,dy:0,wt:0};
-  const cellPos=f=>{let a,b;do{a=ri(0,N-1);b=ri(0,N-1)}while(ids[f][a][b]===-2||isStair(a*N+b));const o=ids[f][a][b]>=0?2.5:.8,c=cc(a,b);return{x:c.x+r(-o,o),y:c.y+r(-o,o),f}};
+  const cellPos=f=>{let a,b;do{a=ri(0,N-1);b=ri(0,N-1)}while(ids[f][a][b]===-2||isStair(a*N+b));const o=ids[f][a][b]>=0?1.8:.6,c=cc(a,b);return{x:c.x+r(-o,o),y:c.y+r(-o,o),f}};
   for(let i=0;i<DF().pk;i++){const p=cellPos(i%2);w.ammo.push({id:w.nid++,x:p.x,y:p.y,f:p.f})}
   const away=(x,y,f,m)=>[...w.items,...w.ammo,w.boss].every(o=>o.f!==f||Math.hypot(o.x-x,o.y-y)>m);
-  for(let i=0;i<34;i++){const f=i%2,[a,b]=pick(rcs[f]),c=cc(a,b),x=c.x+(rnd()<.5?-1:1)*r(2.4,3.2),y=c.y+(rnd()<.5?-1:1)*r(2.4,3.2);
+  for(let i=0;i<30;i++){const f=i%2,[a,b]=pick(rcs[f]),c=cc(a,b),hw=(XS[b+1]-XS[b])/2,hh=(XS[a+1]-XS[a])/2,x=c.x+(rnd()<.5?-1:1)*r(hw*.45,hw-1.1),y=c.y+(rnd()<.5?-1:1)*r(hh*.45,hh-1.1);
     if(away(x,y,f,2.6))w.walls.push({x0:x-.7,x1:x+.7,y0:y-.7,y1:y+.7,h:1.2,c:1,f})}
   // radios sit on a small table near the wall of a room (2 per floor, far apart)
   w.radios=[];for(let f=0;f<2;f++){const cs=rcs[f].slice().sort(()=>rnd()-.5),got=[];
@@ -347,7 +347,7 @@ function player(top,key,o){o=o||{};const hc=o.hair||0x24170c,sk=0xc99a78,g=human
   g.add(at(sc(LT('vest',[[.17,0],[.174,.12],[.2,.24],[.208,.3],[.2,.34]],matT(cloth('vest',0x2b3026,{pockets:1})),12),1.04,1,.68),0,1.12,0));
   g.add(at(B(.06,.15,.1,0x111111),.17,.8,0),at(B(.035,.035,.1,0x111111),-.15,1.42,-.15));
   mergeGroup(g,'p'+key);
-  const gun=new THREE.Group();gun.add(at(B(.04,.1,.055,0x1a1a1a),0,1.31,-.535),at(B(.042,.05,.21,0x222222),0,1.385,-.58),at(B(.012,.012,.02,0x111111),0,1.4,-.69));g.add(gun);u.gun=gun;
+  const gun=new THREE.Group();gun.add(at(B(.04,.1,.055,0x1a1a1a),.02,1.325,-.565),at(B(.042,.05,.21,0x222222),.02,1.4,-.61),at(B(.012,.012,.02,0x111111),.02,1.415,-.72));g.add(gun);u.gun=gun;
   const kf=new THREE.Group();kf.add(at(B(.03,.09,.035,0x1a1410),0,-.355,-.01),at(B(.05,.012,.05,0x555555),0,-.402,-.01),at(B(.01,.2,.042,0xc8ccd0,0x303030),0,-.5,-.012));kf.visible=false;u.armR.userData.e.add(kf);u.kf=kf;u.armR.rotation.order='YXZ';return g}
 function zombie(i){const v=i%4,sk=[0x8f9a86,0x9c9a8c,0x7f8c80,0xa3a092][v],hc=[0x1a1a1a,0x3a3028,0x555048,0x222018][v];
   const g=human({skin:sk,top:cloth('zt'+v,[0x4e4234,0x34404c,0x4a3434,0x56523e][v],{blood:3+v%2,tear:sk,dirt:1,g:30}),low:cloth('zl'+v,[0x2a2a30,0x3a3228,0x25303a,0x30302a][v],{dirt:1,blood:1,g:30}),
@@ -446,7 +446,7 @@ function shoot(){
   const s0=(1-aim)*.04,yw=P.yaw+(Math.random()-.5)*2*s0,pt=P.pit+(Math.random()-.5)*2*s0,fx=-Math.sin(yw),fy=-Math.cos(yw),ox=P.x+Math.cos(P.yaw)*camOff,oy=P.y-Math.sin(P.yaw)*camOff;
   const rel=o=>{const dx=o.x-ox,dy=o.y-oy;return[dx*fx+dy*fy,Math.abs(dx*fy-dy*fx)]};
   const he=hOf(P)+1.6,sl=Math.tan(pt),hy=t=>he+sl*t,tt=performance.now()/1000;
-  let bt=wallDist(ox,oy,fx,fy,45,P.f),hit=null,bh=false,dmg=1;
+  let bt=wallDist(ox,oy,fx,fy,70,P.f),hit=null,bh=false,dmg=1;
   for(let i=0;i<W.zs.length;i++){const z=W.zs[i];if(z.hp<=0||(z.f||0)!==P.f)continue;const hz=hOf(z),th=Math.atan2(P.x-z.x,P.y-z.y)+Math.PI,sw=-(sway(i,tt)*1.76+(.12+sway(i,tt)*1.5)*.16),[t2,p2]=rel({x:z.x+Math.cos(th)*sw,y:z.y-Math.sin(th)*sw}),[t,p]=rel(z);
     if(t2>0&&t2<bt&&p2<.22&&hy(t2)>hz+1.42&&hy(t2)<hz+1.86){bt=t2;hit=i;dmg=3}
     else if(t>0&&t<bt&&p<.5&&hy(t)>hz&&hy(t)<hz+1.5){bt=t;hit=i;dmg=1}}
@@ -570,7 +570,7 @@ const L=(a,b,k)=>a+(b-a)*k;
 function mesh(m,x,z,y,k){if(Math.hypot(m.position.x-x,m.position.z-z)>6)k=1;m.position.x=L(m.position.x,x,k);m.position.z=L(m.position.z,z,k);m.position.y=y}
 // knife: arm straight out front, blade swept horizontally from right to left
 function poseArms(u,knf,am,kt){if(!u.kf)return;const eR=u.armR.userData.e,eL=u.armL.userData.e;u.gun.visible=!knf;u.kf.visible=knf;
-  if(!knf){u.armL.rotation.set(1.1,0,.45);u.armR.rotation.set(1.1,0,-.45);eL.rotation.x=eR.rotation.x=.45;return}
+  if(!knf){u.armL.rotation.set(1.15,0,.36);eL.rotation.x=.3;u.armR.rotation.set(1.3,0,-.36);eR.rotation.x=.15;return}
   if(kt>0){const ph=1-kt/.28,ea=ph*ph*(3-2*ph),sn=Math.sin(ph*Math.PI);u.armR.rotation.set(1.35+.15*sn,-1.3+2.4*ea,0);eR.rotation.x=.35-.25*sn;u.armL.rotation.set(1.1,0,.55);eL.rotation.x=1.1;return}
   u.armR.rotation.set(.2+.75*am,0,-.1+.12*am);eR.rotation.x=.55+.35*am;u.armL.rotation.set(.15+1*am,0,.1+.45*am);eL.rotation.x=.3+.95*am}
 const slashPose=u=>poseArms(u,false,0,0);
