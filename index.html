@@ -410,9 +410,9 @@ function shoot(){
   if(bh)say('ボスには銃が効かない! 逃げろ!');
   trc.visible=true;tracer=.05;trc.scale.z=bt;trc.position.set(ox+fx*bt/2,he-.25,oy+fy*bt/2);trc.rotation.y=yw;
 }
-function knife(){P.kcd=.75;P.kn=.28;swish();const fx=-Math.sin(P.yaw),fy=-Math.cos(P.yaw);let best=-1,bd=1.4;
-  for(let i=0;i<W.zs.length;i++){const z=W.zs[i];if(z.hp<=0||!near(P,z,1.4))continue;const dx=z.x-P.x,dy=z.y-P.y,d=Math.hypot(dx,dy);if(d>.3&&(dx*fx+dy*fy)/d<.55)continue;if(d<bd){bd=d;best=i}}
-  if(best>=0){const z=W.zs[best];const dm=Math.random()<.3?2:1;z.hp-=dm;if(isHost)z.stun=.6;else queue('z',[best,dm,1]);say(z.hp<=0?'ナイフで仕留めた!':dm>1?'急所を切り裂いた!':'ナイフで切りつけた')}
+function knife(){P.kcd=.75;P.kn=.28;swish();const fx=-Math.sin(P.yaw),fy=-Math.cos(P.yaw);let best=-1,bd=1.6;
+  for(let i=0;i<W.zs.length;i++){const z=W.zs[i];if(z.hp<=0||!near(P,z,1.6))continue;const dx=z.x-P.x,dy=z.y-P.y,d=Math.hypot(dx,dy);if(d>.3&&(dx*fx+dy*fy)/d<.5)continue;if(d<bd){bd=d;best=i}}
+  if(best>=0){const z=W.zs[best];const dm=Math.random()<.4?2:1;z.hp-=dm;if(isHost)z.stun=.6;else queue('z',[best,dm,1])}
   else if(near(P,W.boss,1.8))say('ナイフも効かない! 逃げろ!')}
 function handle(v){const a=v[2];
   if(v[1]==='i'||v[1]==='m'){const L=v[1]==='i'?W.items:W.ammo,k=L.findIndex(x=>x.id===a);if(k>=0)L.splice(k,1)}
