@@ -58,7 +58,7 @@ body.ttl #ov h1{position:absolute;top:11vh;left:0;right:0}
 <p>――嵐の夜だった。森を抜ける峠道で、車のエンジンが不意に息絶えた。助けを求めて雨の中を歩き、たどり着いたのは二階建ての古い廃墟だけだった。</p>
 <p>壁の向こうから、人のものとは思えない呻き声が聞こえる。だが車を動かすには<b>ガソリン</b>、<b>バッテリー</b>、そして<b>車のカギ</b>が要る。どれもこの建物のどこかにあるはずだ。三つを揃え、一階の非常口――緑のランプが灯る扉――を抜けて、外の道路に停めた車まで運べ。</p>
 <p>弾はわずかしかない。そして、黒いフードを被った真っ赤な顔の女……あれには銃もナイフも通じない。姿を見たら、ただ逃げろ。この建物は、訪れるたびにその姿を変える。</p>
-<p><b>心得</b><br>WASD 歩く / Shift 走る / マウス・矢印キー 見回す(画面をクリックでマウスを固定)<br>マウスホイール・Q 銃とナイフの持ち替え<br>右クリック長押し 構える / 左クリック・Space 撃つ・切りつける(ナイフは構えてから)<br>F 懐中電灯 / Esc メニュー</p>
+<p><b>心得</b><br>WASD 歩く / Shift 走る / マウス・矢印キー 見回す(画面をクリックでマウスを固定)<br>マウスホイール・Q 銃とナイフの持ち替え<br>右クリック長押し 構える / 左クリック・Space 撃つ・切りつける<br>F 懐中電灯 / Esc メニュー</p>
 <p><b>二人で挑むなら</b><br>同じ合言葉(ルームコード)を決め、「2人で協力プレイ」を選べ。はぐれた相棒の居場所は分からない。倒れた相棒のそばで5秒、手を貸せば再び立ち上がらせられる。</p>
 <button id="b4">もどる</button></div>
 </div>
@@ -308,7 +308,7 @@ function player(top,key){const sk=0xc99a78,g=human({skin:sk,top:cloth(key+'t',to
   g.add(at(B(.06,.15,.1,0x111111),.17,.8,0),at(B(.035,.035,.1,0x111111),-.15,1.42,-.15));
   mergeGroup(g,'p'+key);
   const gun=new THREE.Group();gun.add(at(B(.045,.1,.06,0x1a1a1a),0,1.22,-.5),at(B(.04,.045,.2,0x222222),0,1.28,-.56));g.add(gun);u.gun=gun;
-  const kf=at(B(.045,.24,.012,0xc8ccd0,0x303030),0,-.47,-.01);kf.visible=false;u.armR.userData.e.add(kf);u.kf=kf;u.armR.rotation.order='YXZ';return g}
+  const kf=new THREE.Group();kf.add(at(B(.03,.09,.035,0x1a1410),0,-.355,-.01),at(B(.05,.012,.05,0x555555),0,-.402,-.01),at(B(.01,.2,.042,0xc8ccd0,0x303030),0,-.5,-.012));kf.visible=false;u.armR.userData.e.add(kf);u.kf=kf;u.armR.rotation.order='YXZ';return g}
 function zombie(i){const v=i%4,sk=[0x8f9a86,0x9c9a8c,0x7f8c80,0xa3a092][v],hc=[0x1a1a1a,0x3a3028,0x555048,0x222018][v];
   const g=human({skin:sk,top:cloth('zt'+v,[0x4e4234,0x34404c,0x4a3434,0x56523e][v],{blood:3+v%2,tear:sk,dirt:1,g:30}),low:cloth('zl'+v,[0x2a2a30,0x3a3228,0x25303a,0x30302a][v],{dirt:1,blood:1,g:30}),
     fore:sk,face:faceTex('zf'+v,{kind:'zombie',skin:sk,hair:hc}),hairTex:hairT(hc,1),shoe:0x1a1410}),u=g.userData;
@@ -446,6 +446,10 @@ function sim(dt){
   const ms=W.maps||[];
   for(const z of W.zs)if(z.hp>0){if(z.stun>0){z.stun-=dt;continue}act(z,3.2,5,.45,ms,dt)}
   act(W.boss,3.2,9,.8,ms,dt);bossWarp(dt,ms);
+  const zs=W.zs,al2=alive();
+  for(let a=0;a<zs.length;a++){const A=zs[a];if(A.hp<=0)continue;for(let b=a+1;b<zs.length;b++){const Z=zs[b];if(Z.hp<=0||(Z.f||0)!==(A.f||0))continue;const dx=Z.x-A.x,dy=Z.y-A.y,d=Math.hypot(dx,dy);
+    if(d<.85){const nx=d>1e-4?dx/d:1,ny=d>1e-4?dy/d:0,o=(.85-d)/2;A.x-=nx*o;A.y-=ny*o;Z.x+=nx*o;Z.y+=ny*o}}}
+  for(const A of[...zs,W.boss]){if(A.hp<=0)continue;const r=A===W.boss?1:.75;for(const p of al2){if((A.f||0)!==(p.f||0))continue;const dx=A.x-p.x,dy=A.y-p.y,d=Math.hypot(dx,dy);if(d<r){const nx=d>1e-4?dx/d:1,ny=d>1e-4?dy/d:0;A.x=p.x+nx*r;A.y=p.y+ny*r}}push(A,A===W.boss?.8:.45)}
   if(W.dep.F&&W.dep.B&&W.dep.K)W.over=2;else if(!alive().length)W.over=1;
 }
 function net(){
@@ -491,7 +495,7 @@ function tick(dt){
     const run=(keys.ShiftLeft||keys.ShiftRight)&&(f||s)&&!P.ex&&P.st>0&&aim<.3,sv=run?7.5:(aim>.5?2.3:4.5);
     if(f||s){const l=Math.hypot(f,s),sy=Math.sin(P.yaw),cy=Math.cos(P.yaw);P.x+=((-sy*f+cy*s)/l)*sv*dt;P.y+=((-cy*f-sy*s)/l)*sv*dt;push(P,.4)}
     P.st=run?P.st-28*dt:Math.min(100,P.st+((f||s)?12:20)*dt);if(P.st<=0){P.st=0;P.ex=1}if(P.ex&&P.st>=30)P.ex=0;
-    if(keys.Space||keys.Mouse){if(P.wp!==1){if(P.cd<=0)shoot()}else if(aim>.5){if((P.kcd||0)<=0)knife()}else if((P.hintT||0)<=0){P.hintT=2.5;say('右クリック長押しでナイフを構えてから左クリック')}}
+    if(keys.Space||keys.Mouse){if(P.wp!==1){if(P.cd<=0)shoot()}else if((P.kcd||0)<=0)knife()}
     for(let i=W.items.length-1;i>=0;i--){const t=W.items[i];if(near(P,t,1.4)){W.items.splice(i,1);P.it.push(t.t);if(!isHost){pend.add(t.id);queue('i',t.id)}say(NAMES[t.t]+'を手に入れた! 車へ運べ')}}
     for(let i=W.ammo.length-1;i>=0;i--){const t=W.ammo[i];if(near(P,t,1.4)){W.ammo.splice(i,1);P.am+=3;if(!isHost){pend.add(t.id);queue('m',t.id)}say('弾を拾った')}}
     if(P.f===0&&Math.hypot(P.x-car.x,P.y-car.y)<4&&P.it.length){const s2=P.it.join('');for(const c of s2)W.dep[c]=1;if(!isHost)queue('d',s2);say(s2.split('').map(c=>NAMES[c]).join('・')+'を車に取り付けた');P.it=[]}
@@ -512,8 +516,8 @@ function mesh(m,x,z,y,k){if(Math.hypot(m.position.x-x,m.position.z-z)>6)k=1;m.po
 // knife: arm straight out front, blade swept horizontally from right to left
 function poseArms(u,knf,am,kt){if(!u.kf)return;const eR=u.armR.userData.e,eL=u.armL.userData.e;u.gun.visible=!knf;u.kf.visible=knf;
   if(!knf){u.armL.rotation.set(1.1,0,.45);u.armR.rotation.set(1.1,0,-.45);eL.rotation.x=eR.rotation.x=.45;return}
-  if(kt>0){const ph=1-kt/.28,ea=ph*ph*(3-2*ph);u.armR.rotation.set(1.45,-1.15+2.1*ea,0);eR.rotation.x=.1;u.armL.rotation.set(.5,0,.35);eL.rotation.x=.6;return}
-  u.armR.rotation.set(.25+1.05*am,0,-.12-.05*am);eR.rotation.x=.35-.15*am;u.armL.rotation.set(.12+.5*am,0,.12+.2*am);eL.rotation.x=.25+.4*am}
+  if(kt>0){const ph=1-kt/.28,ea=ph*ph*(3-2*ph),sn=Math.sin(ph*Math.PI);u.armR.rotation.set(1.35+.15*sn,-1.3+2.4*ea,0);eR.rotation.x=.35-.25*sn;u.armL.rotation.set(1.1,0,.55);eL.rotation.x=1.1;return}
+  u.armR.rotation.set(.2+.75*am,0,-.1+.12*am);eR.rotation.x=.55+.35*am;u.armL.rotation.set(.15+1*am,0,.1+.45*am);eL.rotation.x=.3+.95*am}
 const slashPose=u=>poseArms(u,false,0,0);
 // bitten-to-death: attacker locks on in front of the player and goes for the neck
 function grabPose(m,hd,tall){const ph=1-P.dy/2.8,fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),r=tall?.75:.5,sink=tall?0:-.3*Math.max(0,Math.min(1,(ph-.35)/.3));m.visible=true;
@@ -569,8 +573,8 @@ function render(dt){
   const t=performance.now()/1000;
   camUpdate(dt);updRain(dt);lightning(dt,t);sp.intensity=lightOn?3.6:0;fl.intensity=flash>0?5:0;flash-=dt;tracer-=dt;if(tracer<=0)trc.visible=false;
   const k=Math.min(1,dt*10);
-  W.zs.forEach((z,i)=>{const m=zm[i];if(!m)return;m.visible=z.hp>0&&Math.hypot(z.x-P.x,z.y-P.y)<45&&((z.f||0)===P.f||z.y>MAP||!!stairAt(z.x,z.y)||!!stairAt(P.x,P.y));if(!m.visible)return;mesh(m,z.x,z.y,hOf(z),k);m.rotation.y=Math.atan2(P.x-z.x,P.y-z.y)+Math.PI;const hd=m.userData.h,a=sway(i,t);hd.rotation.z=.12+a*1.5;hd.rotation.x=.22+Math.sin(t*1.7+i)*.05;walk(m,dt,t,i,1);m.rotation.x=-.12;m.rotation.z=a;m.position.y+=Math.abs(Math.sin(t*5.5+i*1.3))*.035*(m.userData.mv||0);if(P.dy>0&&P.kil&&P.kil.z===i)grabPose(m,hd,0)})
-  if(bm){mesh(bm,W.boss.x,W.boss.y,hOf(W.boss),k);bm.rotation.y=Math.atan2(P.x-W.boss.x,P.y-W.boss.y)+Math.PI;bossLight.position.set(bm.position.x,bm.position.y+2.6,bm.position.z);walk(bm,dt,t,3,2);if(P.dy>0&&P.kil&&P.kil.b)grabPose(bm,bm.userData.h,1)}
+  W.zs.forEach((z,i)=>{const m=zm[i];if(!m)return;m.visible=z.hp>0&&Math.hypot(z.x-P.x,z.y-P.y)<45&&((z.f||0)===P.f||z.y>MAP||!!stairAt(z.x,z.y)||!!stairAt(P.x,P.y));if(!m.visible)return;mesh(m,z.x,z.y,hOf(z),1);m.rotation.y=Math.atan2(P.x-z.x,P.y-z.y)+Math.PI;const hd=m.userData.h,a=sway(i,t);hd.rotation.z=.12+a*1.5;hd.rotation.x=.22+Math.sin(t*1.7+i)*.05;walk(m,dt,t,i,1);m.rotation.x=-.12;m.rotation.z=a;m.position.y+=Math.abs(Math.sin(t*5.5+i*1.3))*.035*(m.userData.mv||0);if(P.dy>0&&P.kil&&P.kil.z===i)grabPose(m,hd,0)})
+  if(bm){mesh(bm,W.boss.x,W.boss.y,hOf(W.boss),1);bm.rotation.y=Math.atan2(P.x-W.boss.x,P.y-W.boss.y)+Math.PI;bossLight.position.set(bm.position.x,bm.position.y+2.6,bm.position.z);walk(bm,dt,t,3,2);if(P.dy>0&&P.kil&&P.kil.b)grabPose(bm,bm.userData.h,1)}
   const sync=(L2,store,mk)=>{const ids=new Set(L2.map(x=>x.id));for(const id in store)if(!ids.has(+id)){root.remove(store[id]);delete store[id]}
     for(const x of L2){let m=store[x.id];if(!m){m=mk(x);root.add(m);store[x.id]=m}m.position.set(x.x,hOf(x)+(x.t?.9:.3)+Math.sin(t*2+x.id)*.12,x.y);m.rotation.y=t}};
   sync(W.items,im,x=>{const g=new THREE.Group(),c=COL[x.t];g.add(new THREE.Mesh(new THREE.BoxGeometry(.5,.5,.5),new THREE.MeshBasicMaterial({color:c})),at(new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,2.4),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.35})),0,1.2,0));return g});
