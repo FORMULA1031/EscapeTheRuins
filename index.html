@@ -13,7 +13,7 @@ canvas#cv{cursor:none;display:block;width:100%;height:100%;image-rendering:pixel
 .h{position:fixed;pointer-events:none;text-shadow:2px 2px 0 #000;font-size:15px;letter-spacing:.5px}
 #st,#car,#ar,#kh{background:rgba(4,4,14,.78);border:2px solid var(--line);box-shadow:inset 0 0 0 2px #000,3px 3px 0 #000;padding:6px 10px}
 #st{left:12px;top:12px}
-#hp{width:150px;height:10px;background:#2a0404;border:2px solid #000;margin-bottom:6px}#hpf{height:100%;width:100%;background:repeating-linear-gradient(90deg,#d8231a 0 6px,#8a0e0a 6px 8px)}
+#hp{width:150px;height:10px;background:#2a0404;border:2px solid #000;margin-bottom:6px}#hpf{height:100%;width:100%;background:#3cc04a;transition:width .2s}
 #sb{width:150px;height:6px;background:#0c1a12;border:2px solid #000;margin-bottom:6px}#sbf{height:100%;width:100%;background:#3fbf6a}
 #cr{left:50%;top:50%;transform:translate(-50%,-50%);font-size:22px;opacity:.5}
 #car{bottom:14px;left:50%;transform:translateX(-50%)}
@@ -46,7 +46,8 @@ body.ttl #ov h1{position:absolute;top:11vh;left:0;right:0}
 <div class="h" id="cr">+</div>
 <div class="h" id="car"></div>
 <div class="h" id="msg"></div><div class="h" id="el" style="left:8px;top:50%;font-size:34px;opacity:0">◀</div><div class="h" id="er" style="right:8px;top:50%;font-size:34px;opacity:0">▶</div><div class="h" id="lk" style="bottom:58px;left:50%;transform:translateX(-50%);font-size:13px;opacity:.8"></div>
-<div class="h" id="kh"><b>操作</b><br>WASD 移動 / Shift ダッシュ<br>マウス・矢印キー 視点<br>左クリック・Space 射撃<br>右クリック長押し 照準<br>E ナイフ / F ライト<br>Esc メニュー</div><div class="h" id="ar"><div id="arr">▲</div><div id="dst"></div></div>
+<div class="h" id="kh"><b>操作</b><br>WASD 移動 / Shift ダッシュ<br>マウス・矢印キー 視点<br>ホイール・Q 武器切替<br>右クリック長押し 構え<br>左クリック・Space 攻撃<br>F ライト / Esc メニュー</div><div class="h" id="ar"><div id="arr">▲</div><div id="dst"></div></div>
+<div id="bl" style="position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(90,0,0,0) 25%,rgba(120,0,0,.92) 100%)"></div>
 <div id="ov"><h1>EscapeTheRuins</h1><div id="sub">― 嵐の夜の廃墟からの脱出 ―</div>
 <p id="ot"></p>
 <div id="cd" style="display:none"><p>2人プレイ用ルームコード(2人とも同じ文字を入力)<br><input id="code" placeholder="例: ruins1"></p></div>
@@ -54,10 +55,11 @@ body.ttl #ov h1{position:absolute;top:11vh;left:0;right:0}
 <div id="gb" style="display:none"><button id="g1">再開</button><button id="g2">タイトルに戻る</button></div>
 <div id="pmb" style="display:none"><button id="m1">ゲームに戻る</button><button id="m2">タイトルに戻る</button></div>
 <div id="howto" style="display:none">
-<p>旅の途中、嵐の夜の森で車が故障した。逃げ込んだ先は2階建ての廃墟。建物の中を探して<b>ガソリン・バッテリー・車のカギ</b>を集め、1階の非常口(緑のランプ)から出た先の道路に停めた車まで運べば脱出成功。</p>
-<p>中はゾンビだらけ。弾は少ない。黒いフードを被った真っ赤な顔の大女(ボス)には銃もナイフも効かない。間取り・階段・中庭・非常口の位置は毎回変わる。</p>
-<p><b>操作</b> WASD 移動 / Shift ダッシュ / マウス・矢印キー 視点(画面クリックでマウス固定) / 左クリック・Space 射撃 / 右クリック長押し 照準 / E ナイフ(近距離・弾不要) / F ライト / Esc メニュー</p>
-<p><b>協力プレイ</b> 2人とも同じルームコードを入れて「2人で協力プレイ」を選ぶと合流。お互いの位置は分からない。倒れた仲間のそばで5秒待つと蘇生できる。1人プレイは通信なしで遊べる。</p>
+<p>――嵐の夜だった。森を抜ける峠道で、車のエンジンが不意に息絶えた。助けを求めて雨の中を歩き、たどり着いたのは二階建ての古い廃墟だけだった。</p>
+<p>壁の向こうから、人のものとは思えない呻き声が聞こえる。だが車を動かすには<b>ガソリン</b>、<b>バッテリー</b>、そして<b>車のカギ</b>が要る。どれもこの建物のどこかにあるはずだ。三つを揃え、一階の非常口――緑のランプが灯る扉――を抜けて、外の道路に停めた車まで運べ。</p>
+<p>弾はわずかしかない。そして、黒いフードを被った真っ赤な顔の女……あれには銃もナイフも通じない。姿を見たら、ただ逃げろ。この建物は、訪れるたびにその姿を変える。</p>
+<p><b>心得</b><br>WASD 歩く / Shift 走る / マウス・矢印キー 見回す(画面をクリックでマウスを固定)<br>マウスホイール・Q 銃とナイフの持ち替え<br>右クリック長押し 構える / 左クリック・Space 撃つ・切りつける(ナイフは構えてから)<br>F 懐中電灯 / Esc メニュー</p>
+<p><b>二人で挑むなら</b><br>同じ合言葉(ルームコード)を決め、「2人で協力プレイ」を選べ。はぐれた相棒の居場所は分からない。倒れた相棒のそばで5秒、手を貸せば再び立ち上がらせられる。</p>
 <button id="b4">もどる</button></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -152,7 +154,7 @@ function build(seed){
   return w;
 }
 function respawn(rank){const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),c=rank%2?cc(ri(4,5),12):cc(0,ri(1,2));
-  Object.assign(P,{x:c.x,y:c.y,f:0,hp:100,am:10,it:[],al:1,cd:0,inv:0,yaw:rank%2?Math.PI/2:-Math.PI/2,pit:0,st:100,ex:0,rvT:0,rvHold:0,rt:null,rp:0});evs=[];pend.clear()}
+  Object.assign(P,{x:c.x,y:c.y,f:0,hp:100,am:10,it:[],al:1,cd:0,inv:0,yaw:rank%2?Math.PI/2:-Math.PI/2,pit:0,st:100,ex:0,rvT:0,rvHold:0,rt:null,rp:0,wp:0,dy:0,kn:0,kcd:0,kil:null});evs=[];pend.clear()}
 const SN={q:-1,s:[]},PB={};let PQ=0,MT2=0;
 function newWorld(seed){SN.q=-1;SN.s=[];W=build(seed);expl=new Uint8Array(2*NN);mkScene()}
 const covered=(x,z)=>x>=0&&x<=MAP&&z>=0&&z<=MAP&&W.ids[0][idx(z)][idx(x)]!==-2;
@@ -304,7 +306,8 @@ function player(top,key){const sk=0xc99a78,g=human({skin:sk,top:cloth(key+'t',to
   u.armL.rotation.set(1.1,0,.45);u.armR.rotation.set(1.1,0,-.45);u.armL.userData.e.rotation.x=.45;u.armR.userData.e.rotation.x=.45;
   g.add(at(sc(LT('vest',[[.17,0],[.174,.12],[.2,.24],[.208,.3],[.2,.34]],matT(cloth('vest',0x2b3026,{pockets:1})),12),1.04,1,.68),0,1.12,0));
   g.add(at(B(.06,.15,.1,0x111111),.17,.8,0),at(B(.035,.035,.1,0x111111),-.15,1.42,-.15));
-  g.add(at(B(.045,.1,.06,0x1a1a1a),0,1.22,-.5),at(B(.04,.045,.2,0x222222),0,1.28,-.56));mergeGroup(g,'p'+key);
+  mergeGroup(g,'p'+key);
+  const gun=new THREE.Group();gun.add(at(B(.045,.1,.06,0x1a1a1a),0,1.22,-.5),at(B(.04,.045,.2,0x222222),0,1.28,-.56));g.add(gun);u.gun=gun;
   const kf=at(B(.045,.24,.012,0xc8ccd0,0x303030),0,-.47,-.01);kf.visible=false;u.armR.userData.e.add(kf);u.kf=kf;u.armR.rotation.order='YXZ';return g}
 function zombie(i){const v=i%4,sk=[0x8f9a86,0x9c9a8c,0x7f8c80,0xa3a092][v],hc=[0x1a1a1a,0x3a3028,0x555048,0x222018][v];
   const g=human({skin:sk,top:cloth('zt'+v,[0x4e4234,0x34404c,0x4a3434,0x56523e][v],{blood:3+v%2,tear:sk,dirt:1,g:30}),low:cloth('zl'+v,[0x2a2a30,0x3a3228,0x25303a,0x30302a][v],{dirt:1,blood:1,g:30}),
@@ -389,8 +392,8 @@ function rayBox(ox,oy,dx,dy,w){let t0=0,t1=1e9;
   return t0<=t1?t0:1e9}
 function wallDist(ox,oy,dx,dy,max,f){let m=max;for(const w of W.wf[f]){const t=rayBox(ox,oy,dx,dy,w);if(t<m)m=t}return m}
 function queue(t,a){evs.push([++seq,t,a]);if(evs.length>10)evs.shift()}
-function hurt(d){if(P.inv>0||!P.al||W.over)return;P.hp-=d;P.inv=.8;$('cv').style.filter='brightness(2) saturate(2)';setTimeout(()=>$('cv').style.filter='',90);
-  if(P.hp<=0){P.hp=0;P.al=0;const s=P.it.join('');if(s){if(isHost)for(const ch of s)W.items.push({id:W.nid++,t:ch,x:P.x+Math.random()*2-1,y:P.y+Math.random()*2-1,f:P.f});else queue('r',[s,P.x,P.y,P.f])}P.it=[];say(others.some(p=>p.presence.al===1)?'あなたは倒れた… 味方の蘇生を待て':'あなたは倒れた…')}}
+function hurt(d,src){if(P.inv>0||!P.al||W.over||P.dy>0)return;P.hp-=d;P.inv=.8;$('cv').style.filter='brightness(2) saturate(2)';setTimeout(()=>$('cv').style.filter='',90);
+  if(P.hp<=0){P.hp=0;P.dy=2.8;P.kil=src||null;P.kn=0;groan(1,0,95,1.3);setTimeout(()=>groan(.7,0,70,1.6),900);const s=P.it.join('');if(s){if(isHost)for(const ch of s)W.items.push({id:W.nid++,t:ch,x:P.x+Math.random()*2-1,y:P.y+Math.random()*2-1,f:P.f});else queue('r',[s,P.x,P.y,P.f])}P.it=[]}}
 const sway=(i,t)=>Math.sin(t*1.3+i*1.7)*.055+Math.sin(t*2.3+i*.9)*.02;
 function shoot(){
   P.cd=.4;if(P.am<=0){say('弾切れ!');P.cd=.6;return}
@@ -471,7 +474,7 @@ function net(){
 }
 function pres(){
   if(!room||!started||!W)return;
-  const o={g:1,t:myT,x:+P.x.toFixed(2),y:+P.y.toFixed(2),f:P.f,a:+P.yaw.toFixed(2),hp:P.hp|0,al:P.al?1:0,rt:P.rt||null,rp:+(P.rp||0).toFixed(2),kn:P.kn>0?1:0,ev:evs};
+  const o={g:1,t:myT,x:+P.x.toFixed(2),y:+P.y.toFixed(2),f:P.f,a:+P.yaw.toFixed(2),hp:P.hp|0,al:P.al?1:0,rt:P.rt||null,rp:+(P.rp||0).toFixed(2),kn:P.kn>0?1:0,wk:P.wp===1?1:0,am:aim>.5?1:0,ev:evs};
   if(isHost){const r1=v=>Math.round(v*10)/10,z=[];for(const Z of W.zs)z.push(r1(Z.x),r1(Z.y),Z.hp,Z.f||0);
     const i=[];for(const t of W.items)i.push(t.id,t.t,r1(t.x),r1(t.y),t.f||0);const m=[];for(const t of W.ammo)m.push(t.id,r1(t.x),r1(t.y),t.f||0);
     o.s=W.seed;o.w={q:++PQ,z,b:[r1(W.boss.x),r1(W.boss.y),W.boss.f||0],i,m,d:Object.keys(W.dep).join(''),o:W.over,k:ack}}else{o.s=null;o.w=null}
@@ -481,14 +484,14 @@ const near=(a,b,d)=>(a.f||0)===(b.f||0)&&Math.abs(hOf(a)-hOf(b))<1.3&&Math.hypot
 function tick(dt){
   net();if(!W)return;
   edgeDir=0;if(playing()){if(!locked&&mIn&&mx>=0){const z=Math.max(14,innerWidth*.03);edgeDir=mx<z?1:mx>innerWidth-z?-1:0}P.yaw+=((keys.ArrowLeft?1:0)-(keys.ArrowRight?1:0)+edgeDir*1.2)*2.2*dt;P.pit=Math.max(-1.1,Math.min(1.1,P.pit+((keys.ArrowUp?1:0)-(keys.ArrowDown?1:0))*1.6*dt))}
-  P.cd-=dt;P.inv-=dt;mt-=dt;P.kcd=(P.kcd||0)-dt;P.kn=Math.max(0,(P.kn||0)-dt);
-  if(P.al&&!W.over){
+  P.cd-=dt;P.inv-=dt;mt-=dt;P.kcd=(P.kcd||0)-dt;P.kn=Math.max(0,(P.kn||0)-dt);P.hintT=(P.hintT||0)-dt;
+  if(P.dy>0){P.dy-=dt;if(P.dy<=0){P.dy=0;P.al=0;say(others.some(p=>p.presence.al===1)?'力尽きた… 相棒の助けを待て':'力尽きた…')}}
+  if(P.al&&!W.over&&!(P.dy>0)){
     const f=(keys.KeyW?1:0)-(keys.KeyS?1:0),s=(keys.KeyD?1:0)-(keys.KeyA?1:0);
     const run=(keys.ShiftLeft||keys.ShiftRight)&&(f||s)&&!P.ex&&P.st>0&&aim<.3,sv=run?7.5:(aim>.5?2.3:4.5);
     if(f||s){const l=Math.hypot(f,s),sy=Math.sin(P.yaw),cy=Math.cos(P.yaw);P.x+=((-sy*f+cy*s)/l)*sv*dt;P.y+=((-cy*f-sy*s)/l)*sv*dt;push(P,.4)}
     P.st=run?P.st-28*dt:Math.min(100,P.st+((f||s)?12:20)*dt);if(P.st<=0){P.st=0;P.ex=1}if(P.ex&&P.st>=30)P.ex=0;
-    if((keys.Space||keys.Mouse)&&P.cd<=0)shoot();
-    if(keys.KeyE&&(P.kcd||0)<=0)knife();
+    if(keys.Space||keys.Mouse){if(P.wp!==1){if(P.cd<=0)shoot()}else if(aim>.5){if((P.kcd||0)<=0)knife()}else if((P.hintT||0)<=0){P.hintT=2.5;say('右クリック長押しでナイフを構えてから左クリック')}}
     for(let i=W.items.length-1;i>=0;i--){const t=W.items[i];if(near(P,t,1.4)){W.items.splice(i,1);P.it.push(t.t);if(!isHost){pend.add(t.id);queue('i',t.id)}say(NAMES[t.t]+'を手に入れた! 車へ運べ')}}
     for(let i=W.ammo.length-1;i>=0;i--){const t=W.ammo[i];if(near(P,t,1.4)){W.ammo.splice(i,1);P.am+=3;if(!isHost){pend.add(t.id);queue('m',t.id)}say('弾を拾った')}}
     if(P.f===0&&Math.hypot(P.x-car.x,P.y-car.y)<4&&P.it.length){const s2=P.it.join('');for(const c of s2)W.dep[c]=1;if(!isHost)queue('d',s2);say(s2.split('').map(c=>NAMES[c]).join('・')+'を車に取り付けた');P.it=[]}
@@ -499,16 +502,23 @@ function tick(dt){
   if(P.al&&!W.over){let tg=null,td=2.2;for(const p of others){const q=p.presence;if(q.al===0&&(+q.f||0)===P.f){const d=Math.hypot(P.x-(+q.x||0),P.y-(+q.y||0));if(d<td){td=d;tg=p}}}
     if(tg){P.rvT=(P.rvT||0)+dt;P.rt=tg.peer;P.rp=Math.min(1,P.rvT/5);say('蘇生中… '+Math.max(0,5-P.rvT).toFixed(1)+'秒');if(P.rvT>=5){P.rvHold=(P.rvHold||0)+dt;if(P.rvHold>.6){P.rvT=0;P.rvHold=0;P.rt=null;P.rp=0}}}
     else{P.rvT=0;P.rvHold=0;P.rt=null;P.rp=0}}
-  else if(!P.al&&!W.over){P.rt=null;P.rp=0;let rv=false;for(const p of others){const q=p.presence;if(window.myPeer&&q.rt===window.myPeer){rv=true;if(q.rp>=1){P.al=1;P.hp=50;P.inv=2;P.st=100;P.ex=0;say('蘇生した!');break}}}if(rv&&!P.al)say('味方が蘇生中…')}
-  if(P.al&&!W.over){for(const z of W.zs){if(z.hp<=0||z.stun>0||!near(P,z,1.7))continue;const d=Math.hypot(P.x-z.x,P.y-z.y);if(d<.9||los(z,P,d))hurt(12)}
-    if(near(P,W.boss,1.6))hurt(45)}
+  else if(!P.al&&!W.over){P.rt=null;P.rp=0;let rv=false;for(const p of others){const q=p.presence;if(window.myPeer&&q.rt===window.myPeer){rv=true;if(q.rp>=1){P.al=1;P.dy=0;P.hp=50;P.inv=2;P.st=100;P.ex=0;say('蘇生した!');break}}}if(rv&&!P.al)say('味方が蘇生中…')}
+  if(P.al&&!W.over){W.zs.forEach((z,i)=>{if(z.hp<=0||z.stun>0||!near(P,z,1.7))return;const d=Math.hypot(P.x-z.x,P.y-z.y);if(d<.9||los(z,P,d))hurt(12,{z:i})});
+    if(near(P,W.boss,1.6))hurt(45,{b:1})}
 }
 // ---- render
 const L=(a,b,k)=>a+(b-a)*k;
 function mesh(m,x,z,y,k){if(Math.hypot(m.position.x-x,m.position.z-z)>6)k=1;m.position.x=L(m.position.x,x,k);m.position.z=L(m.position.z,z,k);m.position.y=y}
 // knife: arm straight out front, blade swept horizontally from right to left
-function slashPose(u,kt){if(!u.kf)return;const sw=kt>0,e=u.armR.userData.e;u.kf.visible=sw;
-  if(sw){const ph=1-kt/.28,ea=ph*ph*(3-2*ph);u.armR.rotation.set(1.45,-1.15+2.1*ea,0);e.rotation.x=.1}else{u.armR.rotation.set(1.1,0,-.45);e.rotation.x=.45}}
+function poseArms(u,knf,am,kt){if(!u.kf)return;const eR=u.armR.userData.e,eL=u.armL.userData.e;u.gun.visible=!knf;u.kf.visible=knf;
+  if(!knf){u.armL.rotation.set(1.1,0,.45);u.armR.rotation.set(1.1,0,-.45);eL.rotation.x=eR.rotation.x=.45;return}
+  if(kt>0){const ph=1-kt/.28,ea=ph*ph*(3-2*ph);u.armR.rotation.set(1.45,-1.15+2.1*ea,0);eR.rotation.x=.1;u.armL.rotation.set(.5,0,.35);eL.rotation.x=.6;return}
+  u.armR.rotation.set(.25+1.05*am,0,-.12-.05*am);eR.rotation.x=.35-.15*am;u.armL.rotation.set(.12+.5*am,0,.12+.2*am);eL.rotation.x=.25+.4*am}
+const slashPose=u=>poseArms(u,false,0,0);
+// bitten-to-death: attacker locks on in front of the player and goes for the neck
+function grabPose(m,hd,tall){const ph=1-P.dy/2.8,fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),r=tall?.75:.5,sink=tall?0:-.3*Math.max(0,Math.min(1,(ph-.35)/.3));m.visible=true;
+  m.position.set(P.x+fx*r,hOf(P)+sink,P.y+fz*r);m.rotation.set(tall?-.35:-.45-.5*Math.max(0,ph-.35),P.yaw+Math.PI,0);
+  if(hd){hd.rotation.x=.7;hd.rotation.z=.25+Math.sin(ph*40)*.08}const u=m.userData;u.armL.rotation.x=1.7;u.armR.rotation.x=1.7}
 function camUpdate(dt){
   aim+=((keys.Aim&&P.al?1:0)-aim)*Math.min(1,dt*9);camOff=.62-.12*aim;
   const base=hOf(P),cp=Math.cos(P.pit),fx=-Math.sin(P.yaw)*cp,fy=Math.sin(P.pit),fz=-Math.cos(P.yaw)*cp,px=P.x+Math.cos(P.yaw)*camOff,pz=P.y-Math.sin(P.yaw)*camOff,py=base+(P.al?1.6-.05*aim:.6);
@@ -516,7 +526,15 @@ function camUpdate(dt){
   const ceil=P.y>MAP?60:stairAt(P.x,P.y)?2*FH-.3:P.f*FH+WH-.15;
   cam.position.set(px-fx*d,Math.max(base+.35,Math.min(ceil,py-fy*d)),pz-fz*d);cam.rotation.set(P.pit,P.yaw,0);
   const fv=70-22*aim;if(Math.abs(cam.fov-fv)>.05){cam.fov=fv;cam.updateProjectionMatrix()}
-  meM.visible=d>.42;meM.position.set(P.x,base+(P.al?0:.22),P.y);meM.rotation.set(P.al?0:-1.5,P.yaw,0);walk(meM,dt,performance.now()/1000,0,0);slashPose(meM.userData,P.kn);
+  meM.visible=d>.42;meM.position.set(P.x,base+(P.al?0:.22),P.y);meM.rotation.set(P.al?0:1.5,P.yaw,0);walk(meM,dt,performance.now()/1000,0,0);poseArms(meM.userData,P.wp===1,aim,P.kn);
+  if(P.dy>0){const ph=Math.min(1,1-P.dy/2.8),u=meM.userData,kL=u.legL.userData.k,kR=u.legR.userData.k;u.gun.visible=false;u.kf.visible=false;meM.visible=true;
+    if(ph<.35){const j=Math.sin(ph*60)*.04;u.armL.rotation.set(2.1,0,.3);u.armR.rotation.set(2.1,0,-.3);meM.rotation.set(-.15+j,P.yaw+j,0)}
+    else if(ph<.65){const q=(ph-.35)/.3;meM.position.y=base-.42*q;u.legL.rotation.x=u.legR.rotation.x=.15*q;kL.rotation.x=kR.rotation.x=-1.5*q;u.armL.rotation.set(1.6,0,.3);u.armR.rotation.set(1.6,0,-.3);meM.rotation.set(-.2,P.yaw,0)}
+    else{const q=Math.min(1,(ph-.65)/.3);meM.position.y=base-.42*(1-q)+.22*q;u.legL.rotation.x=u.legR.rotation.x=.15*(1-q);kL.rotation.x=kR.rotation.x=-1.5*(1-q);u.armL.rotation.set(1.3*(1-q)+.3,0,.3+.5*q);u.armR.rotation.set(1.3*(1-q)+.3,0,-.3-.5*q);meM.rotation.set(-.2+1.7*q,P.yaw,0)}
+    const th=ph*2.1,bx=Math.sin(P.yaw),bz=Math.cos(P.yaw),vx=bx*Math.cos(th)+bz*Math.sin(th),vz=-bx*Math.sin(th)+bz*Math.cos(th);let dd=2.4+1.1*ph;
+    for(;dd>.6;dd-=.2){const x=P.x+vx*dd,z=P.y+vz*dd;if(!W.wf[P.f].some(w=>w.h>2&&x>w.x0-.3&&x<w.x1+.3&&z>w.y0-.3&&z<w.y1+.3))break}
+    cam.position.set(P.x+vx*dd,Math.min(ceil,base+1.5+.7*ph),P.y+vz*dd);cam.lookAt(P.x,base+.9-.45*ph,P.y);$('bl').style.opacity=Math.min(.75,ph*1.1)}
+  else $('bl').style.opacity=P.al?0:.45;
   sp.position.set(P.x,base+1.5,P.y);sp.target.position.set(P.x+fx*6,base+1.5+fy*6,P.y+fz*6);
   fl.position.set(P.x+fx*1.2,base+1.4,P.y+fz*1.2);
 }
@@ -543,7 +561,7 @@ function titleShot(){const ex=W.ex;P.x=ex+.35;P.y=MAP+3.3;P.f=0;P.yaw=0;P.pit=0;
   for(const m of zm)m.visible=false;if(bm)bm.visible=false;trc.visible=false;fl.intensity=0;
   cam.fov=52;cam.updateProjectionMatrix();cam.position.set(ex+2.4,1.15,MAP+8.6);cam.lookAt(ex-.2,2.7,MAP);
   sp.intensity=3.6;sp.position.set(P.x+.15,1.5,P.y-.2);sp.target.position.set(ex-.1,1.3,MAP-1.5);
-  amb.intensity=.8;moon.intensity=.55;scene.fog.color.setRGB(.05,.07,.12);rend.setClearColor(scene.fog.color);updRain(.016)}
+  amb.intensity=.8;moon.intensity=.55;$('bl').style.opacity=0;scene.fog.color.setRGB(.05,.07,.12);rend.setClearColor(scene.fog.color);updRain(.016)}
 function render(dt){
   if(!W)return;
   if(ovMode==='title'){if(!TD)titleShot();return}
@@ -551,8 +569,8 @@ function render(dt){
   const t=performance.now()/1000;
   camUpdate(dt);updRain(dt);lightning(dt,t);sp.intensity=lightOn?3.6:0;fl.intensity=flash>0?5:0;flash-=dt;tracer-=dt;if(tracer<=0)trc.visible=false;
   const k=Math.min(1,dt*10);
-  W.zs.forEach((z,i)=>{const m=zm[i];if(!m)return;m.visible=z.hp>0&&Math.hypot(z.x-P.x,z.y-P.y)<45&&((z.f||0)===P.f||z.y>MAP||!!stairAt(z.x,z.y)||!!stairAt(P.x,P.y));if(!m.visible)return;mesh(m,z.x,z.y,hOf(z),k);m.rotation.y=Math.atan2(P.x-z.x,P.y-z.y)+Math.PI;const hd=m.userData.h,a=sway(i,t);hd.rotation.z=.12+a*1.5;hd.rotation.x=.22+Math.sin(t*1.7+i)*.05;walk(m,dt,t,i,1);m.rotation.x=-.12;m.rotation.z=a;m.position.y+=Math.abs(Math.sin(t*5.5+i*1.3))*.035*(m.userData.mv||0)})
-  if(bm){mesh(bm,W.boss.x,W.boss.y,hOf(W.boss),k);bm.rotation.y=Math.atan2(P.x-W.boss.x,P.y-W.boss.y)+Math.PI;bossLight.position.set(bm.position.x,bm.position.y+2.6,bm.position.z);walk(bm,dt,t,3,2)}
+  W.zs.forEach((z,i)=>{const m=zm[i];if(!m)return;m.visible=z.hp>0&&Math.hypot(z.x-P.x,z.y-P.y)<45&&((z.f||0)===P.f||z.y>MAP||!!stairAt(z.x,z.y)||!!stairAt(P.x,P.y));if(!m.visible)return;mesh(m,z.x,z.y,hOf(z),k);m.rotation.y=Math.atan2(P.x-z.x,P.y-z.y)+Math.PI;const hd=m.userData.h,a=sway(i,t);hd.rotation.z=.12+a*1.5;hd.rotation.x=.22+Math.sin(t*1.7+i)*.05;walk(m,dt,t,i,1);m.rotation.x=-.12;m.rotation.z=a;m.position.y+=Math.abs(Math.sin(t*5.5+i*1.3))*.035*(m.userData.mv||0);if(P.dy>0&&P.kil&&P.kil.z===i)grabPose(m,hd,0)})
+  if(bm){mesh(bm,W.boss.x,W.boss.y,hOf(W.boss),k);bm.rotation.y=Math.atan2(P.x-W.boss.x,P.y-W.boss.y)+Math.PI;bossLight.position.set(bm.position.x,bm.position.y+2.6,bm.position.z);walk(bm,dt,t,3,2);if(P.dy>0&&P.kil&&P.kil.b)grabPose(bm,bm.userData.h,1)}
   const sync=(L2,store,mk)=>{const ids=new Set(L2.map(x=>x.id));for(const id in store)if(!ids.has(+id)){root.remove(store[id]);delete store[id]}
     for(const x of L2){let m=store[x.id];if(!m){m=mk(x);root.add(m);store[x.id]=m}m.position.set(x.x,hOf(x)+(x.t?.9:.3)+Math.sin(t*2+x.id)*.12,x.y);m.rotation.y=t}};
   sync(W.items,im,x=>{const g=new THREE.Group(),c=COL[x.t];g.add(new THREE.Mesh(new THREE.BoxGeometry(.5,.5,.5),new THREE.MeshBasicMaterial({color:c})),at(new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,2.4),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.35})),0,1.2,0));return g});
@@ -560,11 +578,11 @@ function render(dt){
   const seen=new Set();for(const p of others){seen.add(p.peer);let m=rm[p.peer];if(!m){m=player(0x6e3a2c,'p2');root.add(m);rm[p.peer]=m}
     const q=p.presence,pb=PB[p.peer]||(PB[p.peer]={r:'',s:[]}),sig=q.x+','+q.y+','+q.a;if(pb.r!==sig){pb.r=sig;pb.s.push({t:performance.now(),x:+q.x||0,y:+q.y||0,a:+q.a||0});if(pb.s.length>10)pb.s.shift()}
     const rt=performance.now()-140,SS=pb.s;let s0=SS[SS.length-1],s1=s0,a=1;for(let j=SS.length-1;j>0;j--){if(SS[j-1].t<=rt){s0=SS[j-1];s1=SS[j];a=Math.max(0,Math.min(1,(rt-s0.t)/Math.max(1,s1.t-s0.t)));break}}
-    const qe={x:s0.x+(s1.x-s0.x)*a,y:s0.y+(s1.y-s0.y)*a,f:+q.f||0};mesh(m,qe.x,qe.y,hOf(qe)+(q.al?0:.22),Math.min(1,k*2));let da=s1.a-s0.a;da=Math.atan2(Math.sin(da),Math.cos(da));m.rotation.set(q.al?0:-1.5,s0.a+da*a,0);walk(m,dt,t,7,0);
-    const uu=m.userData;if(q.kn&&!uu.kp)uu.kt=.28;uu.kp=!!q.kn;uu.kt=Math.max(0,(uu.kt||0)-dt);slashPose(uu,uu.kt)}
+    const qe={x:s0.x+(s1.x-s0.x)*a,y:s0.y+(s1.y-s0.y)*a,f:+q.f||0};mesh(m,qe.x,qe.y,hOf(qe)+(q.al?0:.22),Math.min(1,k*2));let da=s1.a-s0.a;da=Math.atan2(Math.sin(da),Math.cos(da));m.rotation.set(q.al?0:1.5,s0.a+da*a,0);walk(m,dt,t,7,0);
+    const uu=m.userData;if(q.kn&&!uu.kp)uu.kt=.28;uu.kp=!!q.kn;uu.kt=Math.max(0,(uu.kt||0)-dt);poseArms(uu,!!q.wk,q.am?1:0,uu.kt)}
   for(const id in rm)if(!seen.has(id)){root.remove(rm[id]);delete rm[id]}
-  $('hpf').style.width=P.hp+'%';$('sbf').style.width=P.st+'%';$('sbf').style.background=P.ex?'#c84':'#4c8';
-  $('s1').textContent=(P.y>MAP?'屋外':(P.f+1)+'F')+'   弾: '+P.am+'   所持: '+(P.it.map(c=>NAMES[c]).join(' ')||'-');
+  $('hpf').style.width=P.hp+'%';$('hpf').style.background=P.hp>60?'#3cc04a':P.hp>30?'#e2c22c':'#d8231a';$('sbf').style.width=P.st+'%';$('sbf').style.background=P.ex?'#c84':'#4c8';
+  $('s1').textContent=(P.y>MAP?'屋外':(P.f+1)+'F')+'   '+(P.wp===1?'武器: ナイフ':'武器: 銃 (弾 '+P.am+')')+'   所持: '+(P.it.map(c=>NAMES[c]).join(' ')||'-');
   $('s2').textContent=mode===2?(room?'オンライン: '+(others.length+1)+'人'+(isHost?' (ホスト)':'')+(others.length?'':' / 仲間を待っています'):'接続中…'):'';
   $('car').textContent='車: '+['F','B','K'].map(c=>(W.dep[c]?'✔ ':'□ ')+NAMES[c]).join('   ')+(lightOn?'':'   [ライトOFF]');
   $('cr').style.opacity=.45+.55*aim;$('cr').style.color=aim>.5?'#f66':'#fff';
@@ -577,6 +595,7 @@ function render(dt){
 function resize(){TD=false;const h=240,w=Math.round(h*innerWidth/innerHeight);rend.setPixelRatio(1);rend.setSize(w,h,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
 addEventListener('keydown',e=>{keys[e.code]=1;if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault();if(e.code==='KeyF'&&!e.repeat&&started){lightOn=!lightOn;say(lightOn?'ライトON':'ライトOFF')}
+  if(e.code==='KeyQ'&&!e.repeat)swapW();
   if(e.code==='KeyR'&&ovMode==='over')restart();
   if(e.code==='Escape'&&!e.repeat){if(ovMode==='menu')closeMenu();else if(playing()&&!locked)openMenu()}});
 addEventListener('keyup',e=>keys[e.code]=0);
@@ -587,6 +606,8 @@ document.documentElement.addEventListener('mouseleave',()=>{mIn=false});
 document.addEventListener('mouseout',e=>{if(!e.relatedTarget)mIn=false});
 addEventListener('mousedown',e=>{if(e.button===2)keys.Aim=1;else if(e.button===0&&playing())keys.Mouse=1});
 addEventListener('mouseup',e=>{if(e.button===2)keys.Aim=0;else keys.Mouse=0});
+let wheelT=0;function swapW(){if(!playing()||!P.al||P.dy>0)return;const n=performance.now();if(n-wheelT<250)return;wheelT=n;P.wp=P.wp===1?0:1;P.kn=0;say(P.wp===1?'ナイフに持ち替えた':'銃に持ち替えた')}
+addEventListener('wheel',e=>{if(playing()){e.preventDefault();swapW()}},{passive:false});
 // mouse look: only actual movement turns the view; large jumps (pointer-lock glitches) are clamped
 addEventListener('mousemove',e=>{mx=e.clientX;mIn=true;if(!playing())return;const cl=v=>Math.max(-60,Math.min(60,v||0)),s=.0023*(1-.5*aim);P.yaw-=cl(e.movementX)*s;P.pit=Math.max(-1.1,Math.min(1.1,P.pit-cl(e.movementY)*s))});
 document.addEventListener('pointerlockchange',()=>{const was=locked;locked=document.pointerLockElement===$('cv');mIn=false;mx=-1;if(was&&!locked&&playing()&&!(W&&W.over))openMenu()});
@@ -599,9 +620,9 @@ $('cv').addEventListener('click',()=>{if(started&&!locked)lock()});
 const HAS_RT=!!(window.claude&&claude.use);let ovMode='title',rainOn=0;
 function showOv(m){ovMode=m;const o=$('ov');o.style.display=m?'flex':'none';$('mb').style.display=m==='title'?'block':'none';$('cd').style.display=(m==='title'&&!HAS_RT)?'block':'none';$('gb').style.display=m==='over'?'block':'none';$('pmb').style.display=m==='menu'?'block':'none';document.body.classList.toggle('ttl',m==='title');$('sub').style.display=m==='title'?'block':'none';$('howto').style.display='none';TD=false;
   const h=o.querySelector('h1');
-  if(m==='over'){const can=mode===1||isHost;h.textContent=W.over===2?'脱出成功!':'全滅…';$('ot').textContent=W.over===2?'車は夜の道路を走り去った…':can?'再開するか、タイトルに戻れます':'ホストの再開を待っています(タイトルには戻れます)';$('g1').disabled=!can;$('g1').style.opacity=can?1:.4}
+  if(m==='over'){const can=mode===1||isHost;h.textContent=W.over===2?'ESCAPED':'YOU ARE DEAD';$('ot').textContent=W.over===2?'エンジンが唸りを上げる。車は嵐の夜道を走り去った――':can?'廃墟の闇が、またひとつ命を飲み込んだ。':'廃墟の闇が、またひとつ命を飲み込んだ。(ホストの再開を待っています)';$('g1').disabled=!can;$('g1').style.opacity=can?1:.4}
   else if(m==='title'){h.textContent='EscapeTheRuins';$('ot').textContent=''}
-  else if(m==='menu'){h.textContent='メニュー';$('ot').textContent=mode===2?'協力プレイ中はゲームは止まりません':'一時停止中'}}
+  else if(m==='menu'){h.textContent='メニュー';$('ot').textContent=mode===2?'相棒はまだ闇の中にいる。時は止まらない。':'……静寂。いまは何も追ってこない。'}}
 function openMenu(){if(!started||ovMode)return;for(const k in keys)keys[k]=0;showOv('menu')}
 function closeMenu(){if(ovMode!=='menu')return;showOv('');lock()}
 $('m1').onclick=e=>{e.stopPropagation();closeMenu()};$('m2').onclick=e=>{e.stopPropagation();toTitle()};
