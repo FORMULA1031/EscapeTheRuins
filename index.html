@@ -2,40 +2,64 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>嵐の夜の廃墟からの脱出 3D</title>
+<title>EscapeTheRuins</title>
 <meta name="claude:search" content="雨と雷の夜、2階建ての廃墟の建物でガソリン・バッテリー・カギを探し、非常口の外の道路に停まった車で脱出する3D三人称視点のサバイバルホラー。PS1風。右クリックで照準。ゾンビと無敵の大ボス。1人プレイと最大2人のオンライン協力(バイオハザード風)。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#02040a;--fg:#e6ece6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--fg);font-family:system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
+:root{color-scheme:dark;--bg:#000;--fg:#e8e4d8;--red:#c41a12;--line:#7c7a86;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--fg);font-family:'DotGothic16',ui-monospace,monospace;-webkit-font-smoothing:none;font-smooth:never}
 canvas#cv{cursor:none;display:block;width:100%;height:100%;image-rendering:pixelated}
-.h{position:fixed;pointer-events:none;text-shadow:0 0 4px #000;font-size:14px}
-#st{left:12px;top:12px;background:#0008;padding:8px 10px;border-radius:6px}
-#hp{width:140px;height:10px;background:#400;margin-bottom:6px}#hpf{height:100%;background:#d33;width:100%}
+.h{position:fixed;pointer-events:none;text-shadow:2px 2px 0 #000;font-size:15px;letter-spacing:.5px}
+#st,#car,#ar,#kh{background:rgba(4,4,14,.78);border:2px solid var(--line);box-shadow:inset 0 0 0 2px #000,3px 3px 0 #000;padding:6px 10px}
+#st{left:12px;top:12px}
+#hp{width:150px;height:10px;background:#2a0404;border:2px solid #000;margin-bottom:6px}#hpf{height:100%;width:100%;background:repeating-linear-gradient(90deg,#d8231a 0 6px,#8a0e0a 6px 8px)}
+#sb{width:150px;height:6px;background:#0c1a12;border:2px solid #000;margin-bottom:6px}#sbf{height:100%;width:100%;background:#3fbf6a}
 #cr{left:50%;top:50%;transform:translate(-50%,-50%);font-size:22px;opacity:.5}
-#car{bottom:14px;left:50%;transform:translateX(-50%);background:#000a;padding:6px 14px;border-radius:6px}
-#msg{top:14%;left:50%;transform:translateX(-50%);font-size:18px;color:#ffd;text-align:center}
-#ar{right:20px;top:20px;text-align:center;background:#0008;border-radius:8px;padding:6px 10px}
-#arr{display:inline-block;font-size:30px;color:#8af}
-#mm{position:fixed;left:12px;bottom:12px;width:170px;height:170px;border:1px solid #567;pointer-events:none}
-#ov{position:fixed;inset:0;background:#000c;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px}
-#ov h1{color:#c33;font-size:38px;margin:0 0 10px}#ov p{margin:4px;font-size:15px;opacity:.9;max-width:620px}
-#ov button{background:#222;color:var(--fg);border:1px solid #666;padding:14px 22px;margin:10px 6px;font-size:18px;border-radius:8px;cursor:pointer}#ov button:hover{background:#933}
+#car{bottom:14px;left:50%;transform:translateX(-50%)}
+#msg{top:14%;left:50%;transform:translateX(-50%);font-size:20px;color:#f0e6b0;text-align:center}
+#ar{right:14px;top:14px;text-align:center}
+#arr{display:inline-block;font-size:28px;color:#8ab0ff}
+#kh{right:12px;bottom:12px;font-size:13px;line-height:1.6;text-align:left}
+#kh b{color:#ff5a48;font-weight:normal}
+#mm{position:fixed;left:12px;bottom:12px;width:170px;height:170px;border:2px solid var(--line);box-shadow:inset 0 0 0 2px #000,3px 3px 0 #000;pointer-events:none;image-rendering:pixelated}
+body.ttl .h,body.ttl #mm{display:none}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px}
+body.ttl #ov{background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 38%,rgba(0,0,0,.78) 100%);justify-content:flex-end;padding-bottom:6vh}
+#ov h1{color:var(--red);font-size:clamp(34px,8vw,78px);font-weight:normal;margin:0 0 8px;letter-spacing:4px;text-shadow:4px 4px 0 #000,0 0 22px #5a0000}
+body.ttl #ov h1{position:absolute;top:11vh;left:0;right:0}
+#sub{display:none;position:absolute;top:calc(11vh + clamp(48px,10.5vw,104px));left:0;right:0;font-size:18px;color:#cfc8b8;text-shadow:2px 2px 0 #000;letter-spacing:3px}
+#ov p{margin:6px;font-size:15px;max-width:640px;text-shadow:2px 2px 0 #000}
+#ov button{display:block;margin:8px auto;min-width:270px;background:rgba(6,6,16,.86);color:var(--fg);border:2px solid var(--line);box-shadow:inset 0 0 0 2px #000,3px 3px 0 #000;padding:10px 22px;font:inherit;font-size:19px;letter-spacing:1px;cursor:pointer;border-radius:0}
+#ov button:hover,#ov button:focus-visible{color:#fff;border-color:#ff5a48;outline:none}
+#ov button:hover::before,#ov button:focus-visible::before{content:'▶ ';color:#ff5a48}
+#ov input{font:inherit;font-size:17px;padding:8px;background:#050508;color:#eee;border:2px solid var(--line);border-radius:0;text-align:center}
+#howto{max-width:660px;background:rgba(4,4,14,.92);border:2px solid var(--line);box-shadow:inset 0 0 0 2px #000,3px 3px 0 #000;padding:12px 16px;text-align:left}
+#howto p{max-width:none}
+#howto b{color:#ff5a48;font-weight:normal}
 </style>
 </head>
 <body>
 <canvas id="cv"></canvas>
 <canvas id="mm" width="170" height="170"></canvas>
-<div class="h" id="st"><div id="hp"><div id="hpf"></div></div><div style="width:140px;height:6px;background:#223;margin-bottom:6px"><div id="sbf" style="height:100%;background:#4c8;width:100%"></div></div><div id="s1"></div><div id="s2"></div></div>
+<div class="h" id="st"><div id="hp"><div id="hpf"></div></div><div id="sb"><div id="sbf"></div></div><div id="s1"></div><div id="s2"></div></div>
 <div class="h" id="cr">+</div>
 <div class="h" id="car"></div>
-<div class="h" id="msg"></div><div class="h" id="el" style="left:8px;top:50%;font-size:34px;opacity:0">◀</div><div class="h" id="er" style="right:8px;top:50%;font-size:34px;opacity:0">▶</div><div class="h" id="lk" style="bottom:52px;left:50%;transform:translateX(-50%);font-size:12px;opacity:.75"></div>
-<div class="h" id="kh" style="right:12px;bottom:12px;background:#0009;padding:6px 10px;border-radius:6px;font-size:12px;line-height:1.55;text-align:left"><b>操作</b><br>WASD 移動 / Shift ダッシュ<br>マウス・矢印キー 視点<br>左クリック・Space 射撃<br>右クリック長押し 照準<br>E ナイフ / F ライト<br>Esc メニュー</div><div class="h" id="ar"><div id="arr">▲</div><div id="dst"></div></div>
-<div id="ov"><h1>嵐の夜の廃墟からの脱出</h1>
-<p id="ot">モードを選んでください</p><div id="cd" style="display:none"><p>2人プレイ用ルームコード(2人とも同じ文字列を入力)<br><input id="code" placeholder="例: forest1" style="padding:8px;font-size:16px;background:#111;color:#eee;border:1px solid #666;border-radius:6px"></p></div><div id="mb"><button id="b1">1人プレイ</button><button id="b2">2人プレイ(オンライン協力)</button></div><div id="gb" style="display:none"><button id="g1">再開</button><button id="g2">タイトルに戻る</button></div><div id="pmb" style="display:none"><button id="m1">ゲームに戻る</button><button id="m2">タイトルに戻る</button></div>
-<p>雨と雷の夜、森の奥の2階建ての廃墟に迷い込んだ。建物の間取り・階段・中庭・非常口の位置は毎回ランダムに変わる。1階と2階を探索してガソリン・バッテリー・カギを集め、1階南側の非常口(緑のランプ)から出た先の道路に停まっている車へ運べば脱出成功。黒いフードを被った真っ赤な顔の大女(ボス)に銃は効かない。倒れた味方に近づいて5秒待つと蘇生できる(2人プレイ)。</p>
-<p>WASD移動 / マウスで視点(画面クリックでマウス固定。矢印キーでも可) / 左クリックかSpaceで射撃 / 右クリック長押しで照準 / Fでライト切替 / Shiftでダッシュ(スタミナ有) / Eでナイフ(近距離・弾不要) / 階段は青い印(ミニマップ) / Escでメニュー</p>
-<p>お互いの位置は分かりません(ミニマップにも出ません)。1人プレイは通信なしで完全に独立しています。2人プレイは、仲間も「2人プレイ」を選ぶと自動で合流します。</p></div>
+<div class="h" id="msg"></div><div class="h" id="el" style="left:8px;top:50%;font-size:34px;opacity:0">◀</div><div class="h" id="er" style="right:8px;top:50%;font-size:34px;opacity:0">▶</div><div class="h" id="lk" style="bottom:58px;left:50%;transform:translateX(-50%);font-size:13px;opacity:.8"></div>
+<div class="h" id="kh"><b>操作</b><br>WASD 移動 / Shift ダッシュ<br>マウス・矢印キー 視点<br>左クリック・Space 射撃<br>右クリック長押し 照準<br>E ナイフ / F ライト<br>Esc メニュー</div><div class="h" id="ar"><div id="arr">▲</div><div id="dst"></div></div>
+<div id="ov"><h1>EscapeTheRuins</h1><div id="sub">― 嵐の夜の廃墟からの脱出 ―</div>
+<p id="ot"></p>
+<div id="cd" style="display:none"><p>2人プレイ用ルームコード(2人とも同じ文字を入力)<br><input id="code" placeholder="例: ruins1"></p></div>
+<div id="mb"><button id="b1">1人でプレイ</button><button id="b2">2人で協力プレイ(オンライン)</button><button id="b3">あそびかた</button></div>
+<div id="gb" style="display:none"><button id="g1">再開</button><button id="g2">タイトルに戻る</button></div>
+<div id="pmb" style="display:none"><button id="m1">ゲームに戻る</button><button id="m2">タイトルに戻る</button></div>
+<div id="howto" style="display:none">
+<p>旅の途中、嵐の夜の森で車が故障した。逃げ込んだ先は2階建ての廃墟。建物の中を探して<b>ガソリン・バッテリー・車のカギ</b>を集め、1階の非常口(緑のランプ)から出た先の道路に停めた車まで運べば脱出成功。</p>
+<p>中はゾンビだらけ。弾は少ない。黒いフードを被った真っ赤な顔の大女(ボス)には銃もナイフも効かない。間取り・階段・中庭・非常口の位置は毎回変わる。</p>
+<p><b>操作</b> WASD 移動 / Shift ダッシュ / マウス・矢印キー 視点(画面クリックでマウス固定) / 左クリック・Space 射撃 / 右クリック長押し 照準 / E ナイフ(近距離・弾不要) / F ライト / Esc メニュー</p>
+<p><b>協力プレイ</b> 2人とも同じルームコードを入れて「2人で協力プレイ」を選ぶと合流。お互いの位置は分からない。倒れた仲間のそばで5秒待つと蘇生できる。1人プレイは通信なしで遊べる。</p>
+<button id="b4">もどる</button></div>
+</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 addEventListener('error',e=>{const m=document.getElementById('msg');m.style.opacity=1;m.textContent='エラー: '+e.message});
@@ -385,11 +409,11 @@ function shoot(){
 }
 function knife(){P.kcd=.75;P.kn=.28;swish();const fx=-Math.sin(P.yaw),fy=-Math.cos(P.yaw);let best=-1,bd=1.4;
   for(let i=0;i<W.zs.length;i++){const z=W.zs[i];if(z.hp<=0||!near(P,z,1.4))continue;const dx=z.x-P.x,dy=z.y-P.y,d=Math.hypot(dx,dy);if(d>.3&&(dx*fx+dy*fy)/d<.55)continue;if(d<bd){bd=d;best=i}}
-  if(best>=0){const z=W.zs[best];z.hp-=1;if(isHost)z.stun=.5;else queue('z',[best,1,1]);say(z.hp<=0?'ナイフで仕留めた!':'ナイフで切りつけた')}
+  if(best>=0){const z=W.zs[best];const dm=Math.random()<.3?2:1;z.hp-=dm;if(isHost)z.stun=.6;else queue('z',[best,dm,1]);say(z.hp<=0?'ナイフで仕留めた!':dm>1?'急所を切り裂いた!':'ナイフで切りつけた')}
   else if(near(P,W.boss,1.8))say('ナイフも効かない! 逃げろ!')}
 function handle(v){const a=v[2];
   if(v[1]==='i'||v[1]==='m'){const L=v[1]==='i'?W.items:W.ammo,k=L.findIndex(x=>x.id===a);if(k>=0)L.splice(k,1)}
-  else if(v[1]==='z'){const i=Array.isArray(a)?a[0]:a,z=W.zs[i];if(z&&z.hp>0){z.hp-=Array.isArray(a)?Math.min(3,+a[1]||1):1;if(Array.isArray(a)&&a[2])z.stun=.5}}
+  else if(v[1]==='z'){const i=Array.isArray(a)?a[0]:a,z=W.zs[i];if(z&&z.hp>0){z.hp-=Array.isArray(a)?Math.min(3,+a[1]||1):1;if(Array.isArray(a)&&a[2])z.stun=.6}}
   else if(v[1]==='d'&&typeof a==='string')for(const c of a)if(NAMES[c])W.dep[c]=1;
   else if(v[1]==='r'&&Array.isArray(a))for(const c of String(a[0]))if(NAMES[c])W.items.push({id:W.nid++,t:c,x:+a[1]+Math.random()*2-1,y:+a[2]+Math.random()*2-1,f:+a[3]?1:0})}
 // pathfinding over both floors (node = floor*NN + cell)
@@ -506,15 +530,24 @@ function drawMap(){
     if(expl[fo+cellOf({x:cx-1,y:cy})]||expl[fo+cellOf({x:cx+1,y:cy})]||expl[fo+cellOf({x:cx,y:cy-1})]||expl[fo+cellOf({x:cx,y:cy+1})])x.fillRect(w.x0*s,w.y0*s,Math.max(1.5,(w.x1-w.x0)*s),Math.max(1.5,(w.y1-w.y0)*s))}
   x.fillStyle='#fc3';x.fillRect(car.x*s-3,car.y*s-3,6,6);
   x.fillStyle='#fff';x.beginPath();x.arc(P.x*s,P.y*s,3,0,7);x.fill();x.strokeStyle='#fff';x.beginPath();x.moveTo(P.x*s,P.y*s);x.lineTo(P.x*s-Math.sin(P.yaw)*8,P.y*s-Math.cos(P.yaw)*8);x.stroke();
-  x.font='bold 13px sans-serif';x.fillText((P.f+1)+'F',mm.width-24,16);
+  x.font='13px DotGothic16,monospace';x.fillText((P.f+1)+'F',mm.width-24,16);
 }
 function walk(m,dt,t,i,kind){const u=m.userData,d=Math.hypot(m.position.x-(u.lx===undefined?m.position.x:u.lx),m.position.z-(u.lz===undefined?m.position.z:u.lz))/Math.max(dt,.001);
   u.lx=m.position.x;u.lz=m.position.z;u.mv=L(u.mv||0,Math.min(1,d/2),.2);
   const s=Math.sin(t*(kind===0?9:kind===2?8:5.5)+i*1.3)*.7*u.mv;u.legL.rotation.x=s;u.legR.rotation.x=kind===1?-s*.45:-s;
   const kL=u.legL.userData.k,kR=u.legR.userData.k;if(kL){kL.rotation.x=-Math.max(0,-s)*1.1;kR.rotation.x=-Math.max(0,s)*1.1}
   if(kind===1){const a=Math.sin(t*2+i)*.08;u.armL.rotation.x=1.45+a;u.armR.rotation.x=1.45-a}else if(kind===2){u.armL.rotation.x=s*.5;u.armR.rotation.x=-s*.5}}
+let TD=false;
+function titleShot(){const ex=W.ex;P.x=ex+.35;P.y=MAP+3.3;P.f=0;P.yaw=0;P.pit=0;P.al=1;
+  meM.visible=true;meM.position.set(P.x,0,P.y);meM.rotation.set(0,.12,0);const u=meM.userData;slashPose(u,0);u.legL.rotation.x=.28;u.legR.rotation.x=-.32;if(u.legL.userData.k){u.legL.userData.k.rotation.x=-.08;u.legR.userData.k.rotation.x=-.4}
+  for(const m of zm)m.visible=false;if(bm)bm.visible=false;trc.visible=false;fl.intensity=0;
+  cam.fov=52;cam.updateProjectionMatrix();cam.position.set(ex+2.4,1.15,MAP+8.6);cam.lookAt(ex-.2,2.7,MAP);
+  sp.intensity=3.6;sp.position.set(P.x+.15,1.5,P.y-.2);sp.target.position.set(ex-.1,1.3,MAP-1.5);
+  amb.intensity=.8;moon.intensity=.55;scene.fog.color.setRGB(.05,.07,.12);rend.setClearColor(scene.fog.color);updRain(.016)}
 function render(dt){
   if(!W)return;
+  if(ovMode==='title'){if(!TD)titleShot();return}
+  if(bm)bm.visible=true;
   const t=performance.now()/1000;
   camUpdate(dt);updRain(dt);lightning(dt,t);sp.intensity=lightOn?3.6:0;fl.intensity=flash>0?5:0;flash-=dt;tracer-=dt;if(tracer<=0)trc.visible=false;
   const k=Math.min(1,dt*10);
@@ -541,7 +574,7 @@ function render(dt){
   if(W.over&&started){if(ovMode!=='over'){showOv('over');try{document.exitPointerLock()}catch(e){}}}else if(ovMode==='over')showOv('')
 }
 // ---- input / start
-function resize(){const h=240,w=Math.round(h*innerWidth/innerHeight);rend.setPixelRatio(1);rend.setSize(w,h,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+function resize(){TD=false;const h=240,w=Math.round(h*innerWidth/innerHeight);rend.setPixelRatio(1);rend.setSize(w,h,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
 addEventListener('keydown',e=>{keys[e.code]=1;if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault();if(e.code==='KeyF'&&!e.repeat&&started){lightOn=!lightOn;say(lightOn?'ライトON':'ライトOFF')}
   if(e.code==='KeyR'&&ovMode==='over')restart();
@@ -559,15 +592,15 @@ addEventListener('mousemove',e=>{mx=e.clientX;mIn=true;if(!playing())return;cons
 document.addEventListener('pointerlockchange',()=>{const was=locked;locked=document.pointerLockElement===$('cv');mIn=false;mx=-1;if(was&&!locked&&playing()&&!(W&&W.over))openMenu()});
 function lock(){try{const r=$('cv').requestPointerLock();if(r&&r.catch)r.catch(()=>{})}catch(e){}}
 function go(m){if(started)return;if(m===2&&!HAS_RT&&!$('code').value.trim()){$('ot').textContent='ルームコードを入力してください';return}
-  mode=m;started=true;showOv('');audio();if(!rainOn){rainOn=1;rainSnd()}if(m===2)connect();lock();pres()}
-$('b1').onclick=e=>{e.stopPropagation();go(1)};$('b2').onclick=e=>{e.stopPropagation();go(2)};
+  mode=m;respawn(0);started=true;showOv('');audio();if(!rainOn){rainOn=1;rainSnd()}if(m===2)connect();lock();pres()}
+$('b1').onclick=e=>{e.stopPropagation();go(1)};$('b3').onclick=e=>{e.stopPropagation();$('mb').style.display='none';$('cd').style.display='none';$('howto').style.display='block'};$('b4').onclick=e=>{e.stopPropagation();showOv('title')};$('b2').onclick=e=>{e.stopPropagation();go(2)};
 $('ov').addEventListener('click',()=>{if(started&&!ovMode&&!(W&&W.over))lock()});
 $('cv').addEventListener('click',()=>{if(started&&!locked)lock()});
 const HAS_RT=!!(window.claude&&claude.use);let ovMode='title',rainOn=0;
-function showOv(m){ovMode=m;const o=$('ov');o.style.display=m?'flex':'none';$('mb').style.display=m==='title'?'block':'none';$('cd').style.display=(m==='title'&&!HAS_RT)?'block':'none';$('gb').style.display=m==='over'?'block':'none';$('pmb').style.display=m==='menu'?'block':'none';
+function showOv(m){ovMode=m;const o=$('ov');o.style.display=m?'flex':'none';$('mb').style.display=m==='title'?'block':'none';$('cd').style.display=(m==='title'&&!HAS_RT)?'block':'none';$('gb').style.display=m==='over'?'block':'none';$('pmb').style.display=m==='menu'?'block':'none';document.body.classList.toggle('ttl',m==='title');$('sub').style.display=m==='title'?'block':'none';$('howto').style.display='none';TD=false;
   const h=o.querySelector('h1');
   if(m==='over'){const can=mode===1||isHost;h.textContent=W.over===2?'脱出成功!':'全滅…';$('ot').textContent=W.over===2?'車は夜の道路を走り去った…':can?'再開するか、タイトルに戻れます':'ホストの再開を待っています(タイトルには戻れます)';$('g1').disabled=!can;$('g1').style.opacity=can?1:.4}
-  else if(m==='title'){h.textContent='嵐の夜の廃墟からの脱出';$('ot').textContent='モードを選んでください'}
+  else if(m==='title'){h.textContent='EscapeTheRuins';$('ot').textContent=''}
   else if(m==='menu'){h.textContent='メニュー';$('ot').textContent=mode===2?'協力プレイ中はゲームは止まりません':'一時停止中'}}
 function openMenu(){if(!started||ovMode)return;for(const k in keys)keys[k]=0;showOv('menu')}
 function closeMenu(){if(ovMode!=='menu')return;showOv('');lock()}
@@ -610,7 +643,7 @@ async function connect(){
   say(room?'オンライン接続OK。仲間が同じ手順で入ると自動で合流します':'オンラインに接続できません(ソロで続行)')}
 setInterval(pres,70);
 let last=performance.now();
-(function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;if(started&&!(ovMode==='menu'&&mode===1))tick(dt);render(dt);rend.render(scene,cam);requestAnimationFrame(loop)})(last);
+(function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;if(started&&!(ovMode==='menu'&&mode===1))tick(dt);render(dt);if(ovMode!=='title'||!TD){rend.render(scene,cam);if(ovMode==='title')TD=true}requestAnimationFrame(loop)})(last);
 </script>
 </body>
 </html>
