@@ -60,7 +60,7 @@ body.ttl.how #ov h1{display:none}body.ttl.how #ov{justify-content:center;padding
 <p>――嵐の夜だった。森を抜ける峠道で、車のエンジンが不意に息絶えた。助けを求めて雨の中を歩き、たどり着いたのは二階建ての古い廃墟だけだった。</p>
 <p>壁の向こうから、人のものとは思えない呻き声が聞こえる。だが車を動かすには<b>ガソリン</b>、<b>バッテリー</b>、そして<b>車のカギ</b>が要る。どれもこの建物のどこかにあるはずだ。三つを揃え、一階の非常口――緑のランプが灯る扉――を抜けて、外の道路に停めた車まで運べ。</p>
 <p>弾はわずかしかない。そして、黒いフードを被った真っ赤な顔の女……あれには銃もナイフも通じない。姿を見たら、ただ逃げろ。この建物は、訪れるたびにその姿を変える。</p>
-<p>廃墟のあちこちに古いラジオが残されている。そばでEを押して音を流せば、ゾンビもあの女も音のする方へ引き寄せられる。だが群がった奴らは、すぐにそれを壊してしまう。使えるのは一度きりの囮だ。</p>
+<p>廃墟の部屋のいくつかには、机の上に古いラジオが残されている。そばでEを押して音を流せば、ゾンビもあの女も音のする方へ引き寄せられる。だが群がった奴らは、すぐにそれを壊してしまう。使えるのは一度きりの囮だ。</p>
 <p><b>心得</b><br>WASD 歩く / Shift 走る / マウス・矢印キー 見回す(画面をクリックでマウスを固定)<br>マウスホイール・Q 銃とナイフの持ち替え<br>右クリック長押し 構える / 左クリック・Space 撃つ・切りつける<br>E ラジオを流す(近くで) / F 懐中電灯 / Esc メニュー</p>
 <p><b>二人で挑むなら</b><br>同じ合言葉(ルームコード)を決め、「2人で協力プレイ」を選べ。はぐれた相棒の居場所は分からない。倒れた相棒のそばで5秒、手を貸せば再び立ち上がらせられる。</p>
 <button id="b4">もどる</button></div>
@@ -73,7 +73,7 @@ addEventListener('error',e=>{const m=document.getElementById('msg');m.style.opac
 const SNAP='vec2 ps1g=vec2(256.,192.);gl_Position.xy=floor(gl_Position.xy/gl_Position.w*ps1g+.5)/ps1g*gl_Position.w;';
 const DITH='{float q=(mod(gl_FragCoord.x,2.)+mod(gl_FragCoord.y,2.)*2.)/4.-.375;gl_FragColor.rgb=floor(gl_FragColor.rgb*20.+.5+q)/20.;}';
 for(const k of ['MeshLambertMaterial','MeshBasicMaterial']){const O=THREE[k];THREE[k]=class extends O{constructor(p){super(p);this.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n'+SNAP);sh.fragmentShader=sh.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\n'+DITH)}}}}
-const VERSION='1.1.0';
+const VERSION='1.1.1';
 const $=i=>document.getElementById(i),NAMES={F:'ガソリン',B:'バッテリー',K:'カギ'},COL={F:0xff4433,B:0xffee33,K:0xffbb22};
 // building grid: C=corridor, R=room cell. 2 floors
 const PAT='CRRCRRCRRCRRC',N=13,NN=N*N,T=.3,WH=3.6,FH=3.8,keys={};
@@ -151,8 +151,11 @@ function build(seed){
   const away=(x,y,f,m)=>[...w.items,...w.ammo,w.boss].every(o=>o.f!==f||Math.hypot(o.x-x,o.y-y)>m);
   for(let i=0;i<34;i++){const f=i%2,[a,b]=pick(rcs[f]),c=cc(a,b),x=c.x+(rnd()<.5?-1:1)*r(2.4,3.2),y=c.y+(rnd()<.5?-1:1)*r(2.4,3.2);
     if(away(x,y,f,2.6))w.walls.push({x0:x-.7,x1:x+.7,y0:y-.7,y1:y+.7,h:1.2,c:1,f})}
-  w.radios=[];for(let f=0;f<2;f++){const cs=[];for(let a=0;a<N;a++)for(let b=0;b<N;b++)if(ids[f][a][b]===-1&&!isStair(a*N+b)&&(a%3===0)!==(b%3===0))cs.push([a,b]);cs.sort(()=>rnd()-.5);
-    const got=[];for(const[a,b]of cs){const c=cc(a,b);if(got.length<2&&got.every(g=>Math.hypot(g.x-c.x,g.y-c.y)>MAP*.35)){got.push(c);w.radios.push({id:w.radios.length,x:c.x+(a%3===0?r(-2,2):r(-.7,.7)),y:c.y+(a%3===0?r(-.7,.7):r(-2,2)),f,s:0,t:0,d:null,rot:r(0,6.28)})}}}
+  // radios sit on a small table near the wall of a room (2 per floor, far apart)
+  w.radios=[];for(let f=0;f<2;f++){const cs=rcs[f].slice().sort(()=>rnd()-.5),got=[];
+    for(const[a,b]of cs){if(got.length>=2)break;const c=cc(a,b),hw=(XS[b+1]-XS[b])/2,hh=(XS[a+1]-XS[a])/2,sx=rnd()<.5?-1:1,sy=rnd()<.5?-1:1,x=c.x+sx*(hw-1.05),y=c.y+sy*(hh-.85);
+      if(!got.every(g=>Math.hypot(g.x-x,g.y-y)>MAP*.35)||!away(x,y,f,1.8)||w.walls.some(q=>q.c&&(q.f||0)===f&&Math.hypot((q.x0+q.x1)/2-x,(q.y0+q.y1)/2-y)<1.6))continue;
+      got.push({x,y});w.walls.push({x0:x-.45,x1:x+.45,y0:y-.3,y1:y+.3,h:.75,c:1,f});w.radios.push({id:w.radios.length,x,y,f,s:0,t:0,d:null,rot:(rnd()-.5)*.6})}}
   w.wf=[0,1].map(f=>w.walls.filter(q=>(q.f||0)===f));
   const cx=ex;w.inv.push({x0:cx-16.3,x1:cx-16,y0:MAP,y1:MAP+OUT+.3,f:0},{x0:cx+16,x1:cx+16.3,y0:MAP,y1:MAP+OUT+.3,f:0},{x0:cx-16.3,x1:cx+16.3,y0:MAP+OUT,y1:MAP+OUT+.3,f:0});
   while(w.zs.length<30){const p=cellPos(w.zs.length%2),z={x:p.x,y:p.y,f:p.f,hp:3,dx:0,dy:0,wt:0,cd:0};
@@ -392,7 +395,7 @@ function mkScene(){
   const hl=new THREE.SpotLight(0xfff0c8,3,60,.45,.5,1);hl.position.set(car.x+2.3,.8,car.y);hl.target.position.set(car.x+40,0,car.y);root.add(hl,hl.target);
   for(const R of W.radios){const g=new THREE.Group();g.add(at(B(.44,.27,.16,0x3a2a1c),0,0,0),at(B(.22,.19,.012,0x1a1a1a),-.07,0,-.084),at(B(.07,.07,.02,0xb8a070),.13,.05,-.085),at(B(.3,.03,.03,0x222222),0,.16,0));
     const an=C(.006,.006,.55,0x999999,4);an.position.set(.16,.4,0);an.rotation.z=-.35;g.add(an);const lg=B(.03,.03,.012,0x30ff60,0x30ff60);lg.position.set(.13,-.06,-.086);g.add(lg);
-    g.position.set(R.x,R.f*FH+.135,R.y);g.rotation.y=R.rot;root.add(g);R.mesh=g;R.lamp=lg}
+    g.position.set(R.x,R.f*FH+.885,R.y);g.rotation.y=R.rot;root.add(g);R.mesh=g;R.lamp=lg}
   W.zs.forEach((_,i)=>{const g=zombie(i);root.add(g);zm.push(g)});
   bm=bossModel();root.add(bm);
 }
@@ -445,7 +448,7 @@ function tgtOf(k,j){const kk=j%NN,c=cc((kk/N)|0,kk%N),jf=j>=NN?1:0;
 function act(e,sp,det,rad,ms,dt){
   let b=null,bd=1e9;for(const m of ms){const dd=Math.hypot(m.p.x-e.x,m.p.y-e.y)+((m.p.f||0)!==(e.f||0)?25:0);if(dd<bd){bd=dd;b=m}}
   let rb=null,rbd=1e9;for(const R of W.radios)if(R.s===1&&R.d){const dv=R.d[nodeOf(e)];if(dv>=0&&dv<=14){const dd=Math.hypot(R.x-e.x,R.y-e.y)+((R.f||0)!==(e.f||0)?25:0);if(dd<rbd){rbd=dd;rb={p:R,d:R.d}}}}
-  if(rb&&!(b&&bd<3.5&&(b.p.f||0)===(e.f||0)&&los(e,b.p,bd))){b=rb;bd=rbd}
+  if(rb&&!(b&&bd<3.5&&(b.p.f||0)===(e.f||0)&&los(e,b.p,bd))){b=rb;bd=rbd;det=Math.max(det,14)}
   const k=nodeOf(e);let tx=null,ty=0;
   if(b){const dv=b.d[k],same=(b.p.f||0)===(e.f||0);
     if(same&&bd<18&&bd>.01&&los(e,b.p,bd)){tx=b.p.x;ty=b.p.y}
@@ -596,7 +599,7 @@ function render(dt){
   if(!W)return;
   if(ovMode==='title'){if(!TD)titleShot();return}
   if(bm)bm.visible=true;
-  for(const R of W.radios){if(!R.mesh)continue;R.lamp.visible=R.s===1&&Math.sin(t*12)>0;if(R.s===1){const j=Math.sin(t*40)*.006;R.mesh.position.y=R.f*FH+.135+Math.abs(j)}else if(R.s===2){R.mesh.rotation.z=1.25;R.mesh.position.y=R.f*FH+.2}}
+  {const tr=performance.now()/1000;for(const R of W.radios){if(!R.mesh)continue;R.lamp.visible=R.s===1&&Math.sin(tr*12)>0;if(R.s===1)R.mesh.position.y=R.f*FH+.885+Math.abs(Math.sin(tr*40))*.006;else if(R.s===2){R.mesh.rotation.z=1.25;R.mesh.position.y=R.f*FH+.95}}}
   const t=performance.now()/1000;
   camUpdate(dt);updRain(dt);lightning(dt,t);sp.intensity=lightOn?3.6:0;fl.intensity=flash>0?5:0;flash-=dt;tracer-=dt;if(tracer<=0)trc.visible=false;
   const k=Math.min(1,dt*10);
