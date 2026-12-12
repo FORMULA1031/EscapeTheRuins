@@ -32,9 +32,9 @@ canvas#cv{cursor:none;display:block;width:100%;height:100%;image-rendering:pixel
 <div class="h" id="msg"></div><div class="h" id="el" style="left:8px;top:50%;font-size:34px;opacity:0">◀</div><div class="h" id="er" style="right:8px;top:50%;font-size:34px;opacity:0">▶</div><div class="h" id="lk" style="bottom:52px;left:50%;transform:translateX(-50%);font-size:12px;opacity:.75"></div>
 <div class="h" id="ar"><div id="arr">▲</div><div id="dst"></div></div>
 <div id="ov"><h1>嵐の夜の廃墟からの脱出</h1>
-<p id="ot">モードを選んでください</p><div id="cd" style="display:none"><p>2人プレイ用ルームコード(2人とも同じ文字列を入力)<br><input id="code" placeholder="例: forest1" style="padding:8px;font-size:16px;background:#111;color:#eee;border:1px solid #666;border-radius:6px"></p></div><div id="mb"><button id="b1">1人プレイ</button><button id="b2">2人プレイ(オンライン協力)</button></div><div id="gb" style="display:none"><button id="g1">再開</button><button id="g2">タイトルに戻る</button></div>
+<p id="ot">モードを選んでください</p><div id="cd" style="display:none"><p>2人プレイ用ルームコード(2人とも同じ文字列を入力)<br><input id="code" placeholder="例: forest1" style="padding:8px;font-size:16px;background:#111;color:#eee;border:1px solid #666;border-radius:6px"></p></div><div id="mb"><button id="b1">1人プレイ</button><button id="b2">2人プレイ(オンライン協力)</button></div><div id="gb" style="display:none"><button id="g1">再開</button><button id="g2">タイトルに戻る</button></div><div id="pmb" style="display:none"><button id="m1">ゲームに戻る</button><button id="m2">タイトルに戻る</button></div>
 <p>雨と雷の夜、森の奥の2階建ての廃墟に迷い込んだ。建物の間取り・階段・中庭・非常口の位置は毎回ランダムに変わる。1階と2階を探索してガソリン・バッテリー・カギを集め、1階南側の非常口(緑のランプ)から出た先の道路に停まっている車へ運べば脱出成功。黒いフードを被った真っ赤な顔の大女(ボス)に銃は効かない。倒れた味方に近づいて5秒待つと蘇生できる(2人プレイ)。</p>
-<p>WASD移動 / マウスで視点(画面クリックでマウス固定。矢印キーでも可) / 左クリックかSpaceで射撃 / 右クリック長押しで照準 / Fでライト切替 / Shiftでダッシュ(スタミナ有) / 階段は青い印(ミニマップ)</p>
+<p>WASD移動 / マウスで視点(画面クリックでマウス固定。矢印キーでも可) / 左クリックかSpaceで射撃 / 右クリック長押しで照準 / Fでライト切替 / Shiftでダッシュ(スタミナ有) / 階段は青い印(ミニマップ) / Escでメニュー</p>
 <p>お互いの位置は分かりません(ミニマップにも出ません)。1人プレイは通信なしで完全に独立しています。2人プレイは、仲間も「2人プレイ」を選ぶと自動で合流します。</p></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -399,7 +399,7 @@ function sim(dt){
 }
 function net(){
   const all=room?room.peers().filter(p=>p.presence&&p.presence.g):[];
-  others=all.filter(p=>!p.isMe&&p.kind==='viewer');
+  const before=others.length;others=all.filter(p=>!p.isMe&&p.kind==='viewer');if(started&&mode===2&&!before&&others.length)say('仲間が合流した!');
   const mine=all.find(p=>p.sameTab),mp=(window.myPeer=mine?mine.peer:'')||'~',ear=others.filter(p=>p.presence.t<myT||(p.presence.t===myT&&p.peer<mp));
   const was=isHost;isHost=!ear.length;hostPeer=isHost?null:ear.sort((a,b)=>a.presence.t-b.presence.t||(a.peer<b.peer?-1:1))[0];
   if(was&&!isHost)ack={};
@@ -510,7 +510,8 @@ function render(dt){
 function resize(){const h=240,w=Math.round(h*innerWidth/innerHeight);rend.setPixelRatio(1);rend.setSize(w,h,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
 addEventListener('keydown',e=>{keys[e.code]=1;if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault();if(e.code==='KeyF'&&!e.repeat&&started){lightOn=!lightOn;say(lightOn?'ライトON':'ライトOFF')}
-  if(e.code==='KeyR'&&ovMode==='over')restart()});
+  if(e.code==='KeyR'&&ovMode==='over')restart();
+  if(e.code==='Escape'&&!e.repeat){if(ovMode==='menu')closeMenu();else if(playing()&&!locked)openMenu()}});
 addEventListener('keyup',e=>keys[e.code]=0);
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0;mIn=false});
 addEventListener('contextmenu',e=>e.preventDefault());
@@ -521,25 +522,45 @@ addEventListener('mousedown',e=>{if(e.button===2)keys.Aim=1;else if(e.button===0
 addEventListener('mouseup',e=>{if(e.button===2)keys.Aim=0;else keys.Mouse=0});
 // mouse look: only actual movement turns the view; large jumps (pointer-lock glitches) are clamped
 addEventListener('mousemove',e=>{mx=e.clientX;mIn=true;if(!playing())return;const cl=v=>Math.max(-60,Math.min(60,v||0)),s=.0023*(1-.5*aim);P.yaw-=cl(e.movementX)*s;P.pit=Math.max(-1.1,Math.min(1.1,P.pit-cl(e.movementY)*s))});
-document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===$('cv');mIn=false;mx=-1});
+document.addEventListener('pointerlockchange',()=>{const was=locked;locked=document.pointerLockElement===$('cv');mIn=false;mx=-1;if(was&&!locked&&playing()&&!(W&&W.over))openMenu()});
 function lock(){try{const r=$('cv').requestPointerLock();if(r&&r.catch)r.catch(()=>{})}catch(e){}}
 function go(m){if(started)return;if(m===2&&!HAS_RT&&!$('code').value.trim()){$('ot').textContent='ルームコードを入力してください';return}
   mode=m;started=true;showOv('');audio();if(!rainOn){rainOn=1;rainSnd()}if(m===2)connect();lock();pres()}
 $('b1').onclick=e=>{e.stopPropagation();go(1)};$('b2').onclick=e=>{e.stopPropagation();go(2)};
-$('ov').addEventListener('click',()=>{if(started&&!(W&&W.over))lock()});
+$('ov').addEventListener('click',()=>{if(started&&!ovMode&&!(W&&W.over))lock()});
 $('cv').addEventListener('click',()=>{if(started&&!locked)lock()});
 const HAS_RT=!!(window.claude&&claude.use);let ovMode='title',rainOn=0;
-function showOv(m){ovMode=m;const o=$('ov');o.style.display=m?'flex':'none';$('mb').style.display=m==='title'?'block':'none';$('cd').style.display=(m==='title'&&!HAS_RT)?'block':'none';$('gb').style.display=m==='over'?'block':'none';
+function showOv(m){ovMode=m;const o=$('ov');o.style.display=m?'flex':'none';$('mb').style.display=m==='title'?'block':'none';$('cd').style.display=(m==='title'&&!HAS_RT)?'block':'none';$('gb').style.display=m==='over'?'block':'none';$('pmb').style.display=m==='menu'?'block':'none';
   const h=o.querySelector('h1');
   if(m==='over'){const can=mode===1||isHost;h.textContent=W.over===2?'脱出成功!':'全滅…';$('ot').textContent=W.over===2?'車は夜の道路を走り去った…':can?'再開するか、タイトルに戻れます':'ホストの再開を待っています(タイトルには戻れます)';$('g1').disabled=!can;$('g1').style.opacity=can?1:.4}
-  else if(m==='title'){h.textContent='嵐の夜の廃墟からの脱出';$('ot').textContent='モードを選んでください'}}
+  else if(m==='title'){h.textContent='嵐の夜の廃墟からの脱出';$('ot').textContent='モードを選んでください'}
+  else if(m==='menu'){h.textContent='メニュー';$('ot').textContent=mode===2?'協力プレイ中はゲームは止まりません':'一時停止中'}}
+function openMenu(){if(!started||ovMode)return;for(const k in keys)keys[k]=0;showOv('menu')}
+function closeMenu(){if(ovMode!=='menu')return;showOv('');lock()}
+$('m1').onclick=e=>{e.stopPropagation();closeMenu()};$('m2').onclick=e=>{e.stopPropagation();toTitle()};
 function restart(){if(!(mode===1||isHost)){say('ホストの再開を待っています');return}newWorld(Math.floor(Math.random()*1e9));respawn(0);ack={};lastSeq={};showOv('');lock()}
 function toTitle(){started=false;mode=0;if(room){try{room.presence({g:null,w:null,s:null,ev:null}).catch(()=>{});if(room.leave)room.leave()}catch(e){}}room=null;others=[];isHost=true;myT=Date.now();pend.clear();evs=[];try{document.exitPointerLock()}catch(e){}for(const k in keys)keys[k]=0;newWorld(Math.floor(Math.random()*1e9));respawn(0);showOv('title')}
 $('g1').onclick=e=>{e.stopPropagation();restart()};$('g2').onclick=e=>{e.stopPropagation();toTitle()};
 // serverless-host multiplayer (GitHub Pages etc.): WebRTC via PeerJS cloud signaling
+function roomKey(v){v=(v||'').trim().toLowerCase();let h=2166136261;for(const ch of v){h^=ch.codePointAt(0);h=Math.imul(h,16777619)>>>0}return 'r'+h.toString(36)}
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+// relay through public MQTT brokers over WSS: both players connect outward, so home routers/NAT never block the match
+function mq(code){return new Promise(async resolve=>{
+  try{if(!window.mqtt)await loadScript('https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js')}catch(e){return resolve(null)}
+  const topic='fesc3d/v2/'+code,me=Math.random().toString(36).slice(2,10),remote={},seen={},cls=[];let own={},done=false;
+  const fin=v=>{if(!done){done=true;resolve(v)}};
+  const api={peers(){const now=Date.now(),a=[{peer:me,isMe:true,sameTab:true,kind:'viewer',presence:own}];for(const id in remote)if(now-seen[id]<4000)a.push({peer:id,isMe:false,sameTab:false,kind:'viewer',presence:remote[id]});return a},
+    presence(o){for(const k in o){if(o[k]===null)delete own[k];else own[k]=o[k]}const s=JSON.stringify({id:me,p:own});for(const c of cls)if(c.connected)try{c.publish(topic,s,{qos:0})}catch(e){}return Promise.resolve()},
+    leave(){for(const c of cls){try{c.publish(topic,JSON.stringify({id:me,bye:1}));c.end(true)}catch(e){}}}};
+  for(const url of['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt']){
+    try{const c=mqtt.connect(url,{clientId:'fe'+me+cls.length,connectTimeout:6000,reconnectPeriod:3000,clean:true});cls.push(c);
+      c.on('connect',()=>{c.subscribe(topic,{qos:0});fin(api)});
+      c.on('message',(t,m)=>{try{const d=JSON.parse(m.toString());if(d.id===me)return;if(d.bye){delete remote[d.id];return}remote[d.id]=d.p;seen[d.id]=Date.now()}catch(e){}});
+      c.on('error',()=>{})}catch(e){}}
+  setTimeout(()=>fin(null),8000)})}
 function loadPeer(){return new Promise((res,rej)=>{if(window.Peer)return res();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
 function p2p(code){return new Promise(resolve=>{
-  const base='fesc3d-'+(code.replace(/[^A-Za-z0-9]/g,'').slice(0,24)||'room'),conns=new Map(),remote={};let myId='me',own={},pr,done=false;
+  const base='fesc3d-'+code,conns=new Map(),remote={};let myId='me',own={},pr,done=false;
   const fin=v=>{if(!done){done=true;resolve(v)}};
   const api={peers(){const a=[{peer:myId,isMe:true,sameTab:true,kind:'viewer',presence:own}];for(const[id,c]of conns)if(c.open)a.push({peer:id,isMe:false,sameTab:false,kind:'viewer',presence:remote[id]||{}});return a},
     presence(o){for(const k in o){if(o[k]===null)delete own[k];else own[k]=o[k]}const s=JSON.stringify(own);for(const c of conns.values())if(c.open)try{c.send(s)}catch(e){}return Promise.resolve()},
@@ -551,11 +572,11 @@ function p2p(code){return new Promise(resolve=>{
 newWorld(Math.floor(Math.random()*1e9));respawn(0);showOv('title');
 async function connect(){
   try{if(HAS_RT)room=await claude.use('room')}catch(e){}
-  if(!room&&!HAS_RT){const code=($('code').value||'').trim();say('接続中…');try{await loadPeer();room=await p2p(code)}catch(e){}}
+  if(!room&&!HAS_RT){const code=roomKey($('code').value);say('接続中…');room=await mq(code);if(!room){try{await loadPeer();room=await p2p(code)}catch(e){}}}
   say(room?'オンライン接続OK。仲間が同じ手順で入ると自動で合流します':'オンラインに接続できません(ソロで続行)')}
 setInterval(pres,70);
 let last=performance.now();
-(function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;if(started)tick(dt);render(dt);rend.render(scene,cam);requestAnimationFrame(loop)})(last);
+(function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;if(started&&!(ovMode==='menu'&&mode===1))tick(dt);render(dt);rend.render(scene,cam);requestAnimationFrame(loop)})(last);
 </script>
 </body>
 </html>
