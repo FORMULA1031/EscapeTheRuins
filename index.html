@@ -79,7 +79,7 @@ addEventListener('error',e=>{const m=document.getElementById('msg');m.style.opac
 const SNAP='vec2 ps1g=vec2(256.,192.);gl_Position.xy=floor(gl_Position.xy/gl_Position.w*ps1g+.5)/ps1g*gl_Position.w;';
 const DITH='{float q=(mod(gl_FragCoord.x,2.)+mod(gl_FragCoord.y,2.)*2.)/4.-.375;gl_FragColor.rgb=floor(gl_FragColor.rgb*20.+.5+q)/20.;}';
 for(const k of ['MeshLambertMaterial','MeshBasicMaterial']){const O=THREE[k];THREE[k]=class extends O{constructor(p){super(p);this.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n'+SNAP);sh.fragmentShader=sh.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\n'+DITH)}}}}
-const VERSION='1.5.0';
+const VERSION='1.6.0';
 const DIFFS={easy:{n:'イージー',zc:14,dmg:7,bd:25,sp:2.6,am:16,pk:14,wp:[30,45]},normal:{n:'ノーマル',zc:20,dmg:9,bd:35,sp:2.9,am:13,pk:12,wp:[20,34]},hard:{n:'ハード',zc:28,dmg:13,bd:50,sp:3.3,am:9,pk:9,wp:[12,22]}};
 let DIFF='normal';const DF=()=>DIFFS[DIFF]||DIFFS.normal;
 const $=i=>document.getElementById(i),NAMES={F:'ガソリン',B:'バッテリー',K:'カギ'},COL={F:0xff4433,B:0xffee33,K:0xffbb22};
@@ -236,6 +236,27 @@ function gunshot(v,pan){if(!AC||v<.02)return;const n=AC.currentTime,s=AC.createB
   let out=AC.destination;if(AC.createStereoPanner&&pan){const pp=AC.createStereoPanner();pp.pan.value=pan;pp.connect(AC.destination);out=pp}
   s.connect(f);f.connect(g);g.connect(out);o.connect(og);og.connect(out);s.start(n,Math.random()*2);s.stop(n+.45);o.start(n);o.stop(n+.24)}
 function dryClick(){if(!AC)return;const n=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=1800;g.gain.setValueAtTime(.12,n);g.gain.exponentialRampToValueAtTime(.0001,n+.04);o.connect(g);g.connect(AC.destination);o.start(n);o.stop(n+.05)}
+const BF={t:0,k:false};
+function bossStep(v,pan,alt){if(!AC||v<.02)return;const n=AC.currentTime;let out=AC.destination;if(AC.createStereoPanner){const pp=AC.createStereoPanner();pp.pan.value=pan;pp.connect(AC.destination);out=pp}
+  const o=AC.createOscillator(),og=AC.createGain();o.type='sine';o.frequency.setValueAtTime(alt?64:58,n);o.frequency.exponentialRampToValueAtTime(30,n+.22);og.gain.setValueAtTime(.0001,n);og.gain.exponentialRampToValueAtTime(v*1.1,n+.015);og.gain.exponentialRampToValueAtTime(.0001,n+.38);o.connect(og);og.connect(out);o.start(n);o.stop(n+.4);
+  const s=AC.createBufferSource();s.buffer=NB||(NB=noise(3));const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=alt?520:420;const g=AC.createGain();g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v*.55,n+.01);g.gain.exponentialRampToValueAtTime(.0001,n+.16);s.connect(f);f.connect(g);g.connect(out);s.start(n,Math.random()*2);s.stop(n+.18);
+  const c=AC.createOscillator(),cg=AC.createGain(),cf=AC.createBiquadFilter();c.type='sawtooth';c.frequency.setValueAtTime(140+Math.random()*40,n+.06);c.frequency.linearRampToValueAtTime(95,n+.35);cf.type='bandpass';cf.frequency.value=900;cf.Q.value=8;cg.gain.setValueAtTime(.0001,n+.05);cg.gain.exponentialRampToValueAtTime(v*.06,n+.1);cg.gain.exponentialRampToValueAtTime(.0001,n+.36);c.connect(cf);cf.connect(cg);cg.connect(out);c.start(n+.05);c.stop(n+.38)}
+// title BGM: low detuned drone, wind, sparse minor music-box notes through a dark echo
+let BGM=null;
+function bgmStart(){if(!AC||BGM)return;const n=AC.currentTime,m=AC.createGain();m.gain.setValueAtTime(.0001,n);m.gain.exponentialRampToValueAtTime(.55,n+4);m.connect(AC.destination);const nodes=[];
+  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=260;lp.Q.value=2;const dg=AC.createGain();dg.gain.value=.16;lp.connect(dg);dg.connect(m);
+  for(const[f,t]of[[55,'sawtooth'],[55.7,'sawtooth'],[82.4,'triangle'],[77.8,'triangle']]){const o=AC.createOscillator();o.type=t;o.frequency.value=f;const g=AC.createGain();g.gain.value=t==='triangle'?.35:.5;o.connect(g);g.connect(lp);o.start(n);nodes.push(o)}
+  const lf=AC.createOscillator(),lg=AC.createGain();lf.frequency.value=.06;lg.gain.value=140;lf.connect(lg);lg.connect(lp.frequency);lf.start(n);nodes.push(lf);
+  const w=AC.createBufferSource();w.buffer=NB||(NB=noise(3));w.loop=true;const wf=AC.createBiquadFilter();wf.type='bandpass';wf.frequency.value=480;wf.Q.value=.8;const wg=AC.createGain();wg.gain.value=.05;
+  const wl=AC.createOscillator(),wlg=AC.createGain();wl.frequency.value=.09;wlg.gain.value=240;wl.connect(wlg);wlg.connect(wf.frequency);w.connect(wf);wf.connect(wg);wg.connect(m);w.start(n);wl.start(n);nodes.push(w,wl);
+  const d=AC.createDelay(2);d.delayTime.value=.72;const fb=AC.createGain();fb.gain.value=.5;const df=AC.createBiquadFilter();df.type='lowpass';df.frequency.value=1600;d.connect(df);df.connect(fb);fb.connect(d);df.connect(m);
+  BGM={m,nodes,d,t:2.5,i:0}}
+function bgmNote(){const b=BGM,n=AC.currentTime,sc=[220,261.6,329.6,311.1,207.7,246.9,174.6,415.3],f=sc[Math.floor(Math.random()*sc.length)]*(Math.random()<.25?2:1);
+  for(const[k,gv]of[[1,.07],[2.01,.018]]){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f*k;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(gv,n+.01);g.gain.exponentialRampToValueAtTime(.0001,n+3.2);o.connect(g);g.connect(b.m);g.connect(b.d);o.start(n);o.stop(n+3.3)}}
+function bgmStop(){if(!BGM||!AC)return;const b=BGM,n=AC.currentTime;BGM=null;b.m.gain.cancelScheduledValues(n);b.m.gain.setValueAtTime(Math.max(.0001,b.m.gain.value),n);b.m.gain.exponentialRampToValueAtTime(.0001,n+1.4);setTimeout(()=>{for(const x of b.nodes)try{x.stop()}catch(e){}try{b.m.disconnect()}catch(e){}},1600)}
+function bgmTick(dt){if(ovMode==='title'){if(AC&&!BGM)bgmStart();if(BGM){BGM.t-=dt;if(BGM.t<=0){BGM.t=(BGM.i++%4===3?4.5:1.6)+Math.random()*2.4;bgmNote()}}}else if(BGM)bgmStop();
+  const v=$('ver');if(v){const tx='Ver '+VERSION+(AC?'':'   ― 画面をクリックすると音が鳴ります ―');if(v.textContent!==tx)v.textContent=tx}}
+addEventListener('pointerdown',()=>{if(ovMode==='title')audio()});addEventListener('keydown',()=>{if(ovMode==='title')audio()});
 const ZT=[];let hbT=0,bgT=3;
 let RBF=null;function radioBuf(){if(RBF)return RBF;const sr=AC.sampleRate,len=sr*4,b=AC.createBuffer(1,len,sr),d=b.getChannelData(0),nt=[392,494,587,494,440,523,659,523,392,494,587,784,698,587,494,440];
   for(let i=0;i<len;i++){const t=i/sr,f=nt[Math.floor(t/.25)%nt.length],ph=t%.25,env=Math.min(1,ph*40)*Math.exp(-ph*5);d[i]=(Math.sin(6.2832*f*t)>0?.22:-.22)*env+Math.sin(3.1416*f*t)*.12*env+(Math.random()-.5)*.07}return RBF=b}
@@ -249,6 +270,8 @@ function sounds(dt){if(!AC)return;if(!started||!W||W.over){stopRadios();return}c
     const d=Math.hypot(z.x-P.x,z.y-P.y);if(d>24)return;groan(Math.pow(1-d/24,1.4)*((z.f||0)===P.f?.9:.3),pn(z.x,z.y,d),80+Math.random()*55,1+Math.random()*1.3)});
   const b=W.boss,bd=Math.hypot(b.x-P.x,b.y-P.y),same=(b.f||0)===P.f;
   bgT-=dt;if(bgT<=0){bgT=5+Math.random()*5;if(bd<30)groan((1-bd/30)*(same?1.1:.35),pn(b.x,b.y,bd),46,2.6)}
+  {const mv=BF.lx===undefined?0:Math.hypot(b.x-BF.lx,b.y-BF.ly)/Math.max(dt,.001);BF.lx=b.x;BF.ly=b.y;BF.t-=dt;
+   if(mv>.6&&mv<15&&bd<28&&BF.t<=0){BF.t=.68;BF.k=!BF.k;bossStep(Math.pow(1-bd/28,1.5)*(same?1:.3),pn(b.x,b.y,bd),BF.k)}}
   hbT-=dt;if(same&&bd<14&&hbT<=0){hbT=.5+bd/14*.5;heart(.15+.5*(1-bd/14))}}
 const lt={next:6,f:0};
 function lightning(dt,t){lt.next-=dt;if(lt.next<=0&&started){lt.next=8+Math.random()*14;lt.f=1;setTimeout(thunder,500+Math.random()*1800)}
@@ -655,7 +678,7 @@ function remoteShot(q,yaw){const f=q.f||0,fx=-Math.sin(yaw),fy=-Math.cos(yaw),ox
   trc2.visible=true;trc2.scale.z=bt;trc2.position.set(ox+fx*bt/2,h,oy+fy*bt/2);trc2.rotation.set(0,yaw,0);rfl.position.set(ox+fx*.7,h,oy+fy*.7);rfl.intensity=4;rtr=.06;
   const d=Math.hypot(q.x-P.x,q.y-P.y),rx=Math.cos(P.yaw),ry=-Math.sin(P.yaw);gunshot(Math.max(0,1-d/60)*.55*(f===P.f?1:.4),Math.max(-.9,Math.min(.9,((q.x-P.x)*rx+(q.y-P.y)*ry)/Math.max(d,.1))))}
 function render(dt){
-  if(!W)return;setMe();
+  if(!W)return;bgmTick(dt);setMe();
   if(ovMode==='title'){if(!TD)titleShot();return}
   if(bm)bm.visible=true;
   {const tr=performance.now()/1000;for(const R of W.radios){if(!R.mesh)continue;R.lamp.visible=R.s===1&&Math.sin(tr*12)>0;if(R.s===1)R.mesh.position.y=R.f*FH+.885+Math.abs(Math.sin(tr*40))*.006;else if(R.s===2){R.mesh.rotation.z=1.25;R.mesh.position.y=R.f*FH+.95}}}
