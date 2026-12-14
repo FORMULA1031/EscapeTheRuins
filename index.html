@@ -76,8 +76,8 @@ body.cine .h,body.cine #mm{display:none}
 <div id="howto" style="display:none">
 <p>1997年10月、オレゴン州カスケード山脈。シアトルへ向かう旧道で、ダニーとジャックの車は嵐の中、路肩から滑り落ちた。助けを探して別々に森を歩いた二人がたどり着いたのは、かすれた看板の古いホテルだった。――「THE HOLLOWAY HOUSE ― 旅のお方、どうぞごゆっくり」</p>
 <p>1931年の大雪の冬、女主人<b>イヴリン・ホロウェイ</b>は玄関を鎖で閉ざし、客を一人も帰さなかった。この館で死んだ者は、永遠に「お客様」として滞在し続ける。黒い喪服に真っ赤な顔の女主人は、今もヒールを鳴らして廊下を見回っている。銃もナイフも、彼女には通じない。</p>
-<p>裏の駐車場には、ここで消えた旅人たちの車が錆びて並ぶ。まだ動きそうなのは1989年式のステーションワゴンだけ。だがタンクは空で、バッテリーは上がり、キーはない。<br>・<b>ガソリン</b>:空の携行缶を探し、ボイラー室の燃料タンクで満たす<br>・<b>バッテリー</b>:上がったバッテリーを、ガレージの充電器で充電する(電気が必要)<br>・<b>電気</b>:非常用発電機のヒューズが切れている。予備のヒューズを探して差し込む<br>・<b>キー</b>:フロントの金庫の中。番号は館のどこかの記録に残っている<br>・<b>通用口</b>:正面玄関は鎖で閉ざされている。出口は1階の電気錠の通用口だけ。電気が戻れば開く</p>
-<p>館のあちこちに、過去の客たちが残した資料がある。そばでEを押せば読める。机の上の古いラジオを鳴らせば、お客様たちも女主人も、ダンスの時間だと思ってそちらへ向かう。ただし壊されれば、それきりだ。この館は、夜ごとに形を変える。</p>
+<p>裏の駐車場には、ここで消えた旅人たちの車が錆びて並ぶ。まだ動きそうなのは1989年式のステーションワゴンだけ。だがタンクは空で、バッテリーは上がり、キーはない。<br>・<b>ガソリン</b>:空の携行缶を探し、ボイラー室の燃料タンクで満たす<br>・<b>バッテリー</b>:上がったバッテリーを、2階の作業室の充電器で充電する(電気が必要)<br>・<b>電気</b>:非常用発電機のヒューズが切れている。予備のヒューズを探して差し込む<br>・<b>キー</b>:フロントの金庫の中。番号は館のどこかの記録に残っている<br>・<b>通用口</b>:正面玄関は鎖で閉ざされている。出口は1階の電気錠の通用口だけ。電気が戻れば開く</p>
+<p>館のあちこちに、過去の客たちが残した資料がある。そばでEを押せば読める。机の上の古いラジオを鳴らせば、お客様たちも女主人も、ダンスの時間だと思ってそちらへ向かう。ただし壊されれば、それきりだ。この館は、夜ごとに形を変える。倒したお客様も、しばらくすると館のどこかで再び起き上がる。</p>
 <p><b>心得</b><br>WASD 歩く / Shift 走る / マウス・矢印キー 見回す(画面をクリックでマウスを固定)<br>マウスホイール・Q 銃とナイフの持ち替え<br>右クリック長押し 構える / 左クリック・Space 撃つ・切りつける<br>E 調べる・使う・読む / F 懐中電灯 / Esc メニュー</p>
 <p><b>難易度</b> イージーはお客様が少なく弾に余裕がある。ハードは群れが多く、弾はほとんど残っていない。二人で挑むときは、先に入った者の難易度に従う。</p>
 <p><b>二人で挑むなら</b><br>同じ合言葉(ルームコード)を決め、「2人で協力プレイ」を選べ。1Pはダニー、2Pはジャック。はぐれた相棒の居場所は分からない。倒れた相棒のそばで5秒、手を貸せば再び立ち上がらせられる。</p>
@@ -91,8 +91,8 @@ addEventListener('error',e=>{const m=document.getElementById('msg');m.style.opac
 const SNAP='vec2 ps1g=vec2(256.,192.);gl_Position.xy=floor(gl_Position.xy/gl_Position.w*ps1g+.5)/ps1g*gl_Position.w;';
 const DITH='{float q=(mod(gl_FragCoord.x,2.)+mod(gl_FragCoord.y,2.)*2.)/4.-.375;gl_FragColor.rgb=floor(gl_FragColor.rgb*20.+.5+q)/20.;}';
 for(const k of ['MeshLambertMaterial','MeshBasicMaterial']){const O=THREE[k];THREE[k]=class extends O{constructor(p){super(p);this.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n'+SNAP);sh.fragmentShader=sh.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\n'+DITH)}}}}
-const VERSION='2.0.0';let UIO=null;
-const DIFFS={easy:{n:'イージー',zc:14,dmg:7,bd:25,sp:2.6,am:16,pk:14,wp:[30,45]},normal:{n:'ノーマル',zc:20,dmg:9,bd:35,sp:2.9,am:13,pk:12,wp:[20,34]},hard:{n:'ハード',zc:28,dmg:13,bd:50,sp:3.3,am:9,pk:9,wp:[12,22]}};
+const VERSION='2.1.0';let UIO=null;
+const DIFFS={easy:{rs:75,n:'イージー',zc:14,dmg:7,bd:25,sp:2.6,am:16,pk:14,wp:[30,45]},normal:{rs:50,n:'ノーマル',zc:20,dmg:9,bd:35,sp:2.9,am:13,pk:12,wp:[20,34]},hard:{rs:35,n:'ハード',zc:28,dmg:13,bd:50,sp:3.3,am:9,pk:9,wp:[12,22]}};
 let DIFF='normal';const DF=()=>DIFFS[DIFF]||DIFFS.normal;
 const $=i=>document.getElementById(i),NAMES={F:'ガソリン',B:'バッテリー',K:'ワゴンのキー',J:'空の携行缶',D:'上がったバッテリー',U:'ヒューズ'},PICK={J:'空の携行缶を拾った。燃料を入れられる場所を探そう。',D:'車のバッテリーを拾った。だが上がっている…充電器を探そう。',U:'予備のヒューズを拾った。発電機に使えそうだ。',F:'燃料の入った携行缶を拾った。',B:'充電済みのバッテリーを手に入れた。裏のワゴンへ運べ。',K:'ワゴンのキーを手に入れた。裏のワゴンへ運べ。'},COL={F:0xff4433,B:0xffee33,K:0xffbb22};
 // building grid: C=corridor, R=room cell. 2 floors
@@ -163,8 +163,8 @@ function build(seed){
   const rcs=[0,1].map(f=>{const l=[];for(let a=0;a<N;a++)for(let b=0;b<N;b++)if(ids[f][a][b]>=0)l.push([a,b]);return l});
   const pickRoom=(f,r0,r1,c0,c1)=>{const l=rcs[f].filter(([a,b])=>a>=r0&&a<=r1&&b>=c0&&b<=c1);return pick(l.length?l:rcs[f])};
   const w={seed,ex,walls,nW:walls.length,solid,solidX,glass,frames,adj,ids,courts,inv:[],zs:[],items:[],ammo:[],dep:{},over:0,nid:1,ot:[]};
-  const F=cc(...pickRoom(1,0,6,7,12)),Bt=cc(...pickRoom(0,7,12,7,12)),K=cc(...pickRoom(1,7,12,0,5));
-  w.items=[{id:w.nid++,t:'J',x:F.x,y:F.y,f:1},{id:w.nid++,t:'D',x:Bt.x,y:Bt.y,f:0},{id:w.nid++,t:'U',x:K.x,y:K.y,f:1}];w.code=String(ri(1000,9999));w.pw=0;w.ch={s:0,t:0};w.sfo=0;w.obj=[];
+  const F=cc(...pickRoom(0,0,6,7,12)),Bt=cc(...pickRoom(1,7,12,7,12)),K=cc(...pickRoom(1,7,12,0,5));
+  w.items=[{id:w.nid++,t:'J',x:F.x,y:F.y,f:0},{id:w.nid++,t:'D',x:Bt.x,y:Bt.y,f:1},{id:w.nid++,t:'U',x:K.x,y:K.y,f:1}];w.code=String(ri(1000,9999));w.pw=0;w.ch={s:0,t:0};w.sfo=0;w.obj=[];
   w.boss={x:K.x+1.8,y:K.y,f:1,dx:0,dy:0,wt:0};
   const cellPos=f=>{let a,b;do{a=ri(0,N-1);b=ri(0,N-1)}while(ids[f][a][b]===-2||isStair(a*N+b));const o=ids[f][a][b]>=0?1.8:.6,c=cc(a,b);return{x:c.x+r(-o,o),y:c.y+r(-o,o),f}};
   for(let i=0;i<DF().pk;i++){const p=cellPos(i%2);w.ammo.push({id:w.nid++,x:p.x,y:p.y,f:p.f})}
@@ -191,9 +191,9 @@ function build(seed){
    const spots=[];for(let f=0;f<2;f++)for(const[a,b]of rcs[f]){const c=cc(a,b),o={x:c.x,y:c.y,f};if(reach(o)&&!w.walls.some(q=>(q.f||0)===f&&q.c&&Math.hypot((q.x0+q.x1)/2-c.x,(q.y0+q.y1)/2-c.y)<1.2))spots.push(o)}
    {const used=[],far=(o,L,m)=>L.every(q=>(q.f||0)!==o.f||Math.hypot(q.x-o.x,q.y-o.y)>m);
     const take=(f,m)=>{const L=spots.filter(o=>(f<0||o.f===f)&&far(o,used,m)&&far(o,w.radios,3)&&far(o,w.items,2.6)),o=L.length?pick(L):pick(spots.filter(o=>f<0||o.f===f).length?spots.filter(o=>f<0||o.f===f):spots);used.push(o);return{x:o.x,y:o.y,f:o.f}};
-    w.gen=take(0,10);w.gen.x-=.95;w.chg=take(0,10);w.safe=take(0,10);w.notes=[];for(let i=0;i<7;i++){const o=take(-1,5);w.notes.push({x:o.x+.6,y:o.y-.5,f:o.f,i})}
-    const bx=(x,y,hx,hy)=>({x0:x-hx,x1:x+hx,y0:y-hy,y1:y+hy,f:0});
-    w.obj=[bx(w.gen.x,w.gen.y,.7,.45),bx(w.gen.x+1.9,w.gen.y,.82,.45),bx(w.chg.x,w.chg.y,.7,.35),bx(w.safe.x,w.safe.y,.36,.33),bx(w.safe.x,w.safe.y-.75,.95,.3)];}
+    w.gen=take(0,10);w.gen.x-=.95;w.chg=take(1,10);w.safe=take(0,10);w.notes=[];for(let i=0;i<7;i++){const o=take(i%2,5);w.notes.push({x:o.x+.6,y:o.y-.5,f:o.f,i})}
+    const bx=(x,y,hx,hy,f)=>({x0:x-hx,x1:x+hx,y0:y-hy,y1:y+hy,f:f||0});
+    w.obj=[bx(w.gen.x,w.gen.y,.7,.45),bx(w.gen.x+1.9,w.gen.y,.82,.45),bx(w.chg.x,w.chg.y,.7,.35,w.chg.f),bx(w.safe.x,w.safe.y,.36,.33),bx(w.safe.x,w.safe.y-.75,.95,.3)];}
    for(const it of[...w.items,...w.ammo])if(!reach(it)&&spots.length){const o=pick(spots);it.x=o.x;it.y=o.y;it.f=o.f;if(it.t==='U'){w.boss.x=o.x+1.8;w.boss.y=o.y;w.boss.f=o.f}}}
   while(w.zs.length<DF().zc){const p=cellPos(w.zs.length%2),z={x:p.x,y:p.y,f:p.f,hp:3,dx:0,dy:0,wt:0,cd:0};
     if(z.f===1||(Math.hypot(z.x-12,z.y-1.8)>25&&Math.hypot(z.x-(MAP-1.8),z.y-38)>25&&Math.hypot(z.x-cx,z.y-MAP)>14))w.zs.push(z)}
@@ -491,7 +491,7 @@ function mkScene(){
    const tk=new THREE.Group(),cy=C(.42,.42,1.5,0x6a2a1a,12);cy.rotation.z=Math.PI/2;cy.position.y=.75;tk.add(cy,at(B(.08,.4,.7,0x333333),-.55,.2,0),at(B(.08,.4,.7,0x333333),.55,.2,0),at(C(.04,.04,.2,0x888888,6),.3,1.2,0),at(B(.5,.2,.01,0xd8c060),0,.8,-.42));tk.position.set(G.x+1.9,0,G.y);root.add(tk);
    const H=W.chg,ch=new THREE.Group();ch.add(at(B(1.3,.06,.6,0x5a4026),0,.9,0));for(const[x,z]of[[-.6,-.25],[.6,-.25],[-.6,.25],[.6,.25]])ch.add(at(B(.06,.88,.06,0x3a2a1a),x,.44,z));
    ch.add(at(B(.36,.22,.26,0x2a2a2a),.3,1.04,0),at(B(.2,.12,.01,0x111111),.3,1.06,-.135));W.chLamp=LB(.05,.05,.02,0x401010);W.chLamp.position.set(.42,1.1,-.14);ch.add(W.chLamp);
-   W.chBat=at(B(.3,.2,.18,0x1c1c1e),-.3,1.03,0);ch.add(W.chBat);ch.position.set(H.x,0,H.y);root.add(ch);
+   W.chBat=at(B(.3,.2,.18,0x1c1c1e),-.3,1.03,0);ch.add(W.chBat);ch.position.set(H.x,(H.f||0)*FH,H.y);root.add(ch);
    const S=W.safe,sf=new THREE.Group();sf.add(at(B(.62,.72,.56,0x2a2c2e),0,.36,0),at(B(1.8,1.05,.55,0x4a3020),0,.525,-.75),at(B(1.9,.05,.6,0x2a1a10),0,1.07,-.75));
    const dr=new THREE.Group();dr.position.set(-.3,0,.29);dr.add(at(B(.58,.66,.04,0x34373b),.29,.36,0));const dl=C(.06,.06,.03,0xb8b8b0,10);dl.rotation.x=Math.PI/2;dl.position.set(.4,.42,.03);dr.add(dl,at(B(.04,.14,.03,0x888888),.15,.36,.03));sf.add(dr);W.safeDoor=dr;sf.position.set(S.x,0,S.y);root.add(sf);
    for(const n of W.notes){const q=new THREE.Group(),pp=B(.24,.006,.32,0xe6dcc2);pp.position.y=.012;pp.rotation.y=n.i*.9;q.add(pp);const gl=new THREE.Mesh(geo('spk2',()=>new THREE.OctahedronGeometry(.075,0)),SPM);gl.scale.setScalar(.6);gl.position.y=.32;q.add(gl);q.position.set(n.x,n.f*FH,n.y);root.add(q);n.gl=gl}}
@@ -573,7 +573,7 @@ const NOTES=[
  ['写真の裏書き(1989年)','(ステーションワゴンの前で笑う家族の写真。裏に子どもの字で)\n\nママ、あの女の人がまた廊下にいる。\nパパの車のカギ、あの人が持っていっちゃった。'],
  ['支配人の帳簿','フロント金庫 管理記録\n\nお客様よりお預かりした車のキーは、すべて金庫に保管のこと。\nチェックアウトの際も、女主人の許可なく返却してはならない。\n\n金庫の番号を忘れぬよう、ここに記す。\n\n『 {CODE} 』'],
  ['保安官の調書(1974年)','マロウ・クリーク郡保安官事務所\n\n旧道沿いで本年3件目の失踪。ホロウェイ・ハウスは無人と確認。\n\nただし捜索中、隊員2名が館内で女性の足音を聞いたと証言。\nラウンジの古いラジオが突然鳴り出すと、足音はそちらへ向かって遠ざかったという。\n\n本件、これ以上の調査は不要とする。'],
- ['旅行者の走り書き(1989年)','裏の非常用発電機のヒューズが焼けている。予備がどこかにあるはずだ。\n電気が戻れば、1階の通用口の電気錠が外れる。ガレージの充電器も使える。\n\nワゴンのガソリンは、ボイラー室の燃料タンクから携行缶で運べばいい。\n\n……あの女の足音が近づいてくる。家族を先に――'],
+ ['旅行者の走り書き(1989年)','裏の非常用発電機のヒューズが焼けている。予備がどこかにあるはずだ。\n電気が戻れば、1階の通用口の電気錠が外れる。2階の作業室の充電器も使える。\n\nワゴンのガソリンは、ボイラー室の燃料タンクから携行缶で運べばいい。\n\n……あの女の足音が近づいてくる。家族を先に――'],
  ['イヴリンの手記','お客様は、大切な家族。\n家族は、離れてはいけないの。\n\nサミュエル、あなたが逝った夜から、私はずっとこの館を守っている。\n誰も寂しくならないように。誰も、出ていかないように。\n\nシーズンは、まだ終わらない。']];
 function openUI(k){UIO=k;for(const q in keys)keys[q]=0;try{document.exitPointerLock()}catch(e){}$('rd').style.display=k==='read'?'block':'none';$('sf').style.display=k==='safe'?'block':'none';
   if(k==='safe'){$('sfi').value='';$('sfm').textContent='古いダイヤル式の金庫だ。4桁の番号を入力';setTimeout(()=>$('sfi').focus(),30)}}
@@ -591,7 +591,7 @@ function nearAct(){if(!W||!P.al||P.dy>0||W.over||!W.gen)return null;const has=c=
   if(!W.sfo)cand(W.safe.x,W.safe.y,0,'[E] 金庫のダイヤルを回す',()=>openUI('safe'));
   const g=W.gen;cand(g.x,g.y,0,W.pw?'発電機が低く唸っている':has('U')?'[E] ヒューズを差し込む':'[E] 発電機を調べる',W.pw?null:()=>{if(has('U')){P.it.splice(P.it.indexOf('U'),1);powerOn(true)}else say('非常用の発電機だ。ヒューズが焼き切れている。予備を探さないと…')});
   cand(g.x+1.9,g.y,0,has('J')?'[E] 燃料を携行缶に移す':'[E] 燃料タンクを調べる',()=>{if(has('J')){P.it[P.it.indexOf('J')]='F';say('携行缶を燃料で満たした。裏のワゴンへ運べ。')}else say('ボイラー室の古い燃料タンクだ。中身はまだ残っている。入れ物があれば…')});
-  const c=W.chg,cs=W.ch.s;cand(c.x,c.y,0,cs===1?'充電中… 残り '+Math.max(0,Math.ceil(W.ch.t))+' 秒':cs===2?'充電器(充電済み)':'[E] 充電器を調べる',cs!==0?null:()=>{if(!has('D'))say('車のバッテリー用の古い充電器だ。');else if(!W.pw)say('電気が来ていない。発電機を動かさないと…');else{P.it.splice(P.it.indexOf('D'),1);W.ch={s:1,t:40};if(!isHost)queue('ch',1);say('バッテリーを充電器につないだ。40秒ほどかかりそうだ…')}});
+  const c=W.chg,cs=W.ch.s;cand(c.x,c.y,c.f||0,cs===1?'充電中… 残り '+Math.max(0,Math.ceil(W.ch.t))+' 秒':cs===2?'充電器(充電済み)':'[E] 充電器を調べる',cs!==0?null:()=>{if(!has('D'))say('車のバッテリー用の古い充電器だ。');else if(!W.pw)say('電気が来ていない。発電機を動かさないと…');else{P.it.splice(P.it.indexOf('D'),1);W.ch={s:1,t:40};if(!isHost)queue('ch',1);say('バッテリーを充電器につないだ。40秒ほどかかりそうだ…')}});
   return best}
 function useE(){if(UIO==='read'){closeUI();return}if(UIO||!playing())return;const a=nearAct();if(a&&a.a)a.a()}
 function radioSim(dt){for(const R of W.radios){if(R.s!==1)continue;R.t-=dt;if(R.t<=0){R.s=2;say('ラジオの音が途絶えた…');continue}
@@ -601,11 +601,18 @@ function bossAct(dt,ms){const b=W.boss,sp=DF().sp;b.mt=(b.mt||0)-dt;b.cool=(b.co
   if(b.mode==='rush'){act(b,sp*1.65,9,.8,ms,dt);if(b.mt<=0){b.mode='';b.cool=7}return}
   if(b.cool<=0)for(const m of ms){const p=m.p,d=Math.hypot(p.x-b.x,p.y-b.y);if((p.f||0)===(b.f||0)&&d>2.5&&d<17&&los(b,p,d)){b.mode='stare';b.mt=1.1;return}}
   act(b,sp*.8,9,.8,ms,dt)}
-function sim(dt){radioSim(dt);if(W.ch.s===1){W.ch.t-=dt;if(W.ch.t<=0){W.ch.s=2;W.ch.t=0;W.items.push({id:W.nid++,t:'B',x:W.chg.x,y:W.chg.y+.9,f:0});say('充電器のランプが緑に変わった。')}}
+// fallen guests rise again somewhere out of sight after a while (count never exceeds the difficulty cap)
+function zRespawn(dt,ms){const rs=DF().rs;for(const z of W.zs){if(z.hp>0)continue;if(z.rt===undefined){z.rt=rs*(.8+Math.random()*.5);continue}z.rt-=dt;if(z.rt>0)continue;
+  let ok=false;for(let tr=0;tr<25&&!ok;tr++){const f=Math.random()<.5?1:0,a=Math.floor(Math.random()*N),b=Math.floor(Math.random()*N);if(W.ids[f][a][b]===-2||isStair(a*N+b))continue;
+    const c=cc(a,b),o=W.ids[f][a][b]>=0?1.5:.5,q={x:c.x+(Math.random()-.5)*2*o,y:c.y+(Math.random()-.5)*2*o,f};
+    if(ms.some(m=>{const p=m.p,d=Math.hypot(p.x-q.x,p.y-q.y);return d<22||((p.f||0)===f&&d<45&&los(q,p,d))}))continue;
+    z.x=q.x;z.y=q.y;z.f=f;z.hp=3;z.stun=0;z.wp=null;z.rt=undefined;ok=true}
+  if(!ok)z.rt=3}}
+function sim(dt){radioSim(dt);if(W.ch.s===1){W.ch.t-=dt;if(W.ch.t<=0){W.ch.s=2;W.ch.t=0;W.items.push({id:W.nid++,t:'B',x:W.chg.x,y:W.chg.y+.9,f:W.chg.f||0});say('充電器のランプが緑に変わった。')}}
   for(const p of others){const e=p.presence.ev;if(!Array.isArray(e))continue;let l=lastSeq[p.peer]||0;for(const v of e){if(Array.isArray(v)&&v[0]>l){handle(v);l=v[0]}}lastSeq[p.peer]=l;ack[p.peer]=l}
   W.mt=(W.mt||0)-dt;if(W.mt<=0){W.mt=.4;W.maps=alive().map(p=>({p,d:bfs(nodeOf(p))}))}
   const ms=W.maps||[];
-  for(const z of W.zs)if(z.hp>0){if(z.stun>0){z.stun-=dt;continue}act(z,DF().sp,5,.45,ms,dt)}
+  for(const z of W.zs)if(z.hp>0){if(z.stun>0){z.stun-=dt;continue}act(z,DF().sp,5,.45,ms,dt)}zRespawn(dt,ms);
   bossAct(dt,ms);bossWarp(dt,ms);
   const zs=W.zs,al2=alive();
   for(let a=0;a<zs.length;a++){const A=zs[a];if(A.hp<=0)continue;for(let b=a+1;b<zs.length;b++){const Z=zs[b];if(Z.hp<=0||(Z.f||0)!==(A.f||0))continue;const dx=Z.x-A.x,dy=Z.y-A.y,d=Math.hypot(dx,dy);
