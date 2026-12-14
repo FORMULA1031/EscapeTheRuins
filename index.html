@@ -74,13 +74,10 @@ body.cine .h,body.cine #mm{display:none}
 <div id="gb" style="display:none"><button id="g1">再開</button><button id="g2">タイトルに戻る</button></div>
 <div id="pmb" style="display:none"><button id="m1">ゲームに戻る</button><button id="m2">タイトルに戻る</button></div>
 <div id="howto" style="display:none">
-<p>1997年10月、オレゴン州カスケード山脈。シアトルへ向かう旧道で、ダニーとジャックの車は嵐の中、路肩から滑り落ちた。助けを探して別々に森を歩いた二人がたどり着いたのは、かすれた看板の古いホテルだった。――「THE HOLLOWAY HOUSE ― 旅のお方、どうぞごゆっくり」</p>
-<p>1931年の大雪の冬、女主人<b>イヴリン・ホロウェイ</b>は玄関を鎖で閉ざし、客を一人も帰さなかった。この館で死んだ者は、永遠に「お客様」として滞在し続ける。黒い喪服に真っ赤な顔の女主人は、今もヒールを鳴らして廊下を見回っている。銃もナイフも、彼女には通じない。</p>
-<p>裏の駐車場には、ここで消えた旅人たちの車が錆びて並ぶ。まだ動きそうなのは1989年式のステーションワゴンだけ。だがタンクは空で、バッテリーは上がり、キーはない。<br>・<b>ガソリン</b>:空の携行缶を探し、ボイラー室の燃料タンクで満たす<br>・<b>バッテリー</b>:上がったバッテリーを、2階の作業室の充電器で充電する(電気が必要)<br>・<b>電気</b>:非常用発電機のヒューズが切れている。予備のヒューズを探して差し込む<br>・<b>キー</b>:フロントの金庫の中。番号は館のどこかの記録に残っている<br>・<b>通用口</b>:正面玄関は鎖で閉ざされている。出口は1階の電気錠の通用口だけ。電気が戻れば開く</p>
-<p>館のあちこちに、過去の客たちが残した資料がある。そばでEを押せば読める。机の上の古いラジオを鳴らせば、お客様たちも女主人も、ダンスの時間だと思ってそちらへ向かう。ただし壊されれば、それきりだ。この館は、夜ごとに形を変える。倒したお客様も、しばらくすると館のどこかで再び起き上がる。</p>
-<p><b>心得</b><br>WASD 歩く / Shift 走る / マウス・矢印キー 見回す(画面をクリックでマウスを固定)<br>マウスホイール・Q 銃とナイフの持ち替え<br>右クリック長押し 構える / 左クリック・Space 撃つ・切りつける<br>E 調べる・使う・読む / F 懐中電灯 / Esc メニュー</p>
-<p><b>難易度</b> イージーはお客様が少なく弾に余裕がある。ハードは群れが多く、弾はほとんど残っていない。二人で挑むときは、先に入った者の難易度に従う。</p>
-<p><b>二人で挑むなら</b><br>同じ合言葉(ルームコード)を決め、「2人で協力プレイ」を選べ。1Pはダニー、2Pはジャック。はぐれた相棒の居場所は分からない。倒れた相棒のそばで5秒、手を貸せば再び立ち上がらせられる。</p>
+<p>1997年、オレゴンの山奥。嵐で車を失ったダニーとジャックは、古いホテル「ホロウェイ・ハウス」に迷い込んだ。ここでは死んだ客が永遠に滞在し続け、赤い顔の女主人イヴリンが今も廊下を見回っている。彼女に銃は効かない。</p>
+<p><b>目的</b> 裏のワゴンに<b>ガソリン・バッテリー・キー</b>を積んで脱出する。<br>ヒューズで発電機を動かす → 通用口が開き、充電器が使える<br>携行缶は燃料タンクで満たす / バッテリーは充電器へ / キーはフロントの金庫(番号は館の資料に)</p>
+<p><b>操作</b> WASD 移動 / Shift 走る / マウス 視点 / ホイール・Q 武器切替<br>右クリック 構える / 左クリック 攻撃 / E 調べる / F ライト / Esc メニュー</p>
+<p><b>協力プレイ</b> 同じルームコードで合流。倒れた相棒のそばに5秒いれば蘇生できる。</p>
 <button id="b4">もどる</button></div>
 </div>
 <div id="ver"></div>
@@ -91,7 +88,7 @@ addEventListener('error',e=>{const m=document.getElementById('msg');m.style.opac
 const SNAP='vec2 ps1g=vec2(256.,192.);gl_Position.xy=floor(gl_Position.xy/gl_Position.w*ps1g+.5)/ps1g*gl_Position.w;';
 const DITH='{float q=(mod(gl_FragCoord.x,2.)+mod(gl_FragCoord.y,2.)*2.)/4.-.375;gl_FragColor.rgb=floor(gl_FragColor.rgb*20.+.5+q)/20.;}';
 for(const k of ['MeshLambertMaterial','MeshBasicMaterial']){const O=THREE[k];THREE[k]=class extends O{constructor(p){super(p);this.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n'+SNAP);sh.fragmentShader=sh.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\n'+DITH)}}}}
-const VERSION='2.2.0';let UIO=null;
+const VERSION='2.2.1';let UIO=null;
 const DIFFS={easy:{rs:75,n:'イージー',zc:14,dmg:7,bd:25,sp:2.6,am:16,pk:14,wp:[30,45]},normal:{rs:50,n:'ノーマル',zc:20,dmg:9,bd:35,sp:2.9,am:13,pk:12,wp:[20,34]},hard:{rs:35,n:'ハード',zc:28,dmg:13,bd:50,sp:3.3,am:9,pk:9,wp:[12,22]}};
 let DIFF='normal';const DF=()=>DIFFS[DIFF]||DIFFS.normal;
 const $=i=>document.getElementById(i),NAMES={F:'ガソリン',B:'バッテリー',K:'ワゴンのキー',J:'空の携行缶',D:'上がったバッテリー',U:'ヒューズ'},PICK={J:'空の携行缶を拾った。燃料を入れられる場所を探そう。',D:'車のバッテリーを拾った。だが上がっている…充電器を探そう。',U:'予備のヒューズを拾った。発電機に使えそうだ。',F:'燃料の入った携行缶を拾った。',B:'充電済みのバッテリーを手に入れた。裏のワゴンへ運べ。',K:'ワゴンのキーを手に入れた。裏のワゴンへ運べ。'},COL={F:0xff4433,B:0xffee33,K:0xffbb22};
