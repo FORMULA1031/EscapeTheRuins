@@ -91,7 +91,7 @@ addEventListener('error',e=>{const m=document.getElementById('msg');m.style.opac
 const SNAP='vec2 ps1g=vec2(256.,192.);gl_Position.xy=floor(gl_Position.xy/gl_Position.w*ps1g+.5)/ps1g*gl_Position.w;';
 const DITH='{float q=(mod(gl_FragCoord.x,2.)+mod(gl_FragCoord.y,2.)*2.)/4.-.375;gl_FragColor.rgb=floor(gl_FragColor.rgb*20.+.5+q)/20.;}';
 for(const k of ['MeshLambertMaterial','MeshBasicMaterial']){const O=THREE[k];THREE[k]=class extends O{constructor(p){super(p);this.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n'+SNAP);sh.fragmentShader=sh.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\n'+DITH)}}}}
-const VERSION='2.1.0';let UIO=null;
+const VERSION='2.2.0';let UIO=null;
 const DIFFS={easy:{rs:75,n:'イージー',zc:14,dmg:7,bd:25,sp:2.6,am:16,pk:14,wp:[30,45]},normal:{rs:50,n:'ノーマル',zc:20,dmg:9,bd:35,sp:2.9,am:13,pk:12,wp:[20,34]},hard:{rs:35,n:'ハード',zc:28,dmg:13,bd:50,sp:3.3,am:9,pk:9,wp:[12,22]}};
 let DIFF='normal';const DF=()=>DIFFS[DIFF]||DIFFS.normal;
 const $=i=>document.getElementById(i),NAMES={F:'ガソリン',B:'バッテリー',K:'ワゴンのキー',J:'空の携行缶',D:'上がったバッテリー',U:'ヒューズ'},PICK={J:'空の携行缶を拾った。燃料を入れられる場所を探そう。',D:'車のバッテリーを拾った。だが上がっている…充電器を探そう。',U:'予備のヒューズを拾った。発電機に使えそうだ。',F:'燃料の入った携行缶を拾った。',B:'充電済みのバッテリーを手に入れた。裏のワゴンへ運べ。',K:'ワゴンのキーを手に入れた。裏のワゴンへ運べ。'},COL={F:0xff4433,B:0xffee33,K:0xffbb22};
@@ -129,7 +129,7 @@ function build(seed){
       rid+=t===0?1:t===3?4:2}
     return id});
   const typ=(a,b)=>(a===-1&&b===-1)||(a===-2&&b===-2)||(a>=0&&a===b)?'open':((a===-2&&b===-1)||(a===-1&&b===-2))?'win':'wall';
-  const walls=[],solid=[],solidX=[],glass=[],frames=[],adj=Array.from({length:2*NN},()=>[]);
+  const doors=[],walls=[],solid=[],solidX=[],glass=[],frames=[],adj=Array.from({length:2*NN},()=>[]);
   const side=new Set();for(const s of STAIRS){side.add('v'+s.r+','+(s.c-1));side.add('v'+s.r+','+s.c)}
   for(let f=0;f<2;f++){
     const id=ids[f],yb=f*FH,E=[];
@@ -148,7 +148,7 @@ function build(seed){
       const v=e.o==='v',pos=v?XS[e.c+1]:XS[e.r+1],ix=v?e.r:e.c,a0=XS[ix]-T,a1=XS[ix+1]+T,mid=(XS[ix]+XS[ix+1])/2,dw=e.dw||.9;
       const segs=e.door?[[a0,mid-dw],[mid+dw,a1]]:[[a0,a1]],dst=e.ext?solidX:solid;
       const bx=(p0,p1,b,t,th)=>v?{x0:pos-th,x1:pos+th,y0:p0,y1:p1,b:b+yb,t:t+yb}:{x0:p0,x1:p1,y0:pos-th,y1:pos+th,b:b+yb,t:t+yb};
-      if(e.door&&e.ext)dst.push(bx(mid-dw,mid+dw,2.6,WH,T));
+      if(e.door)dst.push(bx(mid-dw,mid+dw,e.ext?2.6:2.45,WH,T));if(e.door&&!e.ext)doors.push({v,pos,mid,f,dw,a:0});
       for(const[s0,s1]of segs){walls.push({...bx(s0,s1,0,WH,T),h:WH,f});
         if(e.type!=='win'){dst.push(bx(s0,s1,0,WH,T));continue}
         const len=s1-s0-2*T,n=Math.floor(len/4);let p=s0;
@@ -162,7 +162,7 @@ function build(seed){
   for(const s of STAIRS){const k=s.r*N+s.c;adj[k].push(NN+k);adj[NN+k].push(k)}
   const rcs=[0,1].map(f=>{const l=[];for(let a=0;a<N;a++)for(let b=0;b<N;b++)if(ids[f][a][b]>=0)l.push([a,b]);return l});
   const pickRoom=(f,r0,r1,c0,c1)=>{const l=rcs[f].filter(([a,b])=>a>=r0&&a<=r1&&b>=c0&&b<=c1);return pick(l.length?l:rcs[f])};
-  const w={seed,ex,walls,nW:walls.length,solid,solidX,glass,frames,adj,ids,courts,inv:[],zs:[],items:[],ammo:[],dep:{},over:0,nid:1,ot:[]};
+  const w={seed,ex,doors,walls,nW:walls.length,solid,solidX,glass,frames,adj,ids,courts,inv:[],zs:[],items:[],ammo:[],dep:{},over:0,nid:1,ot:[]};
   const F=cc(...pickRoom(0,0,6,7,12)),Bt=cc(...pickRoom(1,7,12,7,12)),K=cc(...pickRoom(1,7,12,0,5));
   w.items=[{id:w.nid++,t:'J',x:F.x,y:F.y,f:0},{id:w.nid++,t:'D',x:Bt.x,y:Bt.y,f:1},{id:w.nid++,t:'U',x:K.x,y:K.y,f:1}];w.code=String(ri(1000,9999));w.pw=0;w.ch={s:0,t:0};w.sfo=0;w.obj=[];
   w.boss={x:K.x+1.8,y:K.y,f:1,dx:0,dy:0,wt:0};
@@ -176,6 +176,15 @@ function build(seed){
     for(const[a,b]of cs){if(got.length>=2)break;const c=cc(a,b),hw=(XS[b+1]-XS[b])/2,hh=(XS[a+1]-XS[a])/2,sx=rnd()<.5?-1:1,sy=rnd()<.5?-1:1,x=c.x+sx*(hw-1.05),y=c.y+sy*(hh-.85);
       if(!got.every(g=>Math.hypot(g.x-x,g.y-y)>MAP*.35)||!away(x,y,f,1.8)||w.walls.some(q=>q.c&&(q.f||0)===f&&Math.hypot((q.x0+q.x1)/2-x,(q.y0+q.y1)/2-y)<1.6))continue;
       got.push({x,y});w.walls.push({x0:x-.45,x1:x+.45,y0:y-.3,y1:y+.3,h:.75,c:1,f});w.radios.push({id:w.radios.length,x,y,f,s:0,t:0,d:null,rot:(rnd()-.5)*.6})}}
+  w.beds=[];w.bedCells=new Set();
+  for(let f=0;f<2;f++)for(const[a,b]of rcs[f]){if(rnd()>.6)continue;const id0=ids[f][a][b],sx=rnd()<.5?1:-1,sy=rnd()<.5?1:-1,hz=rnd()<.5;
+    const wallY=sy>0?(a===0||ids[f][a-1][b]!==id0):(a===N-1||ids[f][a+1][b]!==id0),wallX=sx>0?(b===0||ids[f][a][b-1]!==id0):(b===N-1||ids[f][a][b+1]!==id0);if(!wallX||!wallY)continue;
+    const cx=sx>0?XS[b]+T:XS[b+1]-T,cy=sy>0?XS[a]+T:XS[a+1]-T,A=hz?[sx,0]:[0,sy],Nn=hz?[0,sy]:[sx,0];
+    const P2=(u,v)=>[cx+A[0]*u+Nn[0]*v,cy+A[1]*u+Nn[1]*v],p1=P2(.1,.05),p2=P2(2.05,1.95);
+    const bb={x0:Math.min(p1[0],p2[0]),x1:Math.max(p1[0],p2[0]),y0:Math.min(p1[1],p2[1]),y1:Math.max(p1[1],p2[1]),h:.9,c:1,fu:1,f};
+    const hit=q=>(q.f||0)===f&&q.x0<bb.x1+.5&&q.x1>bb.x0-.5&&q.y0<bb.y1+.5&&q.y1>bb.y0-.5,pt=o=>(o.f||0)===f&&o.x>bb.x0-.8&&o.x<bb.x1+.8&&o.y>bb.y0-.8&&o.y<bb.y1+.8;
+    if(w.walls.some(q=>q.c&&hit(q))||[...w.items,...w.ammo,w.boss].some(pt))continue;
+    w.walls.push(bb);w.beds.push({f,cx,cy,A,N:Nn});w.bedCells.add(f*NN+a*N+b)}
   w.wf=[0,1].map(f=>w.walls.filter(q=>(q.f||0)===f));
   w.lock=[{x0:ex-1.3,x1:ex+1.3,y0:MAP-.35,y1:MAP+.35,f:0}];w.wrecks=[{x:ex-8.5,y:MAP+5,r:.3},{x:ex-12.8,y:MAP+4.4,r:-.25},{x:ex+10.5,y:MAP+5.2,r:.12}];
   const cx=ex;for(const k of w.wrecks)w.inv.push({x0:k.x-2.2,x1:k.x+2.2,y0:k.y-1.1,y1:k.y+1.1,f:0});w.inv.push({x0:cx-16.3,x1:cx-16,y0:MAP,y1:MAP+OUT+.3,f:0},{x0:cx+16,x1:cx+16.3,y0:MAP,y1:MAP+OUT+.3,f:0},{x0:cx-16.3,x1:cx+16.3,y0:MAP+OUT,y1:MAP+OUT+.3,f:0},{x0:car.x-2.4,x1:car.x+2.4,y0:car.y-1.05,y1:car.y+1.05,f:0});
@@ -188,7 +197,7 @@ function build(seed){
    while(qq.length){const[f,i,j]=qq.pop();for(const[di,dj]of[[1,0],[-1,0],[0,1],[0,-1]]){const ni=i+di,nj=j+dj;if(ni<0||nj<0||ni>=NX||nj>=NX)continue;const k=nj*NX+ni;if(free[f][k]&&!seen[f][k]){seen[f][k]=1;qq.push([f,ni,nj])}}
      const x=(i+.5)*G,y=(j+.5)*G,s=stairAt(x,y);if(s){const t=stT(s,y);if(t>.44&&t<.56){const o=1-f,k=j*NX+i;if(free[o][k]&&!seen[o][k]){seen[o][k]=1;qq.push([o,i,j])}}}}
    const reach=o=>{const a=Math.floor(o.x/G),b=Math.floor(o.y/G);for(let di=-3;di<=3;di++)for(let dj=-3;dj<=3;dj++){const i=a+di,j=b+dj;if(i<0||j<0||i>=NX||j>=NX)continue;if(seen[o.f][j*NX+i]&&Math.hypot((i+.5)*G-o.x,(j+.5)*G-o.y)<1.2)return true}return false};
-   const spots=[];for(let f=0;f<2;f++)for(const[a,b]of rcs[f]){const c=cc(a,b),o={x:c.x,y:c.y,f};if(reach(o)&&!w.walls.some(q=>(q.f||0)===f&&q.c&&Math.hypot((q.x0+q.x1)/2-c.x,(q.y0+q.y1)/2-c.y)<1.2))spots.push(o)}
+   const spots=[];for(let f=0;f<2;f++)for(const[a,b]of rcs[f]){const c=cc(a,b),o={x:c.x,y:c.y,f};if(reach(o)&&!w.bedCells.has(f*NN+a*N+b)&&!w.walls.some(q=>(q.f||0)===f&&q.c&&Math.hypot((q.x0+q.x1)/2-c.x,(q.y0+q.y1)/2-c.y)<1.2))spots.push(o)}
    {const used=[],far=(o,L,m)=>L.every(q=>(q.f||0)!==o.f||Math.hypot(q.x-o.x,q.y-o.y)>m);
     const take=(f,m)=>{const L=spots.filter(o=>(f<0||o.f===f)&&far(o,used,m)&&far(o,w.radios,3)&&far(o,w.items,2.6)),o=L.length?pick(L):pick(spots.filter(o=>f<0||o.f===f).length?spots.filter(o=>f<0||o.f===f):spots);used.push(o);return{x:o.x,y:o.y,f:o.f}};
     w.gen=take(0,10);w.gen.x-=.95;w.chg=take(1,10);w.safe=take(0,10);w.notes=[];for(let i=0;i<7;i++){const o=take(i%2,5);w.notes.push({x:o.x+.6,y:o.y-.5,f:o.f,i})}
@@ -284,6 +293,7 @@ function bgmStop(){if(!BGM||!AC)return;const b=BGM,n=AC.currentTime;BGM=null;b.m
 function bgmTick(dt){if(ovMode==='title'){if(AC&&!BGM)bgmStart();if(BGM){BGM.t-=dt;if(BGM.t<=0){BGM.t=(BGM.i++%4===3?4.5:1.6)+Math.random()*2.4;bgmNote()}}}else if(BGM)bgmStop();
   const v=$('ver');if(v){const tx='Ver '+VERSION+(AC?'':'   ― 画面をクリックすると音が鳴ります ―');if(v.textContent!==tx)v.textContent=tx}}
 addEventListener('pointerdown',()=>{if(ovMode==='title')audio()});addEventListener('keydown',()=>{if(ovMode==='title')audio()});
+function creak(v){if(!AC||v<.03)return;const n=AC.currentTime,o=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();o.type='sawtooth';o.frequency.setValueAtTime(260+Math.random()*80,n);o.frequency.linearRampToValueAtTime(150,n+.5);l.frequency.value=22;lg.gain.value=40;l.connect(lg);lg.connect(o.frequency);f.type='bandpass';f.frequency.value=900;f.Q.value=6;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v*.16,n+.05);g.gain.exponentialRampToValueAtTime(.0001,n+.55);o.connect(f);f.connect(g);g.connect(AC.destination);o.start(n);l.start(n);o.stop(n+.6);l.stop(n+.6)}
 const ZT=[];let hbT=0,bgT=3;
 let RBF=null;function radioBuf(){if(RBF)return RBF;const sr=AC.sampleRate,len=sr*4,b=AC.createBuffer(1,len,sr),d=b.getChannelData(0),nt=[392,494,587,494,440,523,659,523,392,494,587,784,698,587,494,440];
   for(let i=0;i<len;i++){const t=i/sr,f=nt[Math.floor(t/.25)%nt.length],ph=t%.25,env=Math.min(1,ph*40)*Math.exp(-ph*5);d[i]=(Math.sin(6.2832*f*t)>0?.22:-.22)*env+Math.sin(3.1416*f*t)*.12*env+(Math.random()-.5)*.07}return RBF=b}
@@ -438,12 +448,35 @@ function mkScene(){
   const o=new THREE.Object3D(),box=(list,mt)=>{const m=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),mt,Math.max(1,list.length));
     list.forEach((q,i)=>{o.position.set((q.x0+q.x1)/2,(q.b+q.t)/2,(q.y0+q.y1)/2);o.scale.set(q.x1-q.x0,q.t-q.b,q.y1-q.y0);o.updateMatrix();m.setMatrixAt(i,o.matrix)});return m};
   const LM=c=>new THREE.MeshLambertMaterial({color:c});
-  root.add(box(W.solid,LM(0x5c636b)),box(W.solidX,LM(0x6b6358)),box(W.frames,LM(0x2a2622)),
-    box(W.walls.slice(W.nW).map(w=>({...w,b:w.f*FH,t:w.f*FH+w.h})),LM(0x6a4a2c)),
+  root.add(box(W.solid,LM(0x5e3430)),box(W.solidX,LM(0x6b6358)),box(W.frames,LM(0x2a2622)),
+    box(W.walls.slice(W.nW).filter(w=>!w.fu).map(w=>({...w,b:w.f*FH,t:w.f*FH+w.h})),LM(0x6a4a2c)),
     box(W.glass,new THREE.MeshLambertMaterial({color:0x9ab8d8,transparent:true,opacity:.28,depthWrite:false})));
   const cells=[],slab=[];for(let a=0;a<N;a++)for(let b=0;b<N;b++)if(W.ids[0][a][b]!==-2){cells.push([a,b]);if(!isStair(a*N+b))slab.push([a,b])}
   const cb=(l,b,t)=>l.map(([a,c])=>({x0:XS[c],x1:XS[c+1],y0:XS[a],y1:XS[a+1],b,t}));
   root.add(box(cb(slab,WH+.02,FH),LM(0x3a3f44)),box(cb(cells,FH+WH+.02,2*FH+.3),LM(0x2a2622)));
+  // hotel interior
+  {const bot=W.solid.filter(q=>Math.abs(q.b-Math.round(q.b/FH)*FH)<.01),thin=(q,e)=>(q.x1-q.x0)<(q.y1-q.y0)?{x0:q.x0-e,x1:q.x1+e,y0:q.y0,y1:q.y1}:{x0:q.x0,x1:q.x1,y0:q.y0-e,y1:q.y1+e};
+   root.add(box(bot.map(q=>({...thin(q,.03),b:q.b,t:Math.min(q.t,q.b+1)})),LM(0x3a2414)),box(bot.filter(q=>q.t>q.b+1.05).map(q=>({...thin(q,.055),b:q.b+1,t:q.b+1.08})),LM(0x24160c)));
+   const TXc=(f)=>{const t=cvs(64,64,f);t.wrapT=THREE.RepeatWrapping;return t};
+   const carpet=TXc((x,w,h)=>{x.fillStyle='#4a1014';x.fillRect(0,0,w,h);x.strokeStyle='#8a6a2a';x.lineWidth=2;for(let i=-64;i<128;i+=16){x.beginPath();x.moveTo(i,0);x.lineTo(i+64,64);x.stroke();x.beginPath();x.moveTo(i+64,0);x.lineTo(i,64);x.stroke()}x.fillStyle='#2a0608';x.fillRect(0,0,w,3);x.fillRect(0,61,w,3);grain(x,w,h,24)});
+   const wood=TXc((x,w,h)=>{for(let i=0;i<8;i++){x.fillStyle=['#4a3220','#523824','#45301e','#4e3522'][i%4];x.fillRect(0,i*8,w,8);x.fillStyle='rgba(0,0,0,.45)';x.fillRect(0,i*8,w,1);x.fillRect((i*23)%64,i*8,1,8)}grain(x,w,h,20)});wood.repeat.set(2,2);
+   const fl={c:[],r:[]};for(let f=0;f<2;f++)for(let a=0;a<N;a++)for(let b=0;b<N;b++){const k=W.ids[f][a][b];if(k===-2||(f===1&&isStair(a*N+b)))continue;(k===-1?fl.c:fl.r).push([f,a,b])}
+   for(const[key,tx]of[['c',carpet],['r',wood]]){const L=fl[key],m=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),new THREE.MeshLambertMaterial({map:tx}),Math.max(1,L.length)),o4=new THREE.Object3D();
+     L.forEach(([f,a,b],i)=>{o4.position.set(cxi(b),f*FH+.035,cxi(a));o4.rotation.set(-Math.PI/2,0,0);o4.scale.set(XS[b+1]-XS[b],XS[a+1]-XS[a],1);o4.updateMatrix();m.setMatrixAt(i,o4.matrix)});root.add(m)}
+   // beds: frame, mattress, blanket, pillow, headboard, nightstand, lamp (instanced, axis aligned)
+   const parts={fr:[],ma:[],bl:[],pi:[],hb:[],ns:[],lb:[],ls:[]};
+   for(const bd of W.beds){const yb=bd.f*FH,put=(L,u,v,su,sv,y,h)=>{const x=bd.cx+bd.A[0]*u+bd.N[0]*v,z=bd.cy+bd.A[1]*u+bd.N[1]*v,hx=bd.A[0]!==0;L.push({x0:x-(hx?su:sv)/2,x1:x+(hx?su:sv)/2,y0:z-(hx?sv:su)/2,y1:z+(hx?sv:su)/2,b:yb+y,t:yb+y+h})};
+     put(parts.fr,.85,1.03,1.4,1.85,0,.4);put(parts.ma,.85,1.05,1.3,1.75,.4,.16);put(parts.bl,.85,1.3,1.36,1.3,.5,.1);put(parts.pi,.85,.32,1.0,.32,.56,.1);put(parts.hb,.85,.1,1.44,.08,0,1.15);
+     put(parts.ns,1.85,.3,.42,.38,0,.6);put(parts.lb,1.85,.3,.1,.1,.6,.25);put(parts.ls,1.85,.3,.3,.3,.85,.24)}
+   root.add(box(parts.fr,LM(0x3a2414)),box(parts.ma,LM(0xcfc6b2)),box(parts.bl,LM(0x6a1e22)),box(parts.pi,LM(0xe2dccc)),box(parts.hb,LM(0x2e1c10)),box(parts.ns,LM(0x4a3020)),box(parts.lb,LM(0x8a6a30)),
+     box(parts.ls,new THREE.MeshLambertMaterial({color:0xe8d8a8,emissive:0x6a5020})));
+   // wall sconces along corridors (warm glow, no extra lights)
+   const sc2=[];for(const d of W.doors){const yb=d.f*FH,off=d.dw+.55;for(const sg of[-1,1]){const p=d.mid+sg*off;sc2.push(d.v?{x0:d.pos-.36,x1:d.pos+.36,y0:p-.09,y1:p+.09,b:yb+2.05,t:yb+2.25}:{x0:p-.09,x1:p+.09,y0:d.pos-.36,y1:d.pos+.36,b:yb+2.05,t:yb+2.25})}}
+   root.add(box(sc2,new THREE.MeshBasicMaterial({color:0xffc878})));
+   // doors: hinged leaves that swing open when anyone comes near
+   for(const d of W.doors){const g=new THREE.Group(),yb=d.f*FH,wd=2*d.dw-.06;g.position.set(d.v?d.pos:d.mid-d.dw,yb,d.v?d.mid-d.dw:d.pos);g.rotation.y=d.v?-Math.PI/2:0;
+     const lf=new THREE.Group();lf.add(at(B(wd,2.4,.06,0x4a2c18),wd/2,1.2,0),at(B(wd-.3,.9,.075,0x3c2414),wd/2,1.75,0),at(B(wd-.3,.8,.075,0x3c2414),wd/2,.7,0),at(S(.04,0xb89848),wd-.15,1.05,.06),at(S(.04,0xb89848),wd-.15,1.05,-.06),at(B(.16,.06,.02,0xb89848),wd/2,1.95,.045));
+     g.add(lf);root.add(g);d.lf=lf;d.a=0}}
   // stairs
   const steps=[];for(const s of STAIRS){const n=14,z0=XS[s.r],d=(XS[s.r+1]-z0)/n;for(let i=0;i<n;i++)steps.push({x0:XS[s.c]+.3,x1:XS[s.c+1]-.3,y0:z0+i*d,y1:z0+(i+1)*d,b:0,t:(i+1)*FH/n})}
   root.add(box(steps,LM(0x4c4640)));
@@ -784,6 +817,10 @@ function render(dt){
    if(W.safeDoor)W.safeDoor.rotation.y+=((W.sfo?-1.7:0)-W.safeDoor.rotation.y)*.1;if(W.sgM)W.sgM.color.setHex(W.pw?0x22cc55:0xcc2222);
    if(W.doorL){const o=W.pw?1.15:0;W.doorL.position.x+=((W.ex-.6-o)-W.doorL.position.x)*.06;W.doorR.position.x+=((W.ex+.6+o)-W.doorR.position.x)*.06}
    for(const n of W.notes||[])if(n.gl){n.gl.visible=!n.read;n.gl.rotation.y=tq*2}}
+  {const ents=[];if(P.al)ents.push(P);for(const p of others){const q=p.presence;ents.push({x:+q.x||0,y:+q.y||0,f:+q.f||0})}for(const z of W.zs)if(z.hp>0)ents.push(z);ents.push(W.boss);
+   for(const d of W.doors||[]){if(!d.lf)continue;const cx=d.v?d.pos:d.mid,cy=d.v?d.mid:d.pos;if(Math.abs(cx-P.x)>40||Math.abs(cy-P.y)>40){continue}
+     const op=ents.some(e=>(e.f||0)===d.f&&Math.abs(e.x-cx)<1.7&&Math.abs(e.y-cy)<1.7);const tg=op?1.5:0;if(op&&d.a<.05&&!d.cr){d.cr=1;const dd=Math.hypot(cx-P.x,cy-P.y);if(d.f===P.f&&dd<18)creak(1-dd/18)}if(!op)d.cr=0;
+     d.a+=(tg-d.a)*Math.min(1,dt*(op?6:2.5));d.lf.rotation.y=d.a}}
   {const tr=performance.now()/1000;for(const R of W.radios){if(!R.mesh)continue;R.lamp.visible=R.s===1&&Math.sin(tr*12)>0;if(R.s===1)R.mesh.position.y=R.f*FH+.885+Math.abs(Math.sin(tr*40))*.006;else if(R.s===2){R.mesh.rotation.z=1.25;R.mesh.position.y=R.f*FH+.95}}}
   const t=performance.now()/1000;
   camUpdate(dt);updRain(dt);lightning(dt,t);sp.intensity=lightOn?3.6:0;fl.intensity=flash>0?5:0;flash-=dt;tracer-=dt;if(tracer<=0)trc.visible=false;rtr-=dt;if(rtr<=0){trc2.visible=false;rfl.intensity=0}
