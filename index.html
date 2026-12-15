@@ -75,7 +75,7 @@ body.cine .h,body.cine #mm{display:none}
 <div id="gb" style="display:none"><button id="g1">再開</button><button id="g2">タイトルに戻る</button></div>
 <div id="pmb" style="display:none"><button id="m1">ゲームに戻る</button><button id="m2">タイトルに戻る</button></div>
 <div id="howto" style="display:none">
-<p>1997年、オレゴンの山奥。嵐で車を失ったダニーとジャックは、古いホテル「ホロウェイ・ハウス」に迷い込んだ。ここでは死んだ客が永遠に滞在し続け、赤い顔の女主人イヴリンが今も廊下を見回っている。彼女に銃は効かない。</p>
+<p>1997年、オレゴンの山奥。嵐で車を失ったダニーとジャックは、古いホテル「ホロウェイ・ハウス」に迷い込んだ。ここでは死んだ客が永遠に滞在し続け、女主人イヴリンの使用人たちが館を守っている。各ステージの「主」に銃は効かない。<br>1 荷物係ギデオン:目が見えず、音で追ってくる / 2 保安官ハーラン:懐中電灯で探し、捕まえた者を牢に入れる / 3 女主人イヴリン</p>
 <p><b>ステージ</b> 1 ホテルから脱出する / 2 無線で助けを呼ぶ / 3 女主人から台帳を奪い、燃やす(タイトルで選べる)</p>
 <p><b>ステージ1の目的</b> 裏のワゴンに<b>ガソリン・バッテリー・キー</b>を積んで脱出する。<br>ヒューズで発電機を動かす → 通用口が開き、充電器が使える<br>携行缶は燃料タンクで満たす / バッテリーは充電器へ / キーはフロントの金庫(番号は館の資料に)</p>
 <p><b>操作</b> WASD 移動 / Shift 走る / マウス 視点 / ホイール・Q 武器切替<br>右クリック 構える / 左クリック 攻撃 / E 調べる / F ライト / Esc メニュー</p>
@@ -90,7 +90,7 @@ addEventListener('error',e=>{const m=document.getElementById('msg');m.style.opac
 const SNAP='vec2 ps1g=vec2(256.,192.);gl_Position.xy=floor(gl_Position.xy/gl_Position.w*ps1g+.5)/ps1g*gl_Position.w;';
 const DITH='{float q=(mod(gl_FragCoord.x,2.)+mod(gl_FragCoord.y,2.)*2.)/4.-.375;gl_FragColor.rgb=floor(gl_FragColor.rgb*20.+.5+q)/20.;}';
 for(const k of ['MeshLambertMaterial','MeshBasicMaterial']){const O=THREE[k];THREE[k]=class extends O{constructor(p){super(p);this.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n'+SNAP);sh.fragmentShader=sh.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\n'+DITH)}}}}
-const VERSION='3.0.0';let UIO=null,STAGE=1;
+const VERSION='3.1.0';let UIO=null,STAGE=1;
 const STG={1:{n:'STAGE 1 ― ホロウェイ・ハウス'},2:{n:'STAGE 2 ― マロウ・クリーク郡保安官事務所'},3:{n:'STAGE 3 ― 湖畔のホロウェイ邸'}};
 const TH={1:{wall:0x5e3430,wain:0x3a2414,rail:0x24160c,door:0x4a2c18,door2:0x3c2414,cp:['#4a1014','#8a6a2a','#2a0608'],pat:'dia',wd:['#4a3220','#523824','#45301e','#4e3522'],pl:['THE HOLLOWAY HOUSE','EST. 1924  ·  ROOMS  ·  MEALS'],furn:'bed'},
  2:{wall:0x55645a,wain:0x2c3830,rail:0x1c241e,door:0x4a5048,door2:0x3a403a,cp:['#3c3c38','#5a5a52','#2a2a26'],pat:'chk',wd:['#4a4a46','#52524c','#46463f','#4e4e48'],pl:['MARROW CREEK','COUNTY SHERIFF'],furn:'desk'},
@@ -209,7 +209,7 @@ function build(seed){
     const bx=(x,y,hx,hy,f)=>({x0:x-hx,x1:x+hx,y0:y-hy,y1:y+hy,f:f||0});
     if(STAGE===1){w.gen=take(0,10);w.gen.x-=.95;w.chg=take(1,10);w.safe=take(0,10);
       w.obj=[bx(w.gen.x,w.gen.y,.7,.45),bx(w.gen.x+1.9,w.gen.y,.82,.45),bx(w.chg.x,w.chg.y,.7,.35,w.chg.f),bx(w.safe.x,w.safe.y,.36,.33),bx(w.safe.x,w.safe.y-.75,.95,.3)]}
-    else if(STAGE===2){w.con=take(1,10);w.rel=[take(0,10),take(0,10),take(1,10)];for(const R of w.rel){R.v=ri(0,9);R.lk=0}w.tg=w.rel.map(R=>(R.v+ri(1,9))%10);w.tt=45;w.ph2=0;w.tx=0;w.cells=[take(0,4),take(0,4)];
+    else if(STAGE===2){w.con=take(1,10);w.rel=[take(0,10),take(0,10),take(1,10)];for(const R of w.rel){R.v=ri(0,9);R.lk=0}w.tg=w.rel.map(R=>(R.v+ri(1,9))%10);w.tt=45;w.ph2=0;w.tx=0;w.cells=[take(0,6),take(0,6)];
       w.obj=[bx(w.con.x,w.con.y-.55,.9,.4,w.con.f),...w.rel.map(R=>bx(R.x,R.y,.3,.25,R.f))]}
     else{w.chp=take(0,10);w.cand=[{x:w.chp.x-2.2,y:w.chp.y},{x:w.chp.x+2.2,y:w.chp.y}];w.lh=0;w.ct=[0,0];w.bp=0;w.ldp={x:0,y:0,f:0};
       w.obj=[bx(w.chp.x,w.chp.y,.55,1.05)]}
@@ -221,7 +221,7 @@ function build(seed){
   return w;
 }
 function respawn(rank){const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),c=rank%2?cc(ri(4,5),12):cc(0,ri(1,2));
-  Object.assign(P,{x:c.x,y:c.y,f:0,hp:100,am:DF().am,it:[],al:1,cd:0,inv:0,yaw:rank%2?Math.PI/2:-Math.PI/2,pit:0,st:100,ex:0,rvT:0,rvHold:0,rt:null,rp:0,wp:0,dy:0,kn:0,kcd:0,kil:null});evs=[];pend.clear()}
+  Object.assign(P,{x:c.x,y:c.y,f:0,hp:100,am:DF().am,it:[],al:1,cd:0,inv:0,yaw:rank%2?Math.PI/2:-Math.PI/2,pit:0,st:100,ex:0,rvT:0,rvHold:0,rt:null,rp:0,wp:0,dy:0,kn:0,kcd:0,kil:null,jail:null,fh:0});evs=[];pend.clear()}
 const SN={q:-1,s:[]},PB={},ZP={};let END=null;let PQ=0,MT2=0;
 function newWorld(seed){stopRadios();UIO=null;try{document.body.classList.remove('cine')}catch(e){}SN.q=-1;SN.s=[];for(const k in ZP)delete ZP[k];END=null;W=build(seed);expl=new Uint8Array(2*NN);mkScene()}
 const covered=(x,z)=>x>=0&&x<=MAP&&z>=0&&z<=MAP&&W.ids[0][idx(z)][idx(x)]!==-2;
@@ -233,7 +233,7 @@ const sp=new THREE.SpotLight(0xfff0d0,3.6,70,.75,.5,1);scene.add(sp,sp.target);
 const fl=new THREE.PointLight(0xffcc66,0,14);scene.add(fl);
 cam.rotation.order='YXZ';
 const root=new THREE.Group();scene.add(root);
-const bossLight=new THREE.PointLight(0xff2200,.9,12);scene.add(bossLight);
+const bossLight=new THREE.PointLight(0xff2200,.9,12);scene.add(bossLight);const bossSpot=new THREE.SpotLight(0xfff0c8,0,26,.4,.55,1);scene.add(bossSpot);scene.add(bossSpot.target);
 const gnd=new THREE.Mesh(new THREE.PlaneGeometry(500,500),new THREE.MeshLambertMaterial({color:0x101c14}));gnd.rotation.x=-Math.PI/2;gnd.position.set(MAP/2,0,MAP/2);scene.add(gnd);
 const trc2=new THREE.Mesh(new THREE.BoxGeometry(.04,.04,1),new THREE.MeshBasicMaterial({color:0xffee88}));trc2.visible=false;scene.add(trc2);const rfl=new THREE.PointLight(0xffcc66,0,14);scene.add(rfl);let rtr=0;
 const trc=new THREE.Mesh(new THREE.BoxGeometry(.04,.04,1),new THREE.MeshBasicMaterial({color:0xffee88}));trc.visible=false;scene.add(trc);
@@ -286,6 +286,14 @@ function bossStep(v,pan,alt){if(!AC||v<.015)return;const n=AC.currentTime;let ou
   g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v*1.3,n+.002);g.gain.exponentialRampToValueAtTime(.0001,n+.035);s.connect(f);f.connect(g);g.connect(bus);s.start(n,Math.random()*2);s.stop(n+.05);
   const th=AC.createOscillator(),tg=AC.createGain();th.type='sine';th.frequency.setValueAtTime(140,n);th.frequency.exponentialRampToValueAtTime(70,n+.09);tg.gain.setValueAtTime(.0001,n);tg.gain.exponentialRampToValueAtTime(v*.7,n+.004);tg.gain.exponentialRampToValueAtTime(.0001,n+.11);th.connect(tg);tg.connect(bus);th.start(n);th.stop(n+.12);
   for(const[fr,k]of[[alt?1040:980,1],[alt?1560:1470,.5],[alt?2330:2210,.25]]){const o=AC.createOscillator(),og=AC.createGain();o.type='sine';o.frequency.value=fr;og.gain.setValueAtTime(.0001,n);og.gain.exponentialRampToValueAtTime(v*.22*k,n+.003);og.gain.exponentialRampToValueAtTime(.0001,n+.26);o.connect(og);og.connect(bus);o.start(n);o.stop(n+.28)}}
+function sndOut(pan){let out=AC.destination;if(AC.createStereoPanner){const pp=AC.createStereoPanner();pp.pan.value=pan;pp.connect(AC.destination);out=pp}const bus=AC.createGain();bus.connect(out);const wet=AC.createGain();wet.gain.value=.5;bus.connect(wet);wet.connect(hall());return bus}
+function cartStep(v,pan,alt){if(!AC||v<.015)return;const n=AC.currentTime,bus=sndOut(pan),o=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain();o.type='sawtooth';const f0=alt?1650:1420;o.frequency.setValueAtTime(f0,n);o.frequency.linearRampToValueAtTime(f0*.86,n+.22);
+  f.type='bandpass';f.frequency.value=f0;f.Q.value=6;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v*.3,n+.04);g.gain.exponentialRampToValueAtTime(.0001,n+.26);o.connect(f);f.connect(g);g.connect(bus);o.start(n);o.stop(n+.28);
+  const s=AC.createBufferSource();s.buffer=NB||(NB=noise(3));const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=220;const sg=AC.createGain();sg.gain.setValueAtTime(.0001,n);sg.gain.exponentialRampToValueAtTime(v*.9,n+.03);sg.gain.exponentialRampToValueAtTime(.0001,n+.4);s.connect(lp);lp.connect(sg);sg.connect(bus);s.start(n,Math.random()*2);s.stop(n+.42)}
+function bell(v,pan){if(!AC||v<.02)return;const n=AC.currentTime,bus=sndOut(pan);for(const[fr,k]of[[2093,1],[5230,.35],[3140,.2]]){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=fr;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v*.3*k,n+.004);g.gain.exponentialRampToValueAtTime(.0001,n+1.6);o.connect(g);g.connect(bus);o.start(n);o.stop(n+1.7)}}
+function bootStep(v,pan,alt){if(!AC||v<.015)return;const n=AC.currentTime,bus=sndOut(pan),th=AC.createOscillator(),tg=AC.createGain();th.type='sine';th.frequency.setValueAtTime(alt?95:85,n);th.frequency.exponentialRampToValueAtTime(42,n+.14);tg.gain.setValueAtTime(.0001,n);tg.gain.exponentialRampToValueAtTime(v*1.1,n+.006);tg.gain.exponentialRampToValueAtTime(.0001,n+.18);th.connect(tg);tg.connect(bus);th.start(n);th.stop(n+.2);
+  const s=AC.createBufferSource();s.buffer=NB||(NB=noise(3));const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=600;const sg=AC.createGain();sg.gain.setValueAtTime(.0001,n);sg.gain.exponentialRampToValueAtTime(v*.6,n+.004);sg.gain.exponentialRampToValueAtTime(.0001,n+.08);s.connect(lp);lp.connect(sg);sg.connect(bus);s.start(n,Math.random()*2);s.stop(n+.1);
+  for(let i=0;i<3;i++){const t0=n+.03+i*.035+Math.random()*.02,o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=3200+Math.random()*2400;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v*.09,t0+.002);g.gain.exponentialRampToValueAtTime(.0001,t0+.09);o.connect(g);g.connect(bus);o.start(t0);o.stop(t0+.1)}}
 function sting(v){if(!AC||v<.03)return;const n=AC.currentTime,g=AC.createGain();g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v*.2,n+.5);g.gain.exponentialRampToValueAtTime(.0001,n+1.6);g.connect(AC.destination);g.connect(hall());
   for(const f of[1244,1318,1396,659]){const o=AC.createOscillator();o.type='sine';o.frequency.setValueAtTime(f,n);o.frequency.linearRampToValueAtTime(f*1.03,n+1.5);o.connect(g);o.start(n);o.stop(n+1.65)}}
 // title BGM: low detuned drone, wind, sparse minor music-box notes through a dark echo
@@ -319,8 +327,8 @@ function sounds(dt){if(!AC)return;if(!started||!W||W.over){stopRadios();return}c
   const b=W.boss,bd=Math.hypot(b.x-P.x,b.y-P.y),same=(b.f||0)===P.f;
   bgT-=dt;if(bgT<=0){bgT=5+Math.random()*5;if(bd<30)groan((1-bd/30)*(same?1.1:.35),pn(b.x,b.y,bd),46,2.6)}
   {const mv=BF.lx===undefined?0:Math.hypot(b.x-BF.lx,b.y-BF.ly)/Math.max(dt,.001);BF.lx=b.x;BF.ly=b.y;BF.t-=dt;
-   if(mv>.6&&mv<15&&bd<48&&BF.t<=0){BF.t=Math.max(.34,2.6/mv);BF.k=!BF.k;bossStep(Math.pow(1-bd/48,1.3)*(same?.9:.3),pn(b.x,b.y,bd),BF.k)}
-   if(b.mode==='stare'&&BF.pm!=='stare'&&same&&bd<24)sting(1-bd/24);BF.pm=b.mode;}
+   if(mv>.6&&mv<15&&bd<48&&BF.t<=0){BF.t=Math.max(STAGE===1?.5:.34,(STAGE===1?3.4:2.6)/mv);BF.k=!BF.k;(STAGE===1?cartStep:STAGE===2?bootStep:bossStep)(Math.pow(1-bd/48,1.3)*(same?.9:.3),pn(b.x,b.y,bd),BF.k)}
+   if(b.mode==='stare'&&BF.pm!=='stare'&&same&&bd<24)sting(1-bd/24);if(b.mode==='alert'&&BF.pm!=='alert'&&bd<50)bell(Math.pow(1-bd/50,1.2)*(same?1:.4),pn(b.x,b.y,bd));BF.pm=b.mode;}
   hbT-=dt;if(same&&bd<14&&hbT<=0){hbT=.5+bd/14*.5;heart(.15+.5*(1-bd/14))}}
 const lt={next:6,f:0};
 function lightning(dt,t){lt.next-=dt;if(lt.next<=0&&started){lt.next=8+Math.random()*14;lt.f=1;setTimeout(thunder,500+Math.random()*1800)}
@@ -358,6 +366,12 @@ function hairT(c,patchy){return TX['h'+c+(patchy?'p':'')]||(TX['h'+c+(patchy?'p'
 // face texture for the lathe head: u=0.5 is the front, v is linear in height
 function faceTex(key,o){return TX[key]||(TX[key]=cvs(128,64,(x,w,h)=>{
   const sk=o.skin;x.fillStyle=hexs(sk);x.fillRect(0,0,w,h);
+  if(o.kind==='porter'){x.fillStyle='rgba(0,0,0,.3)';x.fillRect(0,0,40,h);x.fillRect(88,0,40,h);x.fillStyle='#d8d0b8';x.fillRect(38,22,52,13);x.fillStyle='rgba(120,90,50,.5)';x.fillRect(38,22,52,2);x.fillRect(38,33,52,2);
+    x.strokeStyle='#4a2a20';x.lineWidth=1;for(let i=0;i<9;i++){x.beginPath();x.moveTo(42+i*5.5,21);x.lineTo(44+i*5.5,36);x.stroke()}blot(x,58,28,3,'rgba(110,20,10,.7)',4);blot(x,72,30,3,'rgba(110,20,10,.6)',4);
+    x.fillStyle='rgba(0,0,0,.25)';x.fillRect(62,36,3,7);x.fillStyle='#2a1010';x.fillRect(56,47,16,2);x.fillStyle=hexs(o.hair);x.fillRect(0,0,w,9);grain(x,w,h,26);return}
+  if(o.kind==='sheriff'){x.fillStyle='rgba(0,0,0,.3)';x.fillRect(0,0,40,h);x.fillRect(88,0,40,h);x.fillStyle='#050505';x.beginPath();x.ellipse(56,30,4.5,5.5,0,0,7);x.fill();x.beginPath();x.ellipse(72,30,4.5,5.5,0,0,7);x.fill();
+    x.fillStyle='rgba(0,0,0,.25)';x.fillRect(50,20,10,3);x.fillRect(68,20,10,3);x.fillRect(62,33,3,8);x.fillStyle='#3a3530';x.fillRect(53,42,22,4);x.fillRect(53,44,4,6);x.fillRect(71,44,4,6);x.fillStyle='#1a0a0a';x.fillRect(58,48,12,2);
+    x.fillStyle='rgba(60,70,60,.35)';for(let i=0;i<10;i++)x.fillRect(40+Math.random()*48,8+Math.random()*48,2,3+Math.random()*6);x.fillStyle=hexs(o.hair);x.fillRect(0,0,w,10);grain(x,w,h,24);return}
   if(o.kind==='boss'){x.fillStyle='#000';x.beginPath();x.ellipse(56,30,5.5,5,0,0,7);x.fill();x.beginPath();x.ellipse(72,30,5.5,5,0,0,7);x.fill();x.beginPath();x.ellipse(64,47,5,6.5,0,0,7);x.fill();return}
   const gr=x.createLinearGradient(0,0,w,0);gr.addColorStop(0,'rgba(0,0,0,.35)');gr.addColorStop(.38,'rgba(0,0,0,0)');gr.addColorStop(.62,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.35)');x.fillStyle=gr;x.fillRect(0,0,w,h);
   x.fillStyle='rgba(0,0,0,.2)';x.fillRect(50,52,28,8);x.fillStyle='rgba(0,0,0,.12)';x.fillRect(46,34,6,12);x.fillRect(76,34,6,12);
@@ -446,6 +460,19 @@ function bossModel(){
   const tip=C(0,.09,.24,blk,8);tip.position.set(0,.17,.15);tip.rotation.x=.7;h.add(tip);
   h.add(at(B(.03,.34,.02,0x050505),-.09,-.18,-.08),at(B(.03,.3,.02,0x050505),.09,-.16,-.08));
   g.add(u.legL,u.legR,u.armL,u.armR,h);u.h=h;g.userData=u;g.rotation.order='YXZ';g.scale.set(1.3,1.3,1.3);mergeGroup(g,'boss');return g}
+function porterModel(){const sk=0x9a9888,g=human({skin:sk,top:cloth('portT',0x6a1c18,{dirt:1,g:26}),low:cloth('portL',0x2a1414,{dirt:1}),fore:sk,face:faceTex('portF',{kind:'porter',skin:sk,hair:0x2a2622}),hairTex:hairT(0x2a2622,1),shoe:0x140c08}),u=g.userData;
+  const hd=u.h.children[0];hd.add(at(C(.1,.11,.09,0x6a1c18,12),0,.13,.01),at(C(.112,.112,.02,0xb89848,12),0,.1,.01),at(C(.1,.1,.012,0x4a1010,12),0,.18,.01));
+  for(let i=0;i<5;i++)g.add(at(B(.03,.03,.02,0xc8a848,0x302000),0,1.05+i*.1,-.17));g.add(at(B(.5,.05,.3,0xb89848),0,1.42,0));
+  const ct=new THREE.Group();ct.add(at(B(.8,.05,1.0,0x8a6a30,0x201000),0,.32,0),at(C(.02,.02,1.2,0xb89848,6),-.38,.92,.48),at(C(.02,.02,1.2,0xb89848,6),.38,.92,.48),at(B(.8,.03,.03,0xb89848),0,1.5,.48),at(B(.03,.03,1.0,0xb89848),-.38,1.5,0),at(B(.03,.03,1.0,0xb89848),.38,1.5,0));
+  for(const[x,z]of[[-.34,-.42],[.34,-.42],[-.34,.42],[.34,.42]])ct.add(at(C(.08,.08,.04,0x111111,8),x,.08,z));
+  ct.add(at(B(.66,.34,.82,0x4a2c1a),0,.52,0),at(B(.55,.28,.6,0x2c3a4a),.02,.83,-.05),at(B(.42,.22,.45,0x6a4a2a),-.03,1.08,.05),at(B(.03,.36,.84,0x8a6a30),.33,.52,0));
+  ct.position.set(0,0,-.95);ct.children.forEach(c=>{if(c.geometry&&c.geometry.type==='CylinderGeometry'&&c.position.y<.1)c.rotation.z=Math.PI/2});g.add(ct);
+  u.armL.rotation.set(1.2,0,.1);u.armR.rotation.set(1.2,0,-.1);g.userData=u;g.rotation.order='YXZ';g.scale.set(1.25,1.25,1.25);mergeGroup(g,'porter');return g}
+function sheriffModel(){const sk=0x8a9488,g=human({skin:sk,top:cloth('shT',0x7a6a48,{pockets:1,dirt:1,g:24}),low:cloth('shL',0x3a3428,{dirt:1}),fore:sk,face:faceTex('shF',{kind:'sheriff',skin:sk,hair:0x5a5a56}),hairTex:null,shoe:0x2a1a0c,belt:0x3a2410}),u=g.userData;
+  const hd=u.h.children[0];hd.add(at(C(.24,.24,.015,0x8a7048,16),0,.09,.01),at(C(.1,.115,.12,0x8a7048,12),0,.15,.01),at(C(.116,.116,.025,0x3a2410,12),0,.105,.01));
+  g.add(at(B(.06,.06,.02,0xd8b040,0x403000),-.08,1.3,-.16),at(B(.06,.12,.08,0x2a1a0c),.18,.86,.02),at(B(.04,.1,.03,0x888888),-.2,.84,-.05));
+  const fl=new THREE.Group();fl.add(at(C(.025,.025,.24,0x2a2a2a,8),0,-.4,0),at(C(.04,.03,.06,0x2a2a2a,8),0,-.53,0),at(C(.034,.034,.01,0xfff6c8,8,0xfff0b0),0,-.565,0));u.armR.userData.e.add(fl);
+  u.armR.rotation.set(1.35,0,-.1);u.armR.userData.e.rotation.x=.15;g.userData=u;g.rotation.order='YXZ';g.scale.set(1.12,1.12,1.12);mergeGroup(g,'sheriff');return g}
 const mkP1=()=>player(0x2a4f9a,'p1',{hair:0x5a3418,style:'perm'}),mkP2=()=>player(0x9a2222,'p2',{hair:0xd8b850,style:'back'});
 const P1M=mkP1(),P2M=mkP2();let meM=P1M;scene.add(meM);
 function setMe(){const want=(mode===2&&!isHost)?P2M:P1M;if(meM!==want){scene.remove(meM);meM=want;scene.add(meM)}}
@@ -543,16 +570,18 @@ function mkScene(){
      W.conL=LB(.06,.06,.02,0xff3020);W.conL.position.set(.15,1.12,-.44);cg.add(W.conL);cg.position.set(C0.x,(C0.f||0)*FH,C0.y);root.add(cg);
      W.relL=[];W.rel.forEach((R,i)=>{const q=new THREE.Group();q.add(at(B(.55,1.25,.42,0x5a5e58),0,.62,0),at(B(.45,.35,.02,0x2a2a2a),0,.95,-.215));const dl=C(.09,.09,.03,0xc8c8b8,10);dl.rotation.x=Math.PI/2;dl.position.set(0,.95,-.23);q.add(dl);
        const lp=LB(.06,.06,.02,0xff3020);lp.position.set(.18,1.18,-.215);q.add(lp);W.relL.push(lp);q.position.set(R.x,(R.f||0)*FH,R.y);root.add(q)})}
+   if(STAGE===2)for(const c of W.cells){const q=new THREE.Group();for(let i=0;i<9;i++){const v=-1+i*.25;q.add(at(C(.025,.025,2.4,0x2a2c2a,6),v,1.2,-1),at(C(.025,.025,2.4,0x2a2c2a,6),v,1.2,1),at(C(.025,.025,2.4,0x2a2c2a,6),-1,1.2,v),at(C(.025,.025,2.4,0x2a2c2a,6),1,1.2,v))}
+     q.add(at(B(2.05,.06,2.05,0x2a2c2a),0,2.4,0),at(B(.12,.18,.08,0x555850),.75,1.1,-1.04));q.position.set(c.x,(c.f||0)*FH,c.y);mergeGroup(q,'cage');root.add(q)}
    if(STAGE===3){const H3=W.chp,cg=new THREE.Group();cg.add(at(B(1.0,.55,2.0,0x2a1a10),0,.28,0),at(B(1.1,.08,2.1,0x1c120a),0,.58,0),at(B(.08,.5,.06,0xb89848),0,.85,-.7),at(B(.3,.06,.06,0xb89848),0,.95,-.7));
      W.flm=[];for(const sg of[-1,1]){cg.add(at(C(.04,.08,1.5,0x8a6a30,8),sg*2.2,.75,0),at(C(.12,.1,.06,0x8a6a30,8),sg*2.2,1.52,0));const fm=new THREE.Mesh(new THREE.ConeGeometry(.05,.16,6),new THREE.MeshBasicMaterial({color:0xffb040}));fm.position.set(sg*2.2,1.64,0);fm.visible=false;cg.add(fm);W.flm.push(fm)}
      cg.position.set(H3.x,0,H3.y);root.add(cg);W.chL=new THREE.PointLight(0xffa850,0,12);W.chL.position.set(H3.x,2.2,H3.y);root.add(W.chL);
      W.ldA=at(B(.22,.05,.3,0x5a1a10),H3.x,.64,H3.y);W.ldA.visible=false;W.ldD=B(.22,.05,.3,0x5a1a10);W.ldD.visible=false;root.add(W.ldA,W.ldD)}
    for(const n of W.notes){const q=new THREE.Group(),pp=B(.24,.006,.32,0xe6dcc2);pp.position.y=.012;pp.rotation.y=n.i*.9;q.add(pp);const gl=new THREE.Mesh(geo('spk2',()=>new THREE.OctahedronGeometry(.075,0)),SPM);gl.scale.setScalar(.6);gl.position.y=.32;q.add(gl);q.position.set(n.x,n.f*FH,n.y);root.add(q);n.gl=gl}}
   W.zs.forEach((_,i)=>{const g=zombie(i);root.add(g);zm.push(g)});
-  bm=bossModel();root.add(bm);W.bk=at(B(.13,.035,.18,0x5a1a10),.2,.98,.05);W.bk.visible=STAGE===3;bm.add(W.bk);
+  bm=STAGE===1?porterModel():STAGE===2?sheriffModel():bossModel();root.add(bm);bossLight.color.setHex(STAGE===1?0x806030:0xff2200);bossLight.intensity=STAGE===2?0:STAGE===1?.5:.9;W.bk=at(B(.13,.035,.18,0x5a1a10),.2,.98,.05);W.bk.visible=STAGE===3;bm.add(W.bk);
 }
 // ---- logic
-const alive=()=>{const a=[];if(P.al)a.push(P);for(const p of others)if(p.presence.al)a.push({x:+p.presence.x||0,y:+p.presence.y||0,f:+p.presence.f||0});return a};
+const alive=()=>{const a=[];P.lo=lightOn?1:0;if(P.al&&!P.jail)a.push(P);for(const p of others)if(p.presence.al&&!(+p.presence.jl>=0))a.push({x:+p.presence.x||0,y:+p.presence.y||0,f:+p.presence.f||0,lo:p.presence.lo===0?0:1});return a};
 function push(e,r){const f=e.f||0;for(const Lw of[W.wf[f],W.inv,W.obj||[],W.pw?[]:(W.lock||[])])for(const w of Lw){if((w.f||0)!==f||e.x<w.x0-r||e.x>w.x1+r||e.y<w.y0-r||e.y>w.y1+r)continue;
   const cx=Math.max(w.x0,Math.min(e.x,w.x1)),cy=Math.max(w.y0,Math.min(e.y,w.y1)),dx=e.x-cx,dy=e.y-cy,d=Math.hypot(dx,dy);
   if(d<r){if(d>1e-6){e.x+=dx/d*(r-d);e.y+=dy/d*(r-d)}else{const l=e.x-w.x0,rr=w.x1-e.x,t=e.y-w.y0,b=w.y1-e.y,m=Math.min(l,rr,t,b);if(m===l)e.x=w.x0-r;else if(m===rr)e.x=w.x1+r;else if(m===t)e.y=w.y0-r;else e.y=w.y1+r}}}
@@ -564,11 +593,16 @@ function rayBox(ox,oy,dx,dy,w){let t0=0,t1=1e9;
 function wallDistH(ox,oy,dx,dy,max,f){let m=max;for(const w of W.wf[f]){if(w.h<2)continue;const t=rayBox(ox,oy,dx,dy,w);if(t<m)m=t}return m}
 function wallDist(ox,oy,dx,dy,max,f){let m=max;for(const w of W.wf[f]){const t=rayBox(ox,oy,dx,dy,w);if(t<m)m=t}return m}
 function queue(t,a){evs.push([++seq,t,a]);if(evs.length>10)evs.shift()}
-function hurt(d,src){if(P.inv>0||!P.al||W.over||P.dy>0)return;P.hp-=d;P.inv=.8;$('cv').style.filter='brightness(2) saturate(2)';setTimeout(()=>$('cv').style.filter='',90);
+function arrest(){const o=others.find(p=>p.presence.al===1&&!(+p.presence.jl>=0));if(!o){hurt(999,{b:1});return}
+  const i=isHost?0:1,c=W.cells[i];P.jail={i,x:c.x,y:c.y,f:c.f};P.x=c.x;P.y=c.y;P.f=c.f;P.frS=+o.presence.fr||0;P.inv=2;thunk();say('保安官に捕まり、牢に放り込まれた… 相棒の助けを待て');mt=4;if(isHost){W.boss.chase=0;W.boss.wt2=0}}
+function jailTick(dt){if(P.jail){const c=P.jail,dx=P.x-c.x,dy=P.y-c.y,d=Math.hypot(dx,dy);if(d>.7){P.x=c.x+dx/d*.7;P.y=c.y+dy/d*.7}P.f=c.f;
+    const o=others[0];if(o&&(+o.presence.fr||0)!==P.frS){P.jail=null;P.inv=3;thunk();say('相棒が牢の鍵を外してくれた!')}else if(!o){P.jail=null}}
+  P.fh=P.fh||0;const o=others[0],jl=o?+o.presence.jl:NaN;if(STAGE===2&&jl>=0&&keys.KeyE&&!UIO&&P.al&&!P.jail){const c=W.cells[jl];if(c&&P.f===(c.f||0)&&Math.hypot(P.x-c.x,P.y-c.y)<2.2){P.fh+=dt;if(P.fh>=2){P.fh=0;P.fr=(P.fr||0)+1;thunk();say('牢の鍵を外した!')}return}}P.fh=0}
+function hurt(d,src){if(P.inv>0||!P.al||W.over||P.dy>0||P.jail)return;P.hp-=d;P.inv=.8;$('cv').style.filter='brightness(2) saturate(2)';setTimeout(()=>$('cv').style.filter='',90);
   if(P.hp<=0){P.hp=0;P.dy=2.8;P.kil=src||null;P.kn=0;groan(1,0,95,1.3);setTimeout(()=>groan(.7,0,70,1.6),900);const s=P.it.join('');if(s){if(isHost)for(const ch of s)W.items.push({id:W.nid++,t:ch,x:P.x,y:P.y,f:P.f});else queue('r',[s,P.x,P.y,P.f])}P.it=[]}}
 const sway=(i,t)=>Math.sin(t*1.3+i*1.7)*.055+Math.sin(t*2.3+i*.9)*.02;
 function shoot(){
-  P.cd=.4;if(P.am<=0){say('弾切れ!');P.cd=.6;dryClick();return}
+  P.cd=.4;if(P.am<=0){say('弾切れ!');P.cd=.6;dryClick();return}heard(P,48);
   P.am--;flash=.06;P.shots=(P.shots||0)+1;gunshot(.6,0);
   const s0=(1-aim)*.04,yw=P.yaw+(Math.random()-.5)*2*s0,pt=P.pit+(Math.random()-.5)*2*s0,fx=-Math.sin(yw),fy=-Math.cos(yw),ox=P.x+Math.cos(P.yaw)*camOff,oy=P.y-Math.sin(P.yaw)*camOff;
   const rel=o=>{const dx=o.x-ox,dy=o.y-oy;return[dx*fx+dy*fy,Math.abs(dx*fy-dy*fx)]};
@@ -582,7 +616,7 @@ function shoot(){
   if(bh){if(STAGE===3){if(isHost)W.boss.stun=.8;else queue('bs',1);say('女主人が一瞬怯んだ!')}else say('ボスには銃が効かない! 逃げろ!')}
   trc.visible=true;tracer=.05;trc.scale.z=bt;trc.position.set(ox+fx*bt/2,he-.25,oy+fy*bt/2);trc.rotation.y=yw;
 }
-function knife(){P.kcd=.75;P.kn=.28;swish();const fx=-Math.sin(P.yaw),fy=-Math.cos(P.yaw);let best=-1,bd=1.95;
+function knife(){P.kcd=.75;P.kn=.28;swish();heard(P,5);const fx=-Math.sin(P.yaw),fy=-Math.cos(P.yaw);let best=-1,bd=1.95;
   for(let i=0;i<W.zs.length;i++){const z=W.zs[i];if(z.hp<=0||!near(P,z,1.95))continue;const dx=z.x-P.x,dy=z.y-P.y,d=Math.hypot(dx,dy);if(d>.3&&(dx*fx+dy*fy)/d<.5)continue;if(d<bd){bd=d;best=i}}
   if(best>=0){const z=W.zs[best];const dm=Math.random()<.4?2:1;z.hp-=dm;if(isHost)z.stun=.6;else{queue('z',[best,dm,1]);ZP[best]={hp:z.hp,u:performance.now()+1500}}}
   else if(near(P,W.boss,1.8))say('ナイフも効かない! 逃げろ!')}
@@ -618,7 +652,7 @@ function act(e,sp,det,rad,ms,dt){
   if(tx===null){const o=W.adj[k];if(o.length&&(!e.wp||Math.hypot(e.wp.x-e.x,e.wp.y-e.y)<1.2)){e.wp=tgtOf(k,o[Math.floor(Math.random()*o.length)])}
     if(!e.wp)return;tx=e.wp.x;ty=e.wp.y;sp*=.35}
   const a=Math.atan2(ty-e.y,tx-e.x);e.x+=Math.cos(a)*sp*dt;e.y+=Math.sin(a)*sp*dt;push(e,rad)}
-function bossWarp(dt,ms){const b=W.boss;if((STAGE===3&&holderPos())||b.listen>0)return;b.wt2=(b.wt2===undefined?15:b.wt2)-dt;if(b.wt2>0||!ms.length)return;{const wr=DF().wp;b.wt2=wr[0]+Math.random()*(wr[1]-wr[0])}
+function bossWarp(dt,ms){const b=W.boss;if((STAGE===3&&holderPos())||b.listen>0||b.nz||b.chase>0||(STAGE===2&&W.lure&&(P.tx||others.some(p=>p.presence.tx))))return;b.wt2=(b.wt2===undefined?15:b.wt2)-dt;if(b.wt2>0||!ms.length)return;{const wr=DF().wp;b.wt2=wr[0]+Math.random()*(wr[1]-wr[0])}
   const seen=q=>ms.some(m=>{const p=m.p,d=Math.hypot(p.x-q.x,p.y-q.y);return(p.f||0)===(q.f||0)&&(d<16||(d<45&&los(q,p,d)))});
   if(seen(b))return;
   const m=ms[Math.floor(Math.random()*ms.length)],c=[];for(let k=0;k<2*NN;k++){const dv=m.d[k];if(dv>=3&&dv<=5&&!isStair(k%NN))c.push(k)}
@@ -627,19 +661,21 @@ function startRadio(R){if(R.s!==0)return;R.s=1;R.t=22;R.d=bfs(nodeOf(R));say('�
 function nearRadio(){if(!W||!P.al||P.dy>0)return null;for(const R of W.radios)if(R.s===0&&(R.f||0)===P.f&&Math.hypot(R.x-P.x,R.y-P.y)<1.7)return R;return null}
 const NOTES1=[
  ['宿泊台帳(1931年)','1931年12月\n\n304号 R. ミルズ様 ― 延泊\n211号 ハーパー夫妻 ― 延泊\n108号 T. グラント様 ― 延泊\n\n(ページをめくっても「延泊」の文字が延々と続く。最後のページは、一面が同じ筆跡で埋まっている)\n\n延泊 延泊 延泊 延泊 延泊 延泊 延泊'],
- ['宿泊客の手紙(1932年3月)','愛するマーサへ\n\n女主人が言うの。雪が溶けるまで、誰も帰れないって。\nでも、もう3月よ。窓の外の雪はとっくに消えている。\n\n玄関には鎖。車のキーは、到着した日にフロントの金庫へ「お預かり」されたまま。\n\n夜になると、廊下をヒールの音が通り過ぎる。部屋の前で、いつも止まるの。'],
- ['写真の裏書き(1989年)','(ステーションワゴンの前で笑う家族の写真。裏に子どもの字で)\n\nママ、あの女の人がまた廊下にいる。\nパパの車のカギ、あの人が持っていっちゃった。'],
+ ['宿泊客の手紙(1932年3月)','愛するマーサへ\n\n女主人が言うの。雪が溶けるまで、誰も帰れないって。\nでも、もう3月よ。窓の外の雪はとっくに消えている。\n\n玄関には鎖。車のキーは、到着した日にフロントの金庫へ「お預かり」されたまま。\n\n夜になると、廊下を荷車のきしむ音が通り過ぎる。部屋の前で、いつも止まるの。\nチン、と呼び鈴が鳴ったら、息を止めて。'],
+ ['写真の裏書き(1989年)','(ステーションワゴンの前で笑う家族の写真。裏に子どもの字で)\n\nママ、目に包帯をした大きな人が、また荷物をはこんでる。\nパパがはしったら、あの人こっちに来た。'],
  ['支配人の帳簿','フロント金庫 管理記録\n\nお客様よりお預かりした車のキーは、すべて金庫に保管のこと。\nチェックアウトの際も、女主人の許可なく返却してはならない。\n\n金庫の番号を忘れぬよう、ここに記す。\n\n『 {CODE} 』'],
- ['保安官の調書(1974年)','マロウ・クリーク郡保安官事務所\n\n旧道沿いで本年3件目の失踪。ホロウェイ・ハウスは無人と確認。\n\nただし捜索中、隊員2名が館内で女性の足音を聞いたと証言。\nラウンジの古いラジオが突然鳴り出すと、足音はそちらへ向かって遠ざかったという。\n\n本件、これ以上の調査は不要とする。'],
- ['旅行者の走り書き(1989年)','裏の非常用発電機のヒューズが焼けている。予備がどこかにあるはずだ。\n電気が戻れば、1階の通用口の電気錠が外れる。2階の作業室の充電器も使える。\n\nワゴンのガソリンは、ボイラー室の燃料タンクから携行缶で運べばいい。\n\n……あの女の足音が近づいてくる。家族を先に――'],
+ ['保安官の調書(1974年)','マロウ・クリーク郡保安官事務所\n\n旧道沿いで本年3件目の失踪。ホロウェイ・ハウスは無人と確認。\n\nただし捜索中、隊員2名が館内で荷車のきしむ音と、呼び鈴の音を聞いたと証言。\n隊員の一人が発砲すると、音はまっすぐこちらへ向かってきた。\nラウンジの古いラジオが突然鳴り出すと、音はそちらへ遠ざかったという。\n\n本件、これ以上の調査は不要とする。'],
+ ['旅行者の走り書き(1989年)','裏の非常用発電機のヒューズが焼けている。予備がどこかにあるはずだ。\n電気が戻れば、1階の通用口の電気錠が外れる。2階の作業室の充電器も使える。\n\nワゴンのガソリンは、ボイラー室の燃料タンクから携行缶で運べばいい。\n\n……カートの音が近づいてくる。走るな。撃つな。音を立てるな――'],
+ ['荷物係の名簿(1931年)','荷物係 ギデオン・クロウ 勤続12年\n\n奥様より:お客様のお荷物を、最後まで運び続けること。\n\n(欄外に、震える字で)\n目は縫った。もう何も見なくていい。\n音のするほうへ、お荷物を運べばいい。'],
  ['イヴリンの手記','お客様は、大切な家族。\n家族は、離れてはいけないの。\n\nサミュエル、あなたが逝った夜から、私はずっとこの館を守っている。\n誰も寂しくならないように。誰も、出ていかないように。\n\nシーズンは、まだ終わらない。']];
 const NOTESS={1:NOTES1,
  2:[['保安官ハーランの日誌(1974年11月)','ホテルの捜索に入った隊員が、また一人消えた。記録によれば、彼は捜索の夜、宿泊台帳に名前を書かされたという。\n\n女は客を数えている。台帳に名前がある限り、誰もこの谷を出られない。'],
   ['無線機の取扱メモ','屋上アンテナへの中継器は3台(A・B・C)。\n各中継器のダイヤルを、2階無線室の画面に表示される目盛りに合わせること。\n\n※湿気のせいか、表示はしばしば勝手に変わる。合わせた中継器は固定される。\n\n3台そろったら、マイクのボタンを押し続けて送信。手を離すと信号が弱まる。'],
   ['留置場の記録(1974年12月)','留置中の町民6名、夜のうちに「様子がおかしくなった」。\n鉄格子は無線と同じ回路の電気錠だ。\n\n……無線に電気を流すときは、覚悟しておけ。'],
-  ['保安官ハーランの日誌(最後のページ)','台帳の原本は、湖畔の屋敷にある。女が肌身離さず持ち歩いている。\n夫の墓の前で燃やせば、終わるはずだ。\n\n俺には、もう時間がない。廊下でヒールの音がする。']],
+  ['保安官補のメモ','保安官は、まだ巡回している。\n懐中電灯の光に入るな。ライトを消していれば、少しは見つかりにくい。\n\n捕まった者は、留置場に入れられる。\n牢の鍵は外からしか外せない。誰かが外で鍵をいじり続ければ開く。\n\n無線を使えば、あの人は必ず無線室に来る。'],
+  ['保安官ハーランの日誌(最後のページ)','台帳の原本は、湖畔の屋敷にある。女が肌身離さず持ち歩いている。\n夫の墓の前で燃やせば、終わるはずだ。\n\n俺はもう、女の手先になりかけている。気づけば町の者を牢に入れている。\n頼む。台帳を燃やしてくれ。俺たちを、帰らせてくれ。']],
  3:[['使用人のメモ(1931年)','奥様は、後ろから近づく者にはお気づきになりません。\n台帳はいつも腰の鎖に提げておられます。\n\n蓄音機が鳴ると、奥様は手を止めて、じっと聴き入られます。旦那様の好きだった曲ですから。'],
-  ['イヴリンの日記','サミュエルの熱が下がらない。お医者様は春まで来られない。\n\nお客様たちが帰りたいと言う。帰らせるものですか。あの人をひとりにはしない。誰も、どこへも行かせない。'],
+  ['イヴリンの日記','サミュエルの熱が下がらない。お医者様は春まで来られない。\n\n荷物係のギデオンも、保安官さんも、よく働いてくれる。\nお客様たちが帰りたいと言う。帰らせるものですか。あの人をひとりにはしない。誰も、どこへも行かせない。'],
   ['礼拝堂の碑文','サミュエル・ホロウェイ 1889 – 1931\n\n「ふたつの灯が揃うとき、迷える者は家路を知る」\n\n(祭壇の左右に、燭台が一本ずつ立っている。台帳を祭壇に置き、二つの燭台を同時に灯せば――)'],
   ['サミュエルの手紙(封は切られていない)','イヴリンへ\n\nどうか、客たちを帰してやってくれ。\n私はもう、ひとりでも寂しくない。\n\n君がいつか、喪服を脱ぐ日を待っている。']]};
 const NT=()=>NOTESS[STAGE]||NOTES1;
@@ -663,7 +699,7 @@ function nearAct(){if(!W||!P.al||P.dy>0||W.over)return null;const has=c=>P.it.in
   const c=W.chg,cs=W.ch.s;cand(c.x,c.y,c.f||0,cs===1?'充電中… 残り '+Math.max(0,Math.ceil(W.ch.t))+' 秒':cs===2?'充電器(充電済み)':'[E] 充電器を調べる',cs!==0?null:()=>{if(!has('D'))say('車のバッテリー用の古い充電器だ。');else if(!W.pw)say('電気が来ていない。発電機を動かさないと…');else{P.it.splice(P.it.indexOf('D'),1);W.ch={s:1,t:40};if(!isHost)queue('ch',1);say('バッテリーを充電器につないだ。40秒ほどかかりそうだ…')}})}
   return best}
 const myH=()=>isHost?1:2,LTR='ABC';
-function stage2Acts(cand){const C0=W.con;
+function stage2Acts(cand){const C0=W.con;{const o=others[0],jl=o?+o.presence.jl:NaN;if(jl>=0&&W.cells[jl]){const c=W.cells[jl];cand(c.x,c.y,c.f,'[E長押し] 牢の鍵を外す   '+Math.floor((P.fh||0)/2*100)+'%',null)}}
   if(!W.ph2)cand(C0.x,C0.y,C0.f,'無線機  '+W.rel.map((R,i)=>LTR[i]+':'+(R.lk?'✔':W.tg[i])).join('  ')+'   (表示の変化まで '+Math.max(0,Math.ceil(W.tt))+'秒)',null);
   else cand(C0.x,C0.y,C0.f,'[E長押し] マイクで送信する   '+Math.floor(W.tx/60*100)+'%',null);
   W.rel.forEach((R,i)=>cand(R.x,R.y,R.f,R.lk?'中継器'+LTR[i]+'  ― 固定済み':'[E] 中継器'+LTR[i]+'のダイヤルを回す   (現在 '+R.v+')',R.lk?null:()=>{R.v=(R.v+1)%10;dialClick();if(!isHost){queue('rd',[i,R.v]);R.g=performance.now()+1200}}))}
@@ -681,6 +717,8 @@ function stagePz(z){const nw=performance.now();
     if(z[8]&&!W.ph2){W.ph2=1;say('全ての中継器が安定した! 無線室でEを長押しして送信しろ。……留置場の鉄格子が開く音がした。');mt=6}W.tx=(+z[9]||0)/10}
   if(STAGE===3&&W.cand){if(!(W.lhG>nw)){const nl=+z[0]||0;if(nl===0&&W.lh!==0&&W.lh!==3)say('女主人が台帳を取り戻した…');W.lh=nl}W.ldp={x:+z[1]||0,y:+z[2]||0,f:+z[3]||0};W.ct=[z[4]?1:0,z[5]?1:0];W.bp=(+z[6]||0)/10}}
 function stageSim(dt,ms){
+  if(STAGE===1){W.rnT=(W.rnT||0)-dt;if(W.rnT<=0){W.rnT=.5;if(P.rn&&P.al)heard(P,10);for(const o of others){const q=o.presence;if(q.rn&&q.al)heard({x:+q.x||0,y:+q.y||0,f:+q.f||0},10)}}
+    for(const o of others){const q=o.presence,k=o.peer,sh=+q.sh||0;if(W.shn===undefined)W.shn={};if(W.shn[k]===undefined)W.shn[k]=sh;if(sh!==W.shn[k]){W.shn[k]=sh;heard({x:+q.x||0,y:+q.y||0,f:+q.f||0},48)}}}
   if(STAGE===2){if(!W.ph2){W.tt-=dt;if(W.tt<=0){W.tt=45;W.rel.forEach((R,i)=>{if(!R.lk)W.tg[i]=(R.v+1+Math.floor(Math.random()*9))%10});say('無線機の表示が変わった…')}
       W.rel.forEach((R,i)=>{if(!R.lk&&R.v===W.tg[i]){R.lk=1;say('中継器'+LTR[i]+'の信号が安定した。')}});
       if(W.rel.every(R=>R.lk)){W.ph2=1;W.lure={x:W.con.x,y:W.con.y,f:W.con.f,d:bfs(nodeOf(W.con))};say('全ての中継器が安定した! 無線室でEを長押しして送信しろ。……留置場の鉄格子が開く音がした。');mt=6;
@@ -696,7 +734,23 @@ function useE(){if(UIO==='read'){closeUI();return}if(UIO||!playing())return;cons
 function radioSim(dt){for(const R of W.radios){if(R.s!==1)continue;R.t-=dt;if(R.t<=0){R.s=2;say('ラジオの音が途絶えた…');continue}
   const b=W.boss;if(STAGE===3&&!R.bl&&(b.f||0)===(R.f||0)&&Math.hypot(b.x-R.x,b.y-R.y)<2){R.bl=1;b.listen=8;b.lr=R;R.t=Math.max(R.t,9);say('女主人が立ち止まり、蓄音機に聴き入っている…');continue}
   if([...W.zs.filter(z=>z.hp>0),...(STAGE===3?[]:[b])].some(z=>(z.f||0)===(R.f||0)&&Math.hypot(z.x-R.x,z.y-R.y)<1.3)){R.s=2;say(STAGE===3?'蓄音機が壊された…':'ラジオが壊された…')}}}
+// STAGE 1 porter: blind, follows sounds
+function heard(p,r){if(STAGE!==1||!W||!isHost)return;const b=W.boss,f=p.f||0;if((b.f||0)!==f&&r<30)return;const d=Math.hypot(p.x-b.x,p.y-b.y)+((b.f||0)!==f?12:0);if(d>r)return;
+  if(b.nz&&Math.hypot(b.nz.p.x-p.x,b.nz.p.y-p.y)<2&&b.nt>1)return;b.nz={p:{x:p.x,y:p.y,f},d:bfs(nodeOf({x:p.x,y:p.y,f}))};b.nt=9;b.mode='alert';b.wt2=Math.max(b.wt2||0,10)}
+function porterAct(dt,ms){const b=W.boss,sp=DF().sp;
+  for(const m of ms){const p=m.p,d=Math.hypot(p.x-b.x,p.y-b.y);if((p.f||0)===(b.f||0)&&d<2.6){b.mode='alert';act(b,sp*1.05,4,.8,[m],dt);return}}
+  if(b.nz){b.nt-=dt;act(b,sp*1.55,99,.8,[b.nz],dt);if(b.nt<=0||((b.f||0)===b.nz.p.f&&Math.hypot(b.x-b.nz.p.x,b.y-b.nz.p.y)<1.4)){b.nz=null;b.mode=''}return}
+  b.mode='';act(b,sp*1.5,0,.8,[],dt)}
+// STAGE 2 sheriff: searches with a flashlight cone, arrests
+function sheriffAct(dt,ms){const b=W.boss,sp=DF().sp,fa=b.fa||0,fx=-Math.sin(fa),fy=-Math.cos(fa);
+  let seen=null;for(const m of ms){const p=m.p,dx=p.x-b.x,dy=p.y-b.y,d=Math.hypot(dx,dy);if((p.f||0)!==(b.f||0))continue;const rng=p.lo===0?7:15;
+    if(d<2.2||(d<rng&&(dx*fx+dy*fy)/Math.max(d,.01)>.84&&los(b,p,d))){seen=m;break}}
+  if(seen){if(!(b.chase>0)&&seen.p===P)say('懐中電灯の光に捕まった!');b.chase=4;b.tg=seen;b.mode='rush'}
+  if(b.chase>0){b.chase-=dt;const tg=ms.find(m=>m===b.tg)||ms[0];if(tg){act(b,sp*1.2,99,.8,[tg],dt);return}b.chase=0}
+  b.mode='';if(W.lure&&(P.tx||others.some(p=>p.presence.tx))){act(b,sp*.95,99,.8,[{p:W.lure,d:W.lure.d}],dt);return}
+  act(b,sp*1.6,0,.8,[],dt)}
 function bossAct(dt,ms){const b=W.boss,sp=DF().sp;b.mt=(b.mt||0)-dt;b.cool=(b.cool||0)-dt;
+  if(STAGE===1)return porterAct(dt,ms);if(STAGE===2)return sheriffAct(dt,ms);
   if(b.stun>0){b.stun-=dt;return}
   if(b.listen>0){b.listen-=dt;b.mode='';if(b.lr)b.fa=Math.atan2(-(b.lr.x-b.x),-(b.lr.y-b.y));if(b.listen<=0&&b.lr){b.lr.s=2;b.lr=null;say('蓄音機が止まった…')}return}
   if(STAGE===3){const hp=holderPos();if(hp){b.mode='';W.hm=(W.hm||0)-dt;if(W.hm<=0||!W.hmap){W.hm=.4;W.hmap=[{p:hp,d:bfs(nodeOf(hp))}]}W.hmap[0].p=hp;act(b,sp*1.6,99,.8,W.hmap,dt);return}}
@@ -743,7 +797,7 @@ function net(){
         W.dep={};for(const c of String(w.d||''))W.dep[c]=1;W.over=+w.o||0;
         if(Array.isArray(w.pz)&&STAGE!==1)stagePz(w.pz);if(Array.isArray(w.pz)&&STAGE===1){if(w.pz[0]&&!W.pw){W.pw=1;thunk();say('低い唸りとともに館に電気が戻った。通用口のロックが外れる音がした…')}const cs=+w.pz[1]||0;if(W.ch.s===1&&cs===2)say('充電器のランプが緑に変わった。');if(cs>=W.ch.s){W.ch.s=cs;W.ch.t=+w.pz[2]||0}if(w.pz[3])W.sfo=1}
         if(Array.isArray(w.r))w.r.forEach((st,j)=>{const R=W.radios[j];if(!R)return;if(R.s===1&&st===2)say('ラジオの音が途絶えた…');if(st>R.s||st===2)R.s=st});
-        {const nw=performance.now();W.zs.forEach((Z,i)=>{let hp=+z[i*4+2]||0;const pz=ZP[i];if(pz){if(nw<pz.u&&hp>pz.hp)hp=pz.hp;else delete ZP[i]}Z.hp=hp;Z.f=+z[i*4+3]||0})}W.boss.f=+(w.b||[])[2]||0;W.boss.mode=['','stare','rush'][+(w.b||[])[3]||0]||'';W.boss.fa=+(w.b||[])[4]||0;
+        {const nw=performance.now();W.zs.forEach((Z,i)=>{let hp=+z[i*4+2]||0;const pz=ZP[i];if(pz){if(nw<pz.u&&hp>pz.hp)hp=pz.hp;else delete ZP[i]}Z.hp=hp;Z.f=+z[i*4+3]||0})}W.boss.f=+(w.b||[])[2]||0;W.boss.mode=['','stare','rush','alert'][+(w.b||[])[3]||0]||'';W.boss.fa=+(w.b||[])[4]||0;
         const k=w.k&&w.k[mine?mine.peer:''];if(k)evs=evs.filter(v=>v[0]>k)}
       const rt=performance.now()-110,SS=SN.s;let s0=SS[SS.length-1],s1=s0,a=1;for(let j=SS.length-1;j>0;j--){if(SS[j-1].t<=rt){s0=SS[j-1];s1=SS[j];a=Math.max(0,Math.min(1,(rt-s0.t)/Math.max(1,s1.t-s0.t)));break}}
       if(s0){const ip=(A,B2,o)=>{const x0=+A[o]||0,y0=+A[o+1]||0,x1=+B2[o]||0,y1=+B2[o+1]||0;return Math.hypot(x1-x0,y1-y0)>6?[x1,y1]:[x0+(x1-x0)*a,y0+(y1-y0)*a]};
@@ -752,10 +806,10 @@ function net(){
 }
 function pres(){
   if(!room||!started||!W)return;
-  const o={g:1,t:myT,x:+P.x.toFixed(2),y:+P.y.toFixed(2),f:P.f,a:+P.yaw.toFixed(2),hp:P.hp|0,al:P.al?1:0,rt:P.rt||null,rp:+(P.rp||0).toFixed(2),tx:P.tx?1:0,hc:P.hc===undefined?-1:P.hc,kn:P.kn>0?1:0,sh:P.shots||0,wk:P.wp===1?1:0,am:aim>.5?1:0,ev:evs};
+  const o={g:1,t:myT,x:+P.x.toFixed(2),y:+P.y.toFixed(2),f:P.f,a:+P.yaw.toFixed(2),hp:P.hp|0,al:P.al?1:0,rt:P.rt||null,rp:+(P.rp||0).toFixed(2),tx:P.tx?1:0,rn:P.rn?1:0,lo:lightOn?1:0,jl:P.jail?P.jail.i:-1,fr:P.fr||0,hc:P.hc===undefined?-1:P.hc,kn:P.kn>0?1:0,sh:P.shots||0,wk:P.wp===1?1:0,am:aim>.5?1:0,ev:evs};
   if(isHost){const r1=v=>Math.round(v*10)/10,z=[];for(const Z of W.zs)z.push(r1(Z.x),r1(Z.y),Z.hp,Z.f||0);
     const i=[];for(const t of W.items)i.push(t.id,t.t,r1(t.x),r1(t.y),t.f||0);const m=[];for(const t of W.ammo)m.push(t.id,r1(t.x),r1(t.y),t.f||0);
-    o.s=W.seed;o.w={q:++PQ,z,b:[r1(W.boss.x),r1(W.boss.y),W.boss.f||0,W.boss.mode==='stare'?1:W.boss.mode==='rush'?2:0,+(W.boss.fa||0).toFixed(2)],i,m,d:Object.keys(W.dep).join(''),o:W.over,k:ack,r:W.radios.map(R=>R.s),dv:DIFF,st:STAGE,pz:STAGE===1?[W.pw?1:0,W.ch.s,Math.ceil(W.ch.t),W.sfo?1:0]:STAGE===2?[...W.rel.map(R=>R.v),W.rel.reduce((a,R,i)=>a|(R.lk<<i),0),...W.tg,Math.ceil(W.tt),W.ph2,Math.round(W.tx*10)]:[W.lh,+W.ldp.x.toFixed(1),+W.ldp.y.toFixed(1),W.ldp.f,W.ct[0]>0?1:0,W.ct[1]>0?1:0,Math.round(W.bp*10)]}}else{o.s=null;o.w=null}
+    o.s=W.seed;o.w={q:++PQ,z,b:[r1(W.boss.x),r1(W.boss.y),W.boss.f||0,W.boss.mode==='stare'?1:W.boss.mode==='rush'?2:W.boss.mode==='alert'?3:0,+(W.boss.fa||0).toFixed(2)],i,m,d:Object.keys(W.dep).join(''),o:W.over,k:ack,r:W.radios.map(R=>R.s),dv:DIFF,st:STAGE,pz:STAGE===1?[W.pw?1:0,W.ch.s,Math.ceil(W.ch.t),W.sfo?1:0]:STAGE===2?[...W.rel.map(R=>R.v),W.rel.reduce((a,R,i)=>a|(R.lk<<i),0),...W.tg,Math.ceil(W.tt),W.ph2,Math.round(W.tx*10)]:[W.lh,+W.ldp.x.toFixed(1),+W.ldp.y.toFixed(1),W.ldp.f,W.ct[0]>0?1:0,W.ct[1]>0?1:0,Math.round(W.bp*10)]}}else{o.s=null;o.w=null}
   room.presence(o).catch(()=>{});
 }
 const near=(a,b,d)=>(a.f||0)===(b.f||0)&&Math.abs(hOf(a)-hOf(b))<1.3&&Math.hypot(a.x-b.x,a.y-b.y)<d;
@@ -766,10 +820,10 @@ function tick(dt){
   if(P.dy>0){P.dy-=dt;if(P.dy<=0){P.dy=0;P.al=0;say(others.some(p=>p.presence.al===1)?'力尽きた… 相棒の助けを待て':'力尽きた…')}}
   if(P.al&&!W.over&&!(P.dy>0)){
     const f=(keys.KeyW?1:0)-(keys.KeyS?1:0),s=(keys.KeyD?1:0)-(keys.KeyA?1:0);
-    const run=(keys.ShiftLeft||keys.ShiftRight)&&(f||s)&&!P.ex&&P.st>0&&aim<.3,sv=run?7.5:(aim>.5?2.3:4.5);
+    const run=(keys.ShiftLeft||keys.ShiftRight)&&(f||s)&&!P.ex&&P.st>0&&aim<.3,sv=run?7.5:(aim>.5?2.3:4.5);P.rn=run?1:0;
     if(f||s){const l=Math.hypot(f,s),sy=Math.sin(P.yaw),cy=Math.cos(P.yaw);P.x+=((-sy*f+cy*s)/l)*sv*dt;P.y+=((-cy*f-sy*s)/l)*sv*dt;push(P,.4)}
     P.st=run?P.st-28*dt:Math.min(100,P.st+((f||s)?12:20)*dt);if(P.st<=0){P.st=0;P.ex=1}if(P.ex&&P.st>=30)P.ex=0;
-    P.tx=0;P.hc=-1;if(keys.KeyE&&!UIO){if(STAGE===2&&W.ph2&&P.f===(W.con.f||0)&&Math.hypot(P.x-W.con.x,P.y-W.con.y)<2)P.tx=1;if(STAGE===3&&W.lh===5&&P.f===0)W.cand.forEach((c,i)=>{if(Math.hypot(P.x-c.x,P.y-c.y)<1.8)P.hc=i})}
+    jailTick(dt);P.tx=0;P.hc=-1;if(keys.KeyE&&!UIO&&!P.jail){if(STAGE===2&&W.ph2&&P.f===(W.con.f||0)&&Math.hypot(P.x-W.con.x,P.y-W.con.y)<2)P.tx=1;if(STAGE===3&&W.lh===5&&P.f===0)W.cand.forEach((c,i)=>{if(Math.hypot(P.x-c.x,P.y-c.y)<1.8)P.hc=i})}
     if((keys.Space||keys.Mouse)&&!P.tx&&P.hc<0){if(P.wp!==1){if(P.cd<=0)shoot()}else if((P.kcd||0)<=0)knife()}
     for(let i=W.items.length-1;i>=0;i--){const t=W.items[i];if(near(P,t,1.4)){W.items.splice(i,1);P.it.push(t.t);if(!isHost){pend.add(t.id);queue('i',t.id)}say(PICK[t.t]||NAMES[t.t]+'を手に入れた')}}
     for(let i=W.ammo.length-1;i>=0;i--){const t=W.ammo[i];if(near(P,t,1.4)){W.ammo.splice(i,1);P.am+=3;if(!isHost){pend.add(t.id);queue('m',t.id)}say('弾を拾った')}}
@@ -783,7 +837,7 @@ function tick(dt){
     else{P.rvT=0;P.rvHold=0;P.rt=null;P.rp=0}}
   else if(!P.al&&!W.over){P.rt=null;P.rp=0;let rv=false;for(const p of others){const q=p.presence;if(window.myPeer&&q.rt===window.myPeer){rv=true;if(q.rp>=1){P.al=1;P.dy=0;P.hp=50;P.inv=2;P.st=100;P.ex=0;say('蘇生した!');break}}}if(rv&&!P.al)say('味方が蘇生中…')}
   if(P.al&&!W.over){W.zs.forEach((z,i)=>{if(z.hp<=0||z.stun>0||!near(P,z,1.7))return;const d=Math.hypot(P.x-z.x,P.y-z.y);if(d<.9||los(z,P,d))hurt(DF().dmg,{z:i})});
-    if(near(P,W.boss,1.6))hurt(DF().bd,{b:1})}
+    if(near(P,W.boss,1.6)&&!P.jail&&!(P.inv>0)){if(STAGE===2)arrest();else hurt(DF().bd,{b:1})}}
 }
 // ---- render
 const L=(a,b,k)=>a+(b-a)*k;
@@ -921,7 +975,8 @@ function render(dt){
   camUpdate(dt);updRain(dt);lightning(dt,t);sp.intensity=lightOn?3.6:0;fl.intensity=flash>0?5:0;flash-=dt;tracer-=dt;if(tracer<=0)trc.visible=false;rtr-=dt;if(rtr<=0){trc2.visible=false;rfl.intensity=0}
   const k=Math.min(1,dt*10);
   W.zs.forEach((z,i)=>{const m=zm[i];if(!m)return;m.visible=z.hp>0&&Math.hypot(z.x-P.x,z.y-P.y)<45&&((z.f||0)===P.f||z.y>MAP||!!stairAt(z.x,z.y)||!!stairAt(P.x,P.y));if(!m.visible)return;mesh(m,z.x,z.y,hOf(z),1);m.rotation.y=Math.atan2(P.x-z.x,P.y-z.y)+Math.PI;const hd=m.userData.h,a=sway(i,t);hd.rotation.z=.12+a*1.5;hd.rotation.x=.22+Math.sin(t*1.7+i)*.05;walk(m,dt,t,i,1);m.rotation.x=-.12;m.rotation.z=a;m.position.y+=Math.abs(Math.sin(t*5.5+i*1.3))*.035*(m.userData.mv||0);if(P.dy>0&&P.kil&&P.kil.z===i)grabPose(m,hd,0)})
-  if(bm){mesh(bm,W.boss.x,W.boss.y,hOf(W.boss),1);bm.rotation.y=W.boss.fa!==undefined?W.boss.fa:Math.atan2(P.x-W.boss.x,P.y-W.boss.y)+Math.PI;bossLight.position.set(bm.position.x,bm.position.y+2.6,bm.position.z);walk(bm,dt,t,3,2);bossLook(bm,dt,t);if(P.dy>0&&P.kil&&P.kil.b)grabPose(bm,bm.userData.h,1)}
+  if(bm){mesh(bm,W.boss.x,W.boss.y,hOf(W.boss),1);bm.rotation.y=W.boss.fa!==undefined?W.boss.fa:Math.atan2(P.x-W.boss.x,P.y-W.boss.y)+Math.PI;bossLight.position.set(bm.position.x,bm.position.y+2.6,bm.position.z);walk(bm,dt,t,3,STAGE===1?1:2);if(STAGE===3)bossLook(bm,dt,t);else{const u=bm.userData;if(STAGE===1){u.armL.rotation.x=u.armR.rotation.x=1.2;u.h.rotation.set(.12+(W.boss.mode==='alert'?-.25:0),Math.sin(t*.7)*.25,Math.sin(t*1.3)*.08)}else{u.armR.rotation.x=1.35;u.h.rotation.set(.05,Math.sin(t*.9)*.3,0)}}
+  if(STAGE===2&&bm){const fa=bm.rotation.y,fx=-Math.sin(fa),fz=-Math.cos(fa),hy=bm.position.y;bossSpot.intensity=3.2;bossSpot.position.set(bm.position.x+fx*.6,hy+1.6,bm.position.z+fz*.6);bossSpot.target.position.set(bm.position.x+fx*8,hy+.4,bm.position.z+fz*8)}else bossSpot.intensity=0;if(P.dy>0&&P.kil&&P.kil.b)grabPose(bm,bm.userData.h,1)}
   const sync=(L2,store,mk)=>{const ids=new Set(L2.map(x=>x.id));for(const id in store)if(!ids.has(+id)){root.remove(store[id]);delete store[id]}
     for(const x of L2){let m=store[x.id];if(!m){m=mk(x);root.add(m);store[x.id]=m}m.position.set(x.x,hOf(x),x.y);m.rotation.y=x.id*2.4;const g=m.userData.sp;if(g){g.rotation.y=t*2;g.scale.setScalar(.85+.3*Math.abs(Math.sin(t*3+x.id)))}}};
   for(const k in GLOW)GLOW[k].opacity=.32+.28*Math.abs(Math.sin(t*2.2));
@@ -982,12 +1037,12 @@ function openMenu(){if(!started||ovMode)return;for(const k in keys)keys[k]=0;sho
 function closeMenu(){if(ovMode!=='menu')return;showOv('');lock()}
 $('m1').onclick=e=>{e.stopPropagation();closeMenu()};$('m2').onclick=e=>{e.stopPropagation();toTitle()};
 const INTRO={1:()=>mode===1?'1997年10月、オレゴン州の山奥。嵐の夜、ダニーは森の奥の古いホテルにたどり着いた。':'1997年10月、オレゴン州の山奥。はぐれた二人は、それぞれ森の奥の古いホテルにたどり着いた。',
- 2:()=>'夜は明けないまま、ワゴンは無人の町マロウ・クリークで止まった。保安官事務所の無線で、外へ助けを呼ぶしかない。',
- 3:()=>'無線の声は、女のものだった。日誌が示した最後の場所――湖畔のホロウェイ邸。女主人から台帳を奪い、礼拝堂で燃やせ。'};
+ 2:()=>'夜は明けないまま、ワゴンは無人の町マロウ・クリークで止まった。保安官事務所の無線で助けを呼ぶしかない。……署内を、懐中電灯の光がゆっくり横切った。',
+ 3:()=>'無線の声は、女のものだった。日誌が示した最後の場所――湖畔のホロウェイ邸。……廊下の奥で、初めてハイヒールの音が響いた。女主人から台帳を奪い、礼拝堂で燃やせ。'};
 function introSay(){say(INTRO[STAGE]());mt=7}
-const CLEAR={1:['STAGE 1 CLEAR','ワゴンは旧道を北へ走り去った。\n金庫の奥にあった宿泊台帳の写し――その最後のページに、乾いていないインクで二つの名前があった。\n「D. ローウェル」「J. ヘイズ」'],
- 2:['STAGE 2 CLEAR','無線がつながった。「……こちら州警察……」\nだがノイズの向こうの声は、すぐに女のものに変わった。\n「お客様。お部屋の準備が、できておりますよ」\n\n保安官の日誌が示した場所は、湖畔のホロウェイ邸。台帳の原本を燃やせば、終わるはずだ。'],
- 3:['THE END','台帳が燃え上がる。礼拝堂の入口で、女主人は夫の墓に気づき、初めてベールを上げた。\n「……サミュエル」\n彼女は灰となって消え、森の外へ、たくさんの足音が遠ざかっていった。\n\n――数か月後、シアトル。消印マロウ・クリークのはがきが届く。\n修復されたホテルの写真の裏に、見覚えのある筆跡。\n「またのお越しを、お待ちしております」']};
+const CLEAR={1:['STAGE 1 CLEAR','ワゴンは旧道を北へ走り去った。背後で、荷車のきしむ音が止まった。\n金庫の奥にあった宿泊台帳の写し――その最後のページに、乾いていないインクで二つの名前があった。\n「D. ローウェル」「J. ヘイズ」'],
+ 2:['STAGE 2 CLEAR','無線がつながった。「……こちら州警察……」\n廊下の懐中電灯の光が、ふっと消えた。\nだがノイズの向こうの声は、すぐに女のものに変わった。\n「お客様。お部屋の準備が、できておりますよ」\n\n保安官の日誌が示した場所は、湖畔のホロウェイ邸。台帳の原本を燃やせば、終わるはずだ。'],
+ 3:['THE END','台帳が燃え上がる。礼拝堂の入口で、女主人は夫の墓に気づき、初めてベールを上げた。\n「……サミュエル」\n彼女は灰となって消えた。\n礼拝堂の外で、荷車のきしむ音とブーツの足音が止み、たくさんの足音とともに森の外へ遠ざかっていった。\n\n――数か月後、シアトル。消印マロウ・クリークのはがきが届く。\n修復されたホテルの写真の裏に、見覚えのある筆跡。\n「またのお越しを、お待ちしております」']};
 const DEAD={1:'ホロウェイ・ハウスに、お客様がまた一人増えた。',2:'マロウ・クリークの行方不明者が、また増えた。',3:'湖畔の屋敷に、お客様がまた一人増えた。'};
 function nextStage(){if(!(mode===1||isHost)){say('ホストの操作を待っています');return}STAGE=Math.min(3,STAGE+1);newWorld(Math.floor(Math.random()*1e9));respawn(0);ack={};lastSeq={};showOv('');lock();introSay()}
 function stageEnd(dt){if(!END){END={t:0};document.body.classList.add('cine');try{document.exitPointerLock()}catch(e){}if(STAGE===3)thunk()}END.t+=dt;const t=END.t;
