@@ -75,7 +75,7 @@ body.cine .h,body.cine #mm{display:none}
 <div id="gb" style="display:none"><button id="g1">再開</button><button id="g2">タイトルに戻る</button></div>
 <div id="pmb" style="display:none"><button id="m1">ゲームに戻る</button><button id="m2">タイトルに戻る</button></div>
 <div id="howto" style="display:none">
-<p>1997年、オレゴンの山奥。嵐で車を失ったダニーとジャックは、古いホテル「ホロウェイ・ハウス」に迷い込んだ。ここでは死んだ客が永遠に滞在し続け、女主人イヴリンの使用人たちが館を守っている。各ステージの「主」に銃は効かない。<br>1・3 女主人イヴリン:見つめ続けると背後に現れる / 2 現場監督クレイン:枯れ木に化け、木を倒して道をふさぐ。強い光に弱い</p>
+<p>1997年、オレゴンの山奥。嵐で車を失ったダニーとジャックは、古いホテル「ホロウェイ・ハウス」に迷い込んだ。ここでは死んだ客が永遠に滞在し続け、女主人イヴリンの使用人たちが館を守っている。各ステージの「主」に銃は効かない。<br>1・3 女主人イヴリン:見つめ続けると背後に現れる / 2 森の化け物:枯れ木に化け、木を倒して道をふさぐ。強い光に弱い</p>
 <p><b>ステージ</b> 1 ホテルから脱出する / 2 迷いの森を抜ける(崖の上と下で分担) / 3 女主人から台帳を奪い、燃やす(タイトルで選べる)</p>
 <p><b>ステージ1の目的</b> 裏のワゴンに<b>ガソリン・バッテリー・キー</b>を積んで脱出する。<br>ヒューズで発電機を動かす → 通用口が開き、充電器が使える<br>携行缶は燃料タンクで満たす / バッテリーは充電器へ / キーはフロントの金庫(番号は館の資料に)</p>
 <p><b>操作</b> WASD 移動 / Shift 走る / マウス 視点 / ホイール・Q 武器切替<br>右クリック 構える / 左クリック 攻撃 / E 調べる / F ライト / Esc メニュー</p>
@@ -90,7 +90,7 @@ addEventListener('error',e=>{const m=document.getElementById('msg');m.style.opac
 const SNAP='vec2 ps1g=vec2(256.,192.);gl_Position.xy=floor(gl_Position.xy/gl_Position.w*ps1g+.5)/ps1g*gl_Position.w;';
 const DITH='{float q=(mod(gl_FragCoord.x,2.)+mod(gl_FragCoord.y,2.)*2.)/4.-.375;gl_FragColor.rgb=floor(gl_FragColor.rgb*20.+.5+q)/20.;}';
 for(const k of ['MeshLambertMaterial','MeshBasicMaterial']){const O=THREE[k];THREE[k]=class extends O{constructor(p){super(p);this.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n'+SNAP);sh.fragmentShader=sh.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\n'+DITH)}}}}
-const VERSION='4.1.1';let UIO=null,STAGE=1;
+const VERSION='4.1.2';let UIO=null,STAGE=1;
 const STG={1:{n:'STAGE 1 ― ホロウェイ・ハウス'},2:{n:'STAGE 2 ― ブラックパインの森'},3:{n:'STAGE 3 ― 湖畔のホロウェイ邸'}};
 const TH={1:{wall:0x5e3430,wain:0x3a2414,rail:0x24160c,door:0x4a2c18,door2:0x3c2414,cp:['#4a1014','#8a6a2a','#2a0608'],pat:'dia',wd:['#4a3220','#523824','#45301e','#4e3522'],pl:['THE HOLLOWAY HOUSE','EST. 1924  ·  ROOMS  ·  MEALS'],furn:'bed'},
  2:{wall:0x55645a,wain:0x2c3830,rail:0x1c241e,door:0x4a5048,door2:0x3a403a,cp:['#3c3c38','#5a5a52','#2a2a26'],pat:'chk',wd:['#4a4a46','#52524c','#46463f','#4e4e48'],pl:['MARROW CREEK','COUNTY SHERIFF'],furn:'desk'},
@@ -279,7 +279,7 @@ function forestTry(seed,force){
   for(let i=0;i<DF().pk;i++){const p=rp(pick(cells0));w.ammo.push({id:w.nid++,x:p.x,y:p.y,f:0})}
   const zc=Math.round(DF().zc*.8);let g=0;while(w.zs.length<zc&&g++<500){const k=pick(cells0);if(dS(k)<26)continue;const p=rp(k);w.zs.push({x:p.x,y:p.y,f:0,hp:3,dx:0,dy:0,wt:0,cd:0})}
   w.notes=[];const fn=cells0.filter(k=>dS(k)>14&&dS(k)<60);w.notes.push({...rp(pick(fn)),i:0},{...rp(pick(fn)),i:1});
-  w.notes.push({x:cx0+1.1,y:cy0+1.0,f:1,i:2,req:1},{x:cx1-1.1,y:cy1-1.0,f:1,i:3,req:1},{x:cab.x-2.6,y:cy1-.9,f:1,i:4,req:1},{x:cab.x-.25,y:cab.y,f:1,i:5,req:1});
+  w.notes.push({x:cab.x-.25,y:cab.y,f:1,i:2,req:1});
   w.al=[{id:1,x:cab.x+2.6,y:cab.y+1.3,f:1,hp:1,st:0,part:0,t:0,dx:0,dy:0,wt:0,cd:0,fa:1.3}];w.alN=2;w.awk=0;
   while(w.ot.length<240){const x=r(-45,MAP+45),y=r(-45,MAP+45);if(x>-1.5&&x<MAP+1.5&&y>-1.5&&y<MAP+1.5)continue;if(x>sx-9&&x<sx+9&&y>-15&&y<1)continue;w.ot.push({x,y,s:r(.8,1.5)})}
   w.wf=[0,1].map(f=>walls.filter(q=>q.f===f));
@@ -300,7 +300,7 @@ function craneAct(dt,ms){const b=W.boss,sp=DF().sp;
   ms=ms.filter(m=>(m.p.f||0)===0&&!(m.p===P&&P.zsl));
   b.mT=(b.mT===undefined?24:b.mT)-dt;b.ltc=(b.ltc||0)-dt;
   if(mode!==2&&lightOn&&P.al&&P.f===0){const dx=b.x-P.x,dy=b.y-P.y,d=Math.hypot(dx,dy),fx=-Math.sin(P.yaw),fy=-Math.cos(P.yaw);
-    if(d<12&&(dx*fx+dy*fy)/Math.max(d,.01)>.96&&los(P,b,d)){b.lt=(b.lt||0)+dt;if(b.lt>1.5&&b.ltc<=0){b.lt=0;b.ltc=10;b.stun=1.5;b.chase=0;say('ライトの光に、クレインが一瞬ひるんだ!')}}else b.lt=Math.max(0,(b.lt||0)-dt)}
+    if(d<12&&(dx*fx+dy*fy)/Math.max(d,.01)>.96&&los(P,b,d)){b.lt=(b.lt||0)+dt;if(b.lt>1.5&&b.ltc<=0){b.lt=0;b.ltc=10;b.stun=1.5;b.chase=0;say('ライトの光に、化け物が一瞬ひるんだ!')}}else b.lt=Math.max(0,(b.lt||0)-dt)}
   if(b.stun>0){b.stun-=dt;b.mode='stun';return}
   if(b.mode==='stun')b.mode='';
   if(b.mode==='mimic'){for(const m of ms)if(Math.hypot(m.p.x-b.x,m.p.y-b.y)<4){b.mode='rush';b.chase=4;b.mT=26+Math.random()*12;return}if(b.mT<=0){b.mode='';b.mT=22+Math.random()*14}return}
@@ -314,7 +314,7 @@ function forestSim(dt,ms){alienSim(dt,ms||[]);
   let sl=null;if(P.sl)sl={a:P.yaw,p:P.pit};else{const o=others.find(o=>o.presence.sl);if(o)sl={a:+o.presence.a||0,p:+o.presence.pt||0}}
   if(W.oh>0){W.oh-=dt;if(W.oh<=0){W.oh=0;W.heat=0}}
   else if(sl){W.heat+=dt;if(W.heat>=7){W.oh=8;say('サーチライトがオーバーヒートした…')}const d=slDir(sl.a,sl.p),O=W.slO,b=W.boss,vx=b.x-O.x,vy=1.6-O.y,vz=b.y-O.z,L=Math.hypot(vx,vy,vz);
-    if(L<80&&(vx*d.x+vy*d.y+vz*d.z)/L>.985){if(!(b.stun>0))say('サーチライトの光に、クレインが動けなくなった!');b.stun=Math.max(b.stun||0,.5);b.chase=0}}
+    if(L<80&&(vx*d.x+vy*d.y+vz*d.z)/L>.985){if(!(b.stun>0))say('サーチライトの光に、化け物が動けなくなった!');b.stun=Math.max(b.stun||0,.5);b.chase=0}}
   else W.heat=Math.max(0,W.heat-dt*.7);
   const allR=W.rb.every(v=>v);
   if(allR&&W.cl&&!W.zip){if(P.zl&&others.some(o=>o.presence.zl)){W.zt+=dt;if(W.zt>=1.5){W.zip=1;say('ロープが張られた!')}}else W.zt=0}
@@ -342,7 +342,7 @@ function forestActs(cand){const o=others[0],op=o&&o.presence,solo=!others.length
   if(P.zsl||P.tk){if(P.tk)cand(P.x,P.y,P.f,solo?'':'トラックの中 ― 相棒を待っている',null);return}
   if(!W.cl)cand(W.bst.x,W.bst.y,0,solo?'高すぎて、ひとりでは登れない……崖沿いに古い登山道があるはずだ':(op&&op.bs&&P.role!=='c')?'[E長押し] 相棒を押し上げる':'[E長押し] 崖を登る(相棒に押し上げてもらう)',null);
   W.fk.forEach((k,i)=>{if(!W.rb[i])cand(k.lx,k.ly,0,W.ln>i?'[E長押し] リボンを結ぶ   '+pct(2):'火の消えたランタン',null)});
-  cand(W.tbl.x,W.tbl.y-.6,1,!reqRead()?'地図台 ― 日誌と測量地図を集めよう':W.ln>=F?'地図台 ― すべての分かれ道を示した':(!solo&&W.ln>nrb)?'地図台 ― 相棒がリボンを結ぶのを待とう':'[E長押し] 地図と森を照らし合わせる   '+pct(2.5),null);
+  cand(W.tbl.x,W.tbl.y-.6,1,!reqRead()?'地図台 ― 測量地図を読もう':W.ln>=F?'地図台 ― すべての分かれ道を示した':(!solo&&W.ln>nrb)?'地図台 ― 相棒がリボンを結ぶのを待とう':'[E長押し] 地図と森を照らし合わせる   '+pct(2.5),null);
   if(!solo)cand(W.slc.x,W.slc.y+.5,1,W.oh>0?'サーチライト ― オーバーヒート中':'[E] サーチライトを操作する',W.oh>0?null:()=>{P.sl=1;say('マウスで照らす方向を動かせる。Eで離れる')});
   if(allR&&W.cl&&!W.zip&&!solo){cand(W.anc.x,W.anc.y,0,'[E長押し] ロープの留め具を固定する(相棒と同時に)',null);cand(W.win.x,W.win.y,1,'[E長押し] 巻き上げ機を固定する(相棒と同時に)',null)}
   cand(W.trk.x,W.trk.y+1.5,0,allR?'[E] トラックに乗り込む':'ルートがまだ確保されていない(リボン '+nrb+'/'+F+')',allR?()=>{P.tk=1;if(solo){if(isHost)W.over=2}else say('トラックに乗り込んだ。相棒を待とう…')}:null)}
@@ -376,9 +376,18 @@ function alienRender(dt,t){if(!W.al||!W.alM)return;const ids=new Set();
   W.al.forEach((a,idx)=>{ids.add(a.id);let M=W.alM[a.id];if(!M){M=W.alM[a.id]=[alienModel(0),alienModel(1),alienModel(2)];M.forEach(m=>{m.visible=false;root.add(m)})}
     if(a.tx!==undefined){const k=Math.min(1,dt*8);a.x+=(a.tx-a.x)*k;a.y+=(a.ty-a.y)*k;if(Math.hypot(a.tx-a.x,a.ty-a.y)>4){a.x=a.tx;a.y=a.ty}}
     M.forEach((m,i)=>m.visible=i===(a.part||0));const m=M[a.part||0],u=m.userData,y0=FH;
-    if(a.st===1){m.position.set(a.x,y0,a.y);m.rotation.set(0,a.fa||0,0);walk(m,dt,t,idx+7,1);if(u.armL)u.armL.rotation.set(1.35+Math.sin(t*3+idx)*.15,0,.2);if(u.armR)u.armR.rotation.set(1.25+Math.cos(t*3.3+idx)*.15,0,-.2);u.h.rotation.set(.2+Math.sin(t*7+idx)*.08,Math.sin(t*2.1)*.5,Math.sin(t*13+idx)*.15)}
-    else{const lie=-Math.PI/2;m.rotation.set(lie,a.fa||0,0);m.position.set(a.x,y0+.14,a.y);const tw=a.st===2?Math.sin(t*(14+idx))*.5:Math.random()<.01?.4:0;
-      if(a.part!==2){u.armL.rotation.set(.3+tw,0,.6);u.armR.rotation.set(.2-tw,0,-.6);u.h.rotation.set(0,0,tw*.3)}if(a.part!==1){u.legL.rotation.x=tw*.6;u.legR.rotation.x=-tw*.6}}
+    const ph=t+idx*1.7,eL=u.armL&&u.armL.userData.e,eR=u.armR&&u.armR.userData.e,kL=u.legL&&u.legL.userData.k,kR=u.legR&&u.legR.userData.k;
+    if(a.st===1){m.position.set(a.x,y0+Math.abs(Math.sin(ph*6))*.05,a.y);m.rotation.set(Math.sin(ph*5.3)*.14,(a.fa||0)+Math.sin(ph*3.1)*.3,Math.sin(ph*6.7)*.24);walk(m,dt,t,idx+7,1);
+      m.scale.set(.85*(1-Math.sin(ph*7)*.05),.8*(1+Math.sin(ph*7)*.07),.85*(1-Math.sin(ph*7)*.05));
+      if(u.armL){u.armL.rotation.set(1.2+Math.sin(ph*4.3)*.45,Math.sin(ph*3.7)*.5,.3+Math.sin(ph*5.1)*.4);u.armR.rotation.set(1.1+Math.cos(ph*4.9)*.45,Math.cos(ph*3.3)*.5,-.3-Math.cos(ph*5.7)*.4)}
+      if(eL){eL.rotation.set(-.5+Math.sin(ph*8.1)*.7,0,Math.sin(ph*6.3)*.4);eR.rotation.set(-.5+Math.cos(ph*7.4)*.7,0,Math.cos(ph*6.9)*.4)}
+      if(kL){kL.rotation.x+=Math.sin(ph*9)*.25;kR.rotation.x+=Math.cos(ph*9)*.25}
+      u.h.rotation.set(Math.sin(ph*4.1)*.5,Math.sin(ph*2.7)*.8,Math.sin(ph*5.9)*.7)}
+    else{const lie=-Math.PI/2,hard=a.st===2,sp2=hard?9:2.2,amp=hard?1:.35;m.rotation.set(lie+Math.sin(ph*sp2*.7)*.12*amp,(a.fa||0)+Math.sin(ph*sp2*.5)*.2*amp,Math.sin(ph*sp2)*.45*amp);m.position.set(a.x,y0+.14,a.y);
+      m.scale.set(.85,.8*(1+Math.sin(ph*sp2*1.3)*.06*amp),.85);
+      if(a.part!==2){u.armL.rotation.set(.3+Math.sin(ph*sp2*1.1)*.8*amp,Math.sin(ph*sp2*.8)*.5*amp,.6+Math.sin(ph*sp2)*.5*amp);u.armR.rotation.set(.2+Math.cos(ph*sp2*1.2)*.8*amp,Math.cos(ph*sp2*.9)*.5*amp,-.6-Math.cos(ph*sp2)*.5*amp);
+        if(eL){eL.rotation.x=-.4+Math.sin(ph*sp2*1.6)*.8*amp;eR.rotation.x=-.4+Math.cos(ph*sp2*1.5)*.8*amp}u.h.rotation.set(Math.sin(ph*sp2*.6)*.4*amp,Math.sin(ph*sp2*.4)*.6*amp,Math.sin(ph*sp2*.9)*.6*amp)}
+      if(a.part!==1){u.legL.rotation.x=Math.sin(ph*sp2*1.2)*.7*amp;u.legR.rotation.x=Math.cos(ph*sp2*1.1)*.7*amp;if(kL){kL.rotation.x=-.3-Math.abs(Math.sin(ph*sp2))*.8*amp;kR.rotation.x=-.3-Math.abs(Math.cos(ph*sp2))*.8*amp}}}
     const same=P.f===1,d=Math.hypot(a.x-P.x,a.y-P.y),v=same?Math.max(0,1-d/22):Math.max(0,1-d/14)*.3,pn2=Math.max(-1,Math.min(1,((a.x-P.x)*Math.cos(P.yaw)-(a.y-P.y)*Math.sin(P.yaw))/Math.max(d,1)));
     if(a.ps!==undefined){if(a.ps===0&&a.st===1){alienCry(v*1.3,pn2);if(same&&d<14)say('……床の「何か」が、甲高い声を上げて起き上がった!')}else if(a.pp===0&&a.part!==0)tear(v,pn2);else if(a.ps===2&&a.st===1)alienCry(v*1.1,pn2)}
     else if(a.st===2&&a.part===2)tear(v,pn2);
@@ -444,7 +453,7 @@ function forestScene(box,LM){scene.fog.density=.04;const o3=new THREE.Object3D()
   W.slL=new THREE.SpotLight(0xfff4d8,0,90,.14,.35,1);W.slL.position.set(W.slO.x,W.slO.y,W.slO.z);root.add(W.slL,W.slL.target);
   {const m=new THREE.Mesh(new THREE.ConeGeometry(5.6,40,14,1,true),new THREE.MeshBasicMaterial({color:0xfff0c8,transparent:true,opacity:.07,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));m.visible=false;root.add(m);W.slC=m}
   W.logM=[0,1].map(()=>{const m=C(.38,.42,4.6,0x3a2818,8);m.visible=false;root.add(m);return m});
-  for(const n of W.notes){const q=new THREE.Group(),pp=B(.24,.006,.32,0xe6dcc2);pp.position.y=.012;pp.rotation.y=n.i*.9;q.add(pp);const gl=new THREE.Mesh(geo('spk2',()=>new THREE.OctahedronGeometry(.075,0)),SPM);gl.scale.setScalar(.6);gl.position.y=.32;q.add(gl);q.position.set(n.x,n.f*FH+(n.i===5?.87:0),n.y);root.add(q);n.gl=gl}}
+  for(const n of W.notes){const q=new THREE.Group(),pp=B(.24,.006,.32,0xe6dcc2);pp.position.y=.012;pp.rotation.y=n.i*.9;q.add(pp);const gl=new THREE.Mesh(geo('spk2',()=>new THREE.OctahedronGeometry(.075,0)),SPM);gl.scale.setScalar(.6);gl.position.y=.32;q.add(gl);q.position.set(n.x,n.f*FH+(n.req?.87:0),n.y);root.add(q);n.gl=gl}}
 function forestRender(dt,t){if(!W.forest)return;alienRender(dt,t);
   W.lnM.forEach((m,i)=>{const on=W.ln>i;m.gl.material.color.setHex(on?0xffc060:0x332211);m.L.intensity=on?1.1+Math.sin(t*9+i)*.12:0;m.rb.visible=!!W.rb[i];if(m.rb.visible)m.rb.rotation.z=Math.sin(t*2+i)*.15});
   W.slM.visible=mode===2;W.cdM.rotation.y=W.cdk&&!W.cdo?0:-1.35;W.ropeM.visible=!!W.zip;
@@ -950,19 +959,16 @@ function startRadio(R){if(R.s!==0)return;R.s=1;R.t=22;R.d=bfs(nodeOf(R));say('�
 function nearRadio(){if(!W||!P.al||P.dy>0)return null;for(const R of W.radios)if(R.s===0&&(R.f||0)===P.f&&Math.hypot(R.x-P.x,R.y-P.y)<1.7)return R;return null}
 const NOTES1=[
  ['宿泊台帳(1931年)','1931年12月\n\n304号 R. ミルズ様 ― 延泊\n211号 ハーパー夫妻 ― 延泊\n108号 T. グラント様 ― 延泊\n\n(ページをめくっても「延泊」の文字が延々と続く。最後のページは、一面が同じ筆跡で埋まっている)\n\n延泊 延泊 延泊 延泊 延泊 延泊 延泊'],
- ['宿泊客の手紙(1932年3月)','愛するマーサへ\n\n女主人が言うの。雪が溶けるまで、誰も帰れないって。\nでも、もう3月よ。窓の外の雪はとっくに消えている。\n\n玄関には鎖。車のキーは、到着した日にフロントの金庫へ「お預かり」されたまま。\n\n夜になると、廊下をヒールの音が通り過ぎる。部屋の前で、いつも止まるの。\nあの人を、じっと見てはだめ。目を離したら、もう後ろにいるから。'],
+ ['宿泊客の手紙(1932年3月)','愛するルースへ\n\n女主人が言うの。雪が溶けるまで、誰も帰れないって。\nでも、もう3月よ。窓の外の雪はとっくに消えている。\n\n玄関には鎖。車のキーは、到着した日にフロントの金庫へ「お預かり」されたまま。\n\n夜になると、廊下をヒールの音が通り過ぎる。部屋の前で、いつも止まるの。\nあの人を、じっと見てはだめ。目を離したら、もう後ろにいるから。'],
  ['写真の裏書き(1989年)','(ステーションワゴンの前で笑う家族の写真。裏に子どもの字で)\n\nママ、あの女の人がまた廊下にいる。\nパパの車のカギ、あの人が持っていっちゃった。'],
  ['支配人の帳簿','フロント金庫 管理記録\n\nお客様よりお預かりした車のキーは、すべて金庫に保管のこと。\nチェックアウトの際も、女主人の許可なく返却してはならない。\n\n金庫の番号を忘れぬよう、ここに記す。\n\n『 {CODE} 』'],
  ['保安官の調書(1974年)','マロウ・クリーク郡保安官事務所\n\n旧道沿いで本年3件目の失踪。ホロウェイ・ハウスは無人と確認。\n\nただし捜索中、隊員2名が館内で女性の足音を聞いたと証言。\nラウンジの古いラジオが突然鳴り出すと、足音はそちらへ向かって遠ざかったという。\n\n本件、これ以上の調査は不要とする。'],
  ['旅行者の走り書き(1989年)','裏の非常用発電機のヒューズが焼けている。予備がどこかにあるはずだ。\n電気が戻れば、1階の通用口の電気錠が外れる。2階の作業室の充電器も使える。\n\nワゴンのガソリンは、ボイラー室の燃料タンクから携行缶で運べばいい。\n\n……あの女の足音が近づいてくる。家族を先に――'],
  ['イヴリンの手記','お客様は、大切な家族。\n家族は、離れてはいけないの。\n\nサミュエル、あなたが逝った夜から、私はずっとこの館を守っている。\n誰も寂しくならないように。誰も、出ていかないように。\n\nシーズンは、まだ終わらない。']];
 const NOTESS={1:NOTES1,
- 2:[['ブラックパイン製材会社 伐採命令書(1912年)','第三キャンプ 現場監督 J・クレイン殿\n\n森の奥の巨木(通称マザーパイン)を、今月中に伐採すること。\n作業員の迷信には耳を貸さぬよう。\n\n(余白に、乱れた字で)\nあの木を切った夜、キャンプが燃えた。監督だけが見つからない。'],
-  ['作業員の手紙(1912年・未投函)','母さんへ\n\n森の中で、同じ切り株の前に三度出た。道を外れると、霧が来て、元の場所に戻される。\n\n夜、焦げた木みたいな背の高い影が、木の間に立っていた。動かないから木だと思った。近づいたら、動いた。\n\n監督は、まだ森にいる。'],
-  ['マーサ・クインの日誌 1(1976年)','森林監視塔に赴任して三年。この森には、抜けられる道筋が一本だけある。\n塔の上から見ると、霧の流れでそれがわかる。\n分かれ道を一つでも間違えると、森は人を崖の下へ連れ戻す。\n\n正しい分かれ道には、昔の作業員がランタンを吊るしていたらしい。'],
-  ['マーサ・クインの日誌 2','あれは「監督」と呼ばれている。焼けた体に、根と樹皮が絡みついている。\n\nあれは光を嫌う。塔のサーチライトを向けると、その場で動けなくなる。\nただし、ライトは長く当てると焼けつく。\n\n(ひとりで来た者へ:手持ちのライトでも、ほんの一瞬なら怯ませられる)'],
-  ['マーサ・クインの日誌 3','小屋の床に、緑色の「何か」が倒れている。目がない。……ときどき、指が動く。\n\n一発撃つだけで、体が上と下にちぎれる。だが、ちぎれた体には弾もナイフも通じない。\n五秒ほどで、それぞれが生え変わって二匹になる。……撃てば撃つほど、増える。\n\n崖の下の切り株に、非常用ロープの留め具がある。\n下の留め具と、ここの巻き上げ機を同時に固定すれば、ロープで降りられる。'],
-  ['測量地図(マーサ・クイン作成)','森の分かれ道と、抜け道の印が描き込まれた地図。\n\n地図台で森と照らし合わせれば、正しい分かれ道のランタンを灯せそうだ。\n伐採キャンプの古いトラックが、森の出口への足になる。']],
+ 2:[['ブラックパイン製材会社 伐採命令書(1912年)','第三キャンプ J・クレイン殿\n\n森の奥の巨木(通称マザーパイン)を、今月中に伐採すること。\n作業員の迷信には耳を貸さぬよう。\n\n(余白に、乱れた字で)\nあの木を切った夜、キャンプが燃えた。クレインだけが見つからない。'],
+  ['作業員の手紙(1912年・未投函)','母さんへ\n\n森の中で、同じ切り株の前に三度出た。道を外れると、霧が来て、元の場所に戻される。\n\n夜、焦げた木みたいな背の高い影が、木の間に立っていた。動かないから木だと思った。近づいたら、動いた。\n\nあの化け物は、まだ森にいる。'],
+  ['測量地図(森林監視塔)','森の分かれ道と、抜け道の印が描き込まれた地図。\n地図台で森と照らし合わせれば、正しい分かれ道のランタンを灯せそうだ。\n\n(余白の走り書き)\n・森の化け物は強い光を嫌う。塔のサーチライトを向けると、その場で動けなくなる。\n・崖下の切り株の留め具と、小屋の巻き上げ機を同時に固定すれば、ロープで降りられる。\n・伐採キャンプの古いトラックが、森の出口への足になる。']],
  3:[['使用人のメモ(1931年)','奥様は、後ろから近づく者にはお気づきになりません。\n台帳はいつも腰の鎖に提げておられます。\n\n蓄音機が鳴ると、奥様は手を止めて、じっと聴き入られます。旦那様の好きだった曲ですから。\n\n奥様を、じっと見つめてはいけません。目を離したとき、奥様はもう後ろにいらっしゃいます。'],
   ['イヴリンの日記','サミュエルの熱が下がらない。お医者様は春まで来られない。\n\n荷物係のギデオンも、保安官さんも、よく働いてくれる。\nお客様たちが帰りたいと言う。帰らせるものですか。あの人をひとりにはしない。誰も、どこへも行かせない。'],
   ['礼拝堂の碑文','サミュエル・ホロウェイ 1889 – 1931\n\n「ふたつの灯が揃うとき、迷える者は家路を知る」\n\n(祭壇の左右に、燭台が一本ずつ立っている。台帳を祭壇に置き、二つの燭台を同時に灯せば――)'],
