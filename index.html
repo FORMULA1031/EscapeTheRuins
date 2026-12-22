@@ -64,6 +64,7 @@ body.cine .h,body.cine #mm{display:none}
 <div class="h" id="msg"></div><div class="h" id="el" style="left:8px;top:50%;font-size:34px;opacity:0">◀</div><div class="h" id="er" style="right:8px;top:50%;font-size:34px;opacity:0">▶</div><div class="h" id="lk" style="bottom:88px;left:50%;transform:translateX(-50%);font-size:13px;opacity:.8"></div>
 <div class="h" id="kh"><b>操作</b><br>WASD 移動 / Shift ダッシュ<br>マウス・矢印キー 視点<br>ホイール・Q 武器切替<br>右クリック長押し 構え<br>左クリック・Space 攻撃<br>E 調べる・使う / F ライト<br>Esc メニュー</div><div class="h" id="ia" style="bottom:58px;left:50%;transform:translateX(-50%);font-size:17px;color:#f0e6b0"></div>
 <div id="bl" style="position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(90,0,0,0) 25%,rgba(120,0,0,.92) 100%)"></div>
+<div id="sla" style="position:fixed;left:0;top:0;pointer-events:none;display:none;font:bold 96px sans-serif;line-height:1;color:#ffd040;text-shadow:0 0 14px #000,0 0 4px #000,0 0 2px #000;z-index:5;transform-origin:40px 50px"></div>
 <div id="fd" style="position:fixed;inset:0;pointer-events:none;opacity:0;background:#000"></div>
 <div id="mir"></div>
 <div class="pn" id="rd"><h2 id="rdh"></h2><div class="tx" id="rdt"></div><button id="rdx">閉じる [E]</button></div>
@@ -90,7 +91,7 @@ addEventListener('error',e=>{const m=document.getElementById('msg');m.style.opac
 const SNAP='vec2 ps1g=vec2(256.,192.);gl_Position.xy=floor(gl_Position.xy/gl_Position.w*ps1g+.5)/ps1g*gl_Position.w;';
 const DITH='{float q=(mod(gl_FragCoord.x,2.)+mod(gl_FragCoord.y,2.)*2.)/4.-.375;gl_FragColor.rgb=floor(gl_FragColor.rgb*20.+.5+q)/20.;}';
 for(const k of ['MeshLambertMaterial','MeshBasicMaterial']){const O=THREE[k];THREE[k]=class extends O{constructor(p){super(p);this.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n'+SNAP);sh.fragmentShader=sh.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\n'+DITH)}}}}
-const VERSION='4.4.0';let UIO=null,STAGE=1;
+const VERSION='4.5.0';let UIO=null,STAGE=1;
 const STG={1:{n:'STAGE 1 ― ホロウェイ・ハウス'},2:{n:'STAGE 2 ― ブラックパインの森'},3:{n:'STAGE 3 ― 湖畔のホロウェイ邸'}};
 const TH={1:{wall:0x5e3430,wain:0x3a2414,rail:0x24160c,door:0x4a2c18,door2:0x3c2414,cp:['#4a1014','#8a6a2a','#2a0608'],pat:'dia',wd:['#4a3220','#523824','#45301e','#4e3522'],pl:['THE HOLLOWAY HOUSE','EST. 1924  ·  ROOMS  ·  MEALS'],furn:'bed'},
  2:{wall:0x55645a,wain:0x2c3830,rail:0x1c241e,door:0x4a5048,door2:0x3a403a,cp:['#3c3c38','#5a5a52','#2a2a26'],pat:'chk',wd:['#4a4a46','#52524c','#46463f','#4e4e48'],pl:['MARROW CREEK','COUNTY SHERIFF'],furn:'desk'},
@@ -271,7 +272,7 @@ function forestTry(seed,force){
   w.slide={x0:XS[9]-.2,x1:XS[10]+.2,y0:XS[B0r-1]-.2,y1:XS[B0r-1]+.7,f:0};w.slO={x:cab.x,y:FH+9.6,z:cab.y};
   const tc=ck(TR);w.trk={x:tc.x,y:tc.y-.4};
   const bxo=(x,y,hx,hy,f)=>({x0:x-hx,x1:x+hx,y0:y-hy,y1:y+hy,f:f||0});
-  w.obj0=[...w.fk.map(k=>bxo(k.lx,k.ly,.38,.38)),bxo(w.mdsk.x,w.mdsk.y,.45,.25,1),bxo(w.tbl.x,w.tbl.y,.7,.42,1),bxo(w.slc.x,cy0+.32,.45,.2,1),bxo(w.win.x-.35,w.win.y,.22,.4,1),bxo(w.trk.x,w.trk.y,2.4,1.05),bxo(w.anc.x,w.anc.y,.3,.3)];w.obj=w.obj0.slice();
+  w.obj0=[...w.fk.map(k=>bxo(k.lx,k.ly,.38,.38)),bxo(w.tbl.x,w.tbl.y,.7,.42,1),bxo(w.slc.x,cy0+.32,.45,.2,1),bxo(w.win.x-.35,w.win.y,.22,.4,1),bxo(w.trk.x,w.trk.y,2.4,1.05),bxo(w.anc.x,w.anc.y,.3,.3)];w.obj=w.obj0.slice();
   w.ln=0;w.lp=0;w.dr=0;w.dp=0;w.rb=w.fk.map(()=>0);w.cl=0;w.cdk=0;w.cdo=0;w.zip=0;w.zt=0;w.heat=0;w.oh=0;w.logs=[];w.dyn=[];
   const dS=k=>{const p=ck(k);return Math.hypot(p.x-sx,p.y)};
   const cells0=[];for(let k=0;k<NN;k++){const a=(k/N)|0,b=k%N;if(ok(a,b))cells0.push(k)}
@@ -280,14 +281,13 @@ function forestTry(seed,force){
   for(let i=0;i<DF().pk;i++){const p=rp(pick(cells0));w.ammo.push({id:w.nid++,x:p.x,y:p.y,f:0})}
   const zc=Math.round(DF().zc*.8);let g=0;while(w.zs.length<zc&&g++<500){const k=pick(cells0);if(dS(k)<26)continue;const p=rp(k);w.zs.push({x:p.x,y:p.y,f:0,hp:3,dx:0,dy:0,wt:0,cd:0})}
   w.notes=[];const fn=cells0.filter(k=>dS(k)>14&&dS(k)<60);w.notes.push({...rp(pick(fn)),i:0},{...rp(pick(fn)),i:1});
-  w.notes.push({x:cab.x+2.4,y:cy1-.7,f:1,i:2,req:1});
   w.al=[{id:1,x:cab.x+2.6,y:cab.y+1.3,f:1,hp:1,st:0,part:0,t:0,dx:0,dy:0,wt:0,cd:0,fa:1.3}];w.alN=2;w.awk=0;
   while(w.ot.length<240){const x=r(-45,MAP+45),y=r(-45,MAP+45);if(x>-1.5&&x<MAP+1.5&&y>-1.5&&y<MAP+1.5)continue;if(x>sx-9&&x<sx+9&&y>-15&&y<1)continue;w.ot.push({x,y,s:r(.8,1.5)})}
   w.wf=[0,1].map(f=>walls.filter(q=>q.f===f));
   return w}
 function updDyn(){if(!W||!W.forest)return;const L=[];if(W.dr)L.push(W.cdoor);if(mode===2)L.push(W.slide);
   for(const g of W.logs)L.push(g.o?{x0:g.x-.4,x1:g.x+.4,y0:g.y-2.3,y1:g.y+2.3,f:0}:{x0:g.x-2.3,x1:g.x+2.3,y0:g.y-.4,y1:g.y+.4,f:0});W.dyn=L}
-const reqRead=()=>W.notes.filter(n=>n.req).every(n=>n.read);
+const DCT=15,reqRead=()=>!!(W&&W.forest&&(W.dcp||0)>=DCT);
 const slDir=(a,p)=>({x:-Math.sin(a)*Math.cos(p),y:Math.sin(p),z:-Math.cos(a)*Math.cos(p)});
 function fogFlash(){const f=$('fd');f.style.background='#aab4b0';f.style.opacity=.92;setTimeout(()=>{f.style.opacity=0;setTimeout(()=>{f.style.background='#000'},400)},380)}
 function cabinZombies(){const L=W.zs.slice().sort((a,b)=>(a.hp>0)-(b.hp>0));let n=0;for(const z of L){if(n>=2)break;const c={x:W.cab.x+(n?1.7:-1.7),y:W.cab.y+(n?-1.6:1.5)};
@@ -319,11 +319,12 @@ function craneAct(dt,ms){const b=W.boss,sp=DF().sp;
   act(b,sp*1.5,0,.9,[],dt)}
 function forestSim(dt,ms){alienSim(dt,ms||[]);if(mode===2&&others.length&&(!P.al||others.some(o=>o.presence.al===0))){W.over=1;return}
   let sl=null;if(P.sl)sl={a:P.yaw,p:P.pit,mr:reqRead()};else{const o=others.find(o=>o.presence.sl);if(o)sl={a:+o.presence.a||0,p:+o.presence.pt||0,mr:!!o.presence.mr}}
-  if(W.oh>0){W.oh-=dt;if(W.oh<=0){W.oh=0;W.heat=0}}
-  else if(sl){W.heat+=dt;if(W.heat>=10){W.oh=8;say('サーチライトがオーバーヒートした…')}const d=slDir(sl.a,sl.p),O=W.slO,b=W.boss,vx=b.x-O.x,vy=1.6-O.y,vz=b.y-O.z,L=Math.hypot(vx,vy,vz);
-    {const i=W.ln,nrb=W.rb.filter(v=>v).length;if(sl.mr&&i<W.fk.length&&i===nrb){const k=W.fk[i],mx=k.lx-O.x,my=1.5-O.y,mz=k.ly-O.z,ml=Math.hypot(mx,my,mz);if((mx*d.x+my*d.y+mz*d.z)/ml>.992){W.lp+=dt;if(W.lp>=2){W.lp=0;W.ln++;say('目印を見つけた! 森の中で、分かれ道のランタンが灯った')}}else W.lp=Math.max(0,W.lp-dt*.5)}else W.lp=0}
-    if(L<80&&(vx*d.x+vy*d.y+vz*d.z)/L>.985){if(!(b.stun>0))say('サーチライトの光に、化け物が動けなくなった!');b.stun=Math.max(b.stun||0,.5);b.chase=0}}
-  else W.heat=Math.max(0,W.heat-dt*.7);
+  W.oh=0;W.heat=0;{const b=W.boss;b.slI=(b.slI||0)-dt;let hitB=false;
+  if(sl){const d=slDir(sl.a,sl.p),O=W.slO,vx=b.x-O.x,vy=1.6-O.y,vz=b.y-O.z,L=Math.hypot(vx,vy,vz);
+    {const i=W.ln,nrb=W.rb.filter(v=>v).length;if(sl.mr&&i<W.fk.length&&i===nrb){const k=W.fk[i],mx=k.lx-O.x,my=1.5-O.y,mz=k.ly-O.z,ml=Math.hypot(mx,my,mz);if((mx*d.x+my*d.y+mz*d.z)/ml>.992){W.ln++;say('目印の白樺を照らした! 森の中で、分かれ道のランタンが灯った')}}}
+    if(L<80&&(vx*d.x+vy*d.y+vz*d.z)/L>.985&&!(b.slI>0)){hitB=true;b.slT=(b.slT||0)+dt;if(!(b.stun>0))say('サーチライトの光に、化け物が動けなくなった!');b.stun=Math.max(b.stun||0,.5);b.chase=0;
+      if(b.slT>=4){b.slT=0;b.slI=6;b.stun=0;say('化け物が光に慣れた……しばらくサーチライトが効かない')}}}
+  if(!hitB)b.slT=Math.max(0,(b.slT||0)-dt*.5)}
   const allR=W.rb.every(v=>v);
   if(allR&&W.cl&&!W.zip){if(P.zl&&others.some(o=>o.presence.zl)){W.zt+=dt;if(W.zt>=1.5){W.zip=1;say('ロープが張られた!')}}else W.zt=0}
   const need=[...(P.al?[P.tk]:[]),...others.filter(o=>o.presence.al).map(o=>o.presence.tk)];if(allR&&need.length&&need.every(v=>v))W.over=2;
@@ -331,40 +332,41 @@ function forestSim(dt,ms){alienSim(dt,ms||[]);if(mode===2&&others.length&&(!P.al
 function forestLocal(dt){if(STAGE!==2||!W||!W.forest)return;updDyn();P.busy=0;P.bs=0;P.bh=0;P.zl=0;
   const o=others[0],op=o&&o.presence,solo=!others.length;
   if(P.f===1)W.v1=1;
+  if(P.clb){P.clb.t+=dt;const k=Math.min(1,P.clb.t/1.6);P.x=W.bst.x+.25;P.y=W.bst.y;P.hz=FH*Math.min(1,k/.85);P.busy=1;if(k>=1){P.clb=null;P.hz=null;P.f=1;P.x=W.ct.x;P.y=W.ct.y;say('崖の上に登った! 塔の小屋を調べよう')}return}
   if(P.zsl){P.zsl.t+=dt;const s=P.zsl,k=Math.min(1,s.t/2.6);P.x=s.x0+(W.land.x-s.x0)*k;P.y=s.y0+(W.land.y-s.y0)*k;P.hz=(FH+2.4)*(1-k)-Math.sin(k*Math.PI)*.8;P.busy=1;
     if(k>=1){P.zsl=null;P.hz=null;P.f=0;say('崖の下に降りた! 木の印をたどってトラックへ急げ')}return}
   if(W.zip&&P.f===1&&!P.zd){P.zd=1;P.sl=0;P.zsl={t:0,x0:P.x,y0:P.y};return}
   if(P.sl){if(W.oh>0)P.sl=0;else{P.x=W.slc.x;P.y=W.slc.y+.55;P.f=1;P.busy=1;P.wt=(P.wt||0)-dt;if(P.wt<=0&&W.al&&W.al.some(a=>a.st===1&&Math.hypot(a.x-P.x,a.y-P.y)<4.5)){P.wt=2.5;say('⚠ 背後で鳴き声がする! 体が危ない!');mt=Math.max(mt,2)}}}
-  if(P.f===0&&P.y>0&&P.al){const fi=W.wrong.get(cellOf(P));if(fi!==undefined&&!W.rb[fi]){P.x=W.base.x;P.y=W.base.y;P.inv=Math.max(P.inv,1);say('霧が急に濃くなり……気づくと崖の下に戻っていた');fogFlash()}}
   const E=keys.KeyE&&!UIO&&P.al;if(!E){P.hold=0;P.role='';P.bt=0;return}
   const nr=(q,r2,f)=>P.f===(f||0)&&Math.hypot(P.x-q.x,P.y-q.y)<r2,F=W.fk.length,nrb=W.rb.filter(v=>v).length,allR=nrb===F;
   if(!W.cl&&!solo&&nr(W.bst,2.3,0)){P.busy=1;const opNear=op&&Math.hypot((+op.x||0)-P.x,(+op.y||0)-P.y)<3;
     if(!P.role)P.role=(op&&op.bs&&opNear)?'h':'c';if(P.role==='c'&&op&&op.bs&&opNear&&!isHost)P.role='h';
     P.bs=P.role==='c'?1:0;P.bh=P.role==='h'?1:0;
-    if(P.bs&&op&&op.bh&&opNear){P.bt=(P.bt||0)+dt;if(P.bt>=1.2){P.f=1;P.x=W.ct.x;P.y=W.ct.y;P.bt=0;P.role='';if(isHost)W.cl=1;else{W.cl=2;queue('cl',1)}say('崖の上に登った! 塔の小屋を調べよう')}}else P.bt=0;return}
+    if(P.bs&&op&&op.bh&&opNear){P.bt=(P.bt||0)+dt;if(P.bt>=1.2){P.clb={t:0};P.bt=0;P.role='';if(isHost)W.cl=1;else{W.cl=2;queue('cl',1)}}}else P.bt=0;return}
   for(let i=0;i<F;i++){const k=W.fk[i];if(W.ln>i&&!W.rb[i]&&nr({x:k.lx,y:k.ly},1.9,0)){P.busy=1;const ph=P.hold||0;P.hold=ph+dt;if(Math.floor(ph/.45)!==Math.floor(P.hold/.45)){swish();P.kn=.28}if(P.hold>=2){P.hold=0;W.rb[i]=1;if(!isHost)queue('rb',i);say('木に印を刻んだ。この分かれ道では、もう迷わない')}return}}
-  if(solo&&nr(W.tbl,2.4,1)&&reqRead()&&W.ln<F){P.busy=1;P.hold=(P.hold||0)+dt;if(P.hold>=2.5){P.hold=0;if(solo)W.ln=F;else{W.ln++;if(!isHost)queue('ml',1)}say(solo?'地図と森を照らし合わせた。分かれ道のランタンが、すべて灯った':'地図と照らし合わせた。森の中で、次の分かれ道のランタンが灯った')}return}
+  if(nr(W.tbl,2.4,1)&&!reqRead()){P.busy=1;const p0=W.dcp||0;W.dcp=p0+dt;if(Math.floor(p0/2.5)!==Math.floor(W.dcp/2.5))pageFlip();if(reqRead()){if(solo){W.ln=F;say('地図を解読した。森の分かれ道のランタンが、すべて灯った')}else say('地図を解読した! サーチライトで、地図の目印の白樺を探そう');openRead({i:2})}return}
   if(allR&&W.cl&&!W.zip&&!solo&&(nr(W.anc,1.9,0)||nr(W.win,1.7,1))){P.busy=1;P.zl=1;return}
   P.hold=0}
 function obj2(){const solo=!others.length,F=W.fk.length,nrb=W.rb.filter(v=>v).length,allR=nrb===F,read=reqRead();
   if(P.tk)return'目的: 相棒がトラックに乗るのを待つ';
-  if(solo){if(!W.v1&&P.f===0&&!allR)return'目的: 崖の北側の古い登山道から、監視塔の小屋へ';if(!read)return'目的: 監視塔の小屋で測量地図を読む';if(W.ln<F)return'目的: 小屋の地図台で、地図と森を照らし合わせる';
+  if(solo){if(!W.v1&&P.f===0&&!allR)return'目的: 崖の北側の古い登山道から、監視塔の小屋へ';if(!read)return'目的: 監視塔の小屋の地図台で、測量地図を解読する';if(W.ln<F)return'目的: 小屋の地図台で、地図と森を照らし合わせる';
     if(!allR)return P.f===1?'目的: 登山道を下り、ランタンの灯った分かれ道へ':'目的: ランタンの下がった木に、ナイフで印を刻む('+nrb+'/'+F+')';return'目的: 伐採キャンプのトラックへ'}
   if(!W.cl)return'目的: 崖の下で2人そろい、1人を押し上げる';
   if(W.zip&&P.f===0)return'目的: 木の印をたどってトラックへ';
-  if(P.f===1){if(!read)return'目的: 小屋の測量地図を読む';if(allR)return'目的: 巻き上げ機を相棒と同時に固定する';if(W.ln>nrb)return'目的: 相棒が木に印を刻むのを待つ。生き物と扉に注意';return'目的: サーチライトで地図の目印を探す'}
+  if(P.f===1){if(!read)return'目的: 小屋の地図台で、測量地図を解読する';if(allR)return'目的: 巻き上げ機を相棒と同時に固定する';if(W.ln>nrb)return'目的: 相棒が木に印を刻むのを待つ。生き物と扉に注意';return'目的: サーチライトで、矢印の先の白樺を照らす'}
   if(allR)return'目的: 崖下の留め具を相棒と同時に固定する';if(W.ln>nrb)return'目的: ランタンの灯った木へ向かい、ナイフで印を刻む';return'目的: 相棒がランタンを灯すまで、化け物から逃げ延びる'}
-function slHint(){const F=W.fk.length,nrb=W.rb.filter(v=>v).length,i=W.ln;if(!reqRead())return'まず測量地図を読もう';if(i>=F)return'すべての目印を見つけた';if(i>nrb||i!==nrb)return'相棒が木に印を刻むのを待とう';
+function pageFlip(){if(!AC)return;const n=AC.currentTime,s2=AC.createBufferSource();s2.buffer=NB||(NB=noise(3));const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=3200;bp.Q.value=.8;const g=AC.createGain();g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.12,n+.03);g.gain.exponentialRampToValueAtTime(.0001,n+.25);s2.connect(bp);bp.connect(g);g.connect(AC.destination);s2.start(n,Math.random()*2);s2.stop(n+.3)}
+function slHint(){const F=W.fk.length,nrb=W.rb.filter(v=>v).length,i=W.ln;if(!reqRead())return'まず地図台で測量地図を解読しよう';if(i>=F)return'すべての目印を見つけた';if(i>nrb||i!==nrb)return'相棒が木に印を刻むのを待とう';
   const k=W.fk[i],O=W.slO,dx=k.lx-O.x,dz=k.ly-O.z,dist=Math.hypot(dx,dz),fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),cr=fx*dz-fz*dx,dt2=(fx*dx+fz*dz)/dist,ang=Math.acos(Math.max(-1,Math.min(1,dt2)));
-  const dir=ang<.12?'正面':ang>2.4?'後ろ':(cr<0?'← 左':'右 →');return'次の目印: '+dir+' 約'+Math.round(dist/5)*5+'m'+(W.lp>0?'  照射 '+Math.round(W.lp/2*100)+'%':'')}
+  const dir=ang<.12?'正面':ang>2.4?'後ろ':(cr<0?'← 左':'右 →');return'次の目印: '+dir+' 約'+Math.round(dist/5)*5+'m'}
 function forestActs(cand){const o=others[0],op=o&&o.presence,solo=!others.length,F=W.fk.length,nrb=W.rb.filter(v=>v).length,allR=nrb===F,pct=t=>Math.floor(Math.min(1,(P.hold||0)/t)*100)+'%';
   if(P.sl){cand(P.x,P.y,P.f,'[E] サーチライトから離れる',()=>{P.sl=0});return}
   if(P.zsl||P.tk){if(P.tk)cand(P.x,P.y,P.f,solo?'':'トラックの中 ― 相棒を待っている',null);return}
   if(!W.cl)cand(W.bst.x,W.bst.y,0,solo?'高すぎて、ひとりでは登れない……崖の北側に古い登山道があるはずだ':(op&&op.bs&&P.role!=='c')?'[E長押し] 相棒を押し上げる':'[E長押し] 崖を登る(相棒に押し上げてもらう)',null);
   W.fk.forEach((k,i)=>{if(!W.rb[i])cand(k.lx,k.ly,0,W.ln>i?'[E長押し] ナイフで木に印を刻む   '+pct(2):'ランタンの下がった古い白樺 ― 火が消えている',null)});
-  cand(W.tbl.x,W.tbl.y,1,!reqRead()?'地図台 ― 測量地図を読もう':W.ln>=F?'地図台 ― すべての分かれ道を示した':!solo?'地図台 ― サーチライトで森を照らし、地図の目印(分かれ道)を探そう':'[E長押し] 地図と森を照らし合わせる   '+pct(2.5),null);
+  cand(W.tbl.x,W.tbl.y,1,!reqRead()?'[E長押し] 測量地図を解読する   '+Math.floor((W.dcp||0)/DCT*100)+'%':W.ln>=F?'地図台 ― すべての分かれ道を示した':'地図台 ― サーチライトで、地図の目印の白樺を探そう',null);
   if(P.f===1){const q=W.cdoor,cy=(q.y0+q.y1)/2;for(const ox of[-.9,.9])cand(q.x0+.3+ox,cy,1,W.dr?'[E] 扉を開ける'+(W.dp>0?'   (何かが扉を叩いている…)':''):'[E] 扉を閉める',()=>{const v=W.dr?0:1;if(isHost){if(!setDoor(v))say('扉の前に何かがいて閉められない')}else{if(v&&!doorFree()){say('扉の前に何かがいて閉められない');return}W.dr=v;W.drG=performance.now()+1500;queue('dr',v)}})}
-  if(!solo)cand(W.slc.x,W.slc.y+.5,1,W.oh>0?'サーチライト ― オーバーヒート中':'[E] サーチライトを操作する',W.oh>0?null:()=>{P.sl=1;say('マウスで照らす方向を動かせる。地図の目印(分かれ道)を照らし続けるとランタンが灯る。Eで離れる')});
+  if(!solo)cand(W.slc.x,W.slc.y+.5,1,W.oh>0?'サーチライト ― オーバーヒート中':'[E] サーチライトを操作する',W.oh>0?null:()=>{P.sl=1;say('マウスで照らす方向を動かせる。矢印の先の白樺を照らすとランタンが灯る。Eで離れる')});
   if(allR&&W.cl&&!W.zip&&!solo){cand(W.anc.x,W.anc.y,0,'[E長押し] ロープの留め具を固定する(相棒と同時に)',null);cand(W.win.x,W.win.y,1,'[E長押し] 巻き上げ機を固定する(相棒と同時に)',null)}
   cand(W.trk.x,W.trk.y+1.5,0,allR?'[E] トラックに乗り込む':'ルートがまだ確保されていない(木の印 '+nrb+'/'+F+')',allR?()=>{P.tk=1;if(solo){if(isHost)W.over=2}else say('トラックに乗り込んだ。相棒を待とう…')}:null)}
 const ALCAP=8;
@@ -438,8 +440,8 @@ function forestScene(box,LM){scene.fog.density=.04;const o3=new THREE.Object3D()
     for(let i=0;i<n;i++){const u=(i+.5)/n,j=(Math.random()-.5)*.5,x=vx?(q.x0+q.x1)/2+j:q.x0+u*L,y=vx?q.y0+u*L:(q.y0+q.y1)/2+j;TL.push({x,y,s:.75+Math.random()*.6,dead:Math.random()<.12});BU.push({x:x+(vx?(Math.random()-.5)*1.2:0),y:y+(vx?0:(Math.random()-.5)*1.2),s:.6+Math.random()*.6})}}
   for(const t of W.ot)TL.push({x:t.x,y:t.y,s:t.s,dead:Math.random()<.1});
   const tk=new THREE.InstancedMesh(new THREE.CylinderGeometry(.16,.3,8,6),LM(0x2e2016),TL.length),cnA=new THREE.InstancedMesh(new THREE.ConeGeometry(1.7,5,7),LM(0x0f2614),TL.length),cnB=new THREE.InstancedMesh(new THREE.ConeGeometry(1.2,3.6,7),LM(0x12301a),TL.length);
-  TL.forEach((t,i)=>{const s=t.s;o3.position.set(t.x,4*s,t.y);o3.scale.set(s,s,s);o3.rotation.set(0,0,0);o3.updateMatrix();tk.setMatrixAt(i,o3.matrix);const hs=t.dead?0:s;o3.scale.set(hs,hs,hs);o3.position.y=6.4*s;o3.updateMatrix();cnA.setMatrixAt(i,o3.matrix);o3.position.y=8.6*s;o3.updateMatrix();cnB.setMatrixAt(i,o3.matrix)});root.add(tk,cnA,cnB);
-  const bu=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.75,0),LM(0x142a12),BU.length);BU.forEach((t,i)=>{o3.position.set(t.x,.4*t.s,t.y);o3.scale.set(t.s,t.s*.75,t.s);o3.updateMatrix();bu.setMatrixAt(i,o3.matrix)});root.add(bu);
+  TL.forEach((t,i)=>{const s=t.s;o3.position.set(t.x,4*s,t.y);o3.scale.set(s,s,s);o3.rotation.set(0,0,0);o3.updateMatrix();tk.setMatrixAt(i,o3.matrix);const hs=t.dead?0:s;o3.scale.set(hs,hs,hs);o3.position.y=6.4*s;o3.updateMatrix();cnA.setMatrixAt(i,o3.matrix);o3.position.y=8.6*s;o3.updateMatrix();cnB.setMatrixAt(i,o3.matrix)});root.add(tk,cnA,cnB);W.canopy=[cnA,cnB];
+  const bu=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.75,0),LM(0x142a12),BU.length);BU.forEach((t,i)=>{o3.position.set(t.x,.4*t.s,t.y);o3.scale.set(t.s,t.s*.75,t.s);o3.updateMatrix();bu.setMatrixAt(i,o3.matrix)});root.add(bu);W.canopy.push(bu);
   const FE=[];for(let i=0;i<420;i++)FE.push({x:Math.random()*MAP,y:Math.random()*MAP});const fe=new THREE.InstancedMesh(new THREE.ConeGeometry(.22,.5,5),LM(0x1e3a18),FE.length);FE.forEach((t,i)=>{o3.position.set(t.x,.25,t.y);o3.scale.set(1,1,1);o3.updateMatrix();fe.setMatrixAt(i,o3.matrix)});root.add(fe);
   const X0=XS[8],X1=XS[11],Y0=XS[5],Y1=XS[8];root.add(box([{x0:X0,x1:X1,y0:Y0,y1:Y1,b:0,t:FH}],LM(0x47443c)));
   const RK=[];for(let i=0;i<60;i++){const sd=i%4,u=Math.random();const x=sd===0?X0+u*(X1-X0):sd===1?X0+u*(X1-X0):sd===2?X0:X1,y=sd===0?Y0:sd===1?Y1:Y0+u*(Y1-Y0);const rx=x+(Math.random()-.5)*.6,ry=y+(Math.random()-.5)*.6;if(sd===0&&rx>XS[STAIRS[0].c]-.8&&rx<XS[STAIRS[0].c+1]+.8)continue;RK.push({x:rx,y:ry,h:Math.random()*FH,s:.5+Math.random()*.7})}
@@ -456,7 +458,6 @@ function forestScene(box,LM){scene.fog.density=.04;const o3=new THREE.Object3D()
   const T0=yb+WH+.25,TT=W.slO.y-.6;for(const[dx,dz]of[[-2.2,-2.2],[2.2,-2.2],[-2.2,2.2],[2.2,2.2]])root.add(at(C(.1,.14,TT-T0,0x3a2a1c,6),C0.x+dx*.8,(T0+TT)/2,C0.y+dz*.8));
   root.add(at(B(4.2,.2,4.2,0x3a2a1c),C0.x,TT,C0.y),at(B(4.4,.9,.08,0x3a2a1c),C0.x,TT+.5,C0.y-2.1),at(B(4.4,.9,.08,0x3a2a1c),C0.x,TT+.5,C0.y+2.1),at(B(1.4,1.2,1.4,0x2a2622),C0.x,TT+.8,C0.y),at(B(2.6,1.6,2.6,0x241c16),C0.x,TT+2.2,C0.y));
   {const hs=C(.32,.38,.6,0x5a5a56,10);hs.rotation.x=Math.PI/2;hs.position.set(C0.x,W.slO.y,C0.z||C0.y);root.add(hs)}
-  {const g=new THREE.Group();g.add(at(B(.9,.05,.5,0x4a3420),0,.8,0));for(const[x,z]of[[-.4,-.2],[.4,-.2],[-.4,.2],[.4,.2]])g.add(at(B(.05,.78,.05,0x3a2a1a),x,.39,z));g.position.set(W.mdsk.x,yb,W.mdsk.y);root.add(g)}
   {const g=new THREE.Group();g.add(at(B(1.4,.06,.84,0x5a4228),0,.82,0),at(B(1.2,.008,.7,0xd8ccaa),0,.86,0));for(const[x,z]of[[-.6,-.36],[.6,-.36],[-.6,.36],[.6,.36]])g.add(at(B(.06,.8,.06,0x3a2a1a),x,.4,z));g.position.set(W.tbl.x,yb,W.tbl.y);root.add(g)}
   {const g=new THREE.Group();g.add(at(B(.9,1.0,.4,0x3a3c38),0,.5,0),at(B(.5,.3,.02,0x101810),0,.8,.21),at(C(.03,.03,.4,0x222222,6),.3,1.15,.05));g.position.set(W.slc.x,yb,XS[6]+.32);root.add(g)}
   {const g=new THREE.Group(),dr=C(.25,.25,.6,0x5a4a3a,10);dr.rotation.x=Math.PI/2;dr.position.y=.8;g.add(dr,at(B(.44,.8,.8,0x3a2a1a),0,.4,0),at(B(.05,.3,.05,0x777777),.25,1.0,.35));g.position.set(W.win.x-.35,yb,W.win.y);root.add(g)}
@@ -480,9 +481,18 @@ function forestScene(box,LM){scene.fog.density=.04;const o3=new THREE.Object3D()
   {const a=new THREE.Vector3(W.win.x-.2,yb+3.3,W.win.y),b=new THREE.Vector3(W.anc.x,.75,W.anc.y),L=a.distanceTo(b),m=C(.02,.02,L,0x8a7a5a,4);m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.clone().sub(a).normalize());m.visible=false;root.add(m);W.ropeM=m}
   W.slL=new THREE.SpotLight(0xfff4d8,0,90,.14,.35,1);W.slL.position.set(W.slO.x,W.slO.y,W.slO.z);root.add(W.slL,W.slL.target);
   {const m=new THREE.Mesh(new THREE.ConeGeometry(5.6,40,14,1,true),new THREE.MeshBasicMaterial({color:0xfff0c8,transparent:true,opacity:.07,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));m.visible=false;root.add(m);W.slC=m}
+  {const mk=(col,sz)=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');if(x&&x.fillRect){x.fillStyle=col;x.strokeStyle='#000';x.lineWidth=5;x.beginPath();x.moveTo(32,4);x.lineTo(58,32);x.lineTo(32,60);x.lineTo(6,32);x.closePath();x.stroke();x.fill()}
+     const t2=new THREE.CanvasTexture(c),m=new THREE.Sprite(new THREE.SpriteMaterial({map:t2,depthTest:false,depthWrite:false,fog:false,sizeAttenuation:false,transparent:true}));m.scale.set(sz,sz,1);m.renderOrder=999;m.visible=false;root.add(m);return m};
+   W.mkP=mk('#4aa8ff',.045);W.mkB=mk('#ff3020',.05);W.mkT=mk('#ffd040',.07)}
   W.logM=[0,1].map(()=>{const m=C(.38,.42,4.6,0x3a2818,8);m.visible=false;root.add(m);return m});
   for(const n of W.notes){const q=new THREE.Group(),pp=B(.24,.006,.32,0xe6dcc2);pp.position.y=.012;pp.rotation.y=n.i*.9;q.add(pp);const gl=new THREE.Mesh(geo('spk2',()=>new THREE.OctahedronGeometry(.075,0)),SPM);gl.scale.setScalar(.6);gl.position.y=.32;q.add(gl);q.position.set(n.x,n.f*FH+(n.req?.87:0),n.y);root.add(q);n.gl=gl}}
 function forestRender(dt,t){if(!W.forest)return;alienRender(dt,t);
+  {const on=!!P.sl;W.canopy.forEach(m=>m.visible=!on);const o=others[0],op=o&&o.presence;W.mkP.visible=on&&!!op&&op.al!==0;if(W.mkP.visible)W.mkP.position.set(+op.x||0,(+op.f||0)*FH+2.6,+op.y||0);
+   W.mkB.visible=on;W.mkB.position.set(W.boss.x,4.4,W.boss.y);const F=W.fk.length,nrb=W.rb.filter(v=>v).length,ti=W.ln,tg=on&&reqRead()&&ti<F&&ti===nrb?W.fk[ti]:null;W.mkT.visible=!!tg;
+   const el=$('sla');if(tg){W.mkT.position.set(tg.lx,7+Math.sin(t*4)*.4,tg.ly);const v=new THREE.Vector3(tg.lx,1.5,tg.ly).project(cam),w2=innerWidth,h2=innerHeight;let sx=v.x,sy=-v.y;const behind=v.z>1;if(behind){sx=-sx;sy=-sy}
+     el.style.display='block';if(!behind&&Math.abs(sx)<.85&&Math.abs(sy)<.85){el.textContent='▼';el.style.transform='translate('+((sx+1)/2*w2-30)+'px,'+((sy+1)/2*h2-150+Math.sin(t*5)*10)+'px)'}
+     else{const ang=Math.atan2(sy*h2,sx*w2),R=Math.min(w2,h2)*.36;el.textContent='➤';el.style.transform='translate('+(w2/2+Math.cos(ang)*R-40)+'px,'+(h2/2+Math.sin(ang)*R-50)+'px) rotate('+ang+'rad)'}}
+   else el.style.display='none'}
   W.lnM.forEach((m,i)=>{const on=W.ln>i;m.gl.material.color.setHex(on?0xffc060:0x332211);m.L.intensity=on?1.1+Math.sin(t*9+i)*.12:0;m.rb.visible=!!W.rb[i]});
   W.slM.visible=mode===2;W.cdM.rotation.y=W.dr?0:-1.35;W.ropeM.visible=!!W.zip;
   W.logM.forEach((m,i)=>{const g=W.logs[i];m.visible=!!g;if(g){m.position.set(g.x,.4,g.y);m.rotation.set(g.o?Math.PI/2:0,0,g.o?0:Math.PI/2)}});
@@ -491,7 +501,7 @@ function forestRender(dt,t){if(!W.forest)return;alienRender(dt,t);
   else{W.slL.intensity=0;W.slC.visible=false}}
 
 function respawn(rank){const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),c=rank%2?cc(ri(4,5),12):cc(0,ri(1,2));
-  Object.assign(P,{x:c.x,y:c.y,f:0,hp:100,am:DF().am,it:[],al:1,cd:0,inv:0,yaw:rank%2?Math.PI/2:-Math.PI/2,pit:0,st:100,ex:0,rvT:0,rvHold:0,rt:null,rp:0,wp:0,dy:0,kn:0,kcd:0,kil:null,jail:null,fh:0,sl:0,zsl:null,zd:0,hz:null,tk:0,role:'',hold:0,bt:0,busy:0});if(STAGE===2&&W&&W.forest){P.x=W.st.x+(rank%2?1:-1)*.9;P.y=W.st.y;P.yaw=Math.PI}evs=[];pend.clear()}
+  Object.assign(P,{x:c.x,y:c.y,f:0,hp:100,am:DF().am,it:[],al:1,cd:0,inv:0,yaw:rank%2?Math.PI/2:-Math.PI/2,pit:0,st:100,ex:0,rvT:0,rvHold:0,rt:null,rp:0,wp:0,dy:0,kn:0,kcd:0,kil:null,jail:null,fh:0,sl:0,zsl:null,clb:null,zd:0,hz:null,tk:0,role:'',hold:0,bt:0,busy:0});if(STAGE===2&&W&&W.forest){P.x=W.st.x+(rank%2?1:-1)*.9;P.y=W.st.y;P.yaw=Math.PI}evs=[];pend.clear()}
 const SN={q:-1,s:[]},PB={},ZP={};let END=null;let PQ=0,MT2=0;
 function newWorld(seed){stopRadios();UIO=null;try{document.body.classList.remove('cine')}catch(e){}SN.q=-1;SN.s=[];for(const k in ZP)delete ZP[k];END=null;W=build(seed);expl=new Uint8Array(2*NN);mkScene()}
 const covered=(x,z)=>x>=0&&x<=MAP&&z>=0&&z<=MAP&&W.ids[0][idx(z)][idx(x)]!==-2;
@@ -997,7 +1007,7 @@ const NOTES1=[
  ['イヴリンの手記','お客様は、大切な家族。\n家族は、離れてはいけないの。\n\nサミュエル、あなたが逝った夜から、私はずっとこの館を守っている。\n誰も寂しくならないように。誰も、出ていかないように。\n\nシーズンは、まだ終わらない。']];
 const NOTESS={1:NOTES1,
  2:[['ブラックパイン製材会社 伐採命令書(1912年)','第三キャンプ J・クレイン殿\n\n森の奥の巨木(通称マザーパイン)を、今月中に伐採すること。\n作業員の迷信には耳を貸さぬよう。\n\n(余白に、乱れた字で)\nあの木を切った夜、キャンプが燃えた。クレインだけが見つからない。'],
-  ['作業員の手紙(1912年・未投函)','母さんへ\n\n森の中で、同じ切り株の前に三度出た。道を外れると、霧が来て、元の場所に戻される。\n\n夜、焦げた木みたいな背の高い影が、木の間に立っていた。動かないから木だと思った。近づいたら、動いた。\n\nあの化け物は、まだ森にいる。'],
+  ['作業員の手紙(1912年・未投函)','母さんへ\n\n森の中で、同じ切り株の前に三度出た。森が、道を入れ替えているみたいだ。\n\n夜、焦げた木みたいな背の高い影が、木の間に立っていた。動かないから木だと思った。近づいたら、動いた。\n\nあの化け物は、まだ森にいる。'],
   ['測量地図(森林監視塔)','森の分かれ道と、抜け道の印が描き込まれた地図。\n地図台で森と照らし合わせれば、正しい分かれ道のランタンを灯せそうだ。\n\n(余白の走り書き)\n・森の化け物は強い光を嫌う。塔のサーチライトを向けると、その場で動けなくなる。\n・崖下の切り株の留め具と、小屋の巻き上げ機を同時に固定すれば、ロープで降りられる。\n・伐採キャンプの古いトラックが、森の出口への足になる。']],
  3:[['使用人のメモ(1931年)','奥様は、後ろから近づく者にはお気づきになりません。\n台帳はいつも腰の鎖に提げておられます。\n\n蓄音機が鳴ると、奥様は手を止めて、じっと聴き入られます。旦那様の好きだった曲ですから。\n\n奥様を、じっと見つめてはいけません。目を離したとき、奥様はもう後ろにいらっしゃいます。'],
   ['イヴリンの日記','サミュエルの熱が下がらない。お医者様は春まで来られない。\n\n荷物係のギデオンも、保安官さんも、よく働いてくれる。\nお客様たちが帰りたいと言う。帰らせるものですか。あの人をひとりにはしない。誰も、どこへも行かせない。'],
@@ -1150,7 +1160,7 @@ function tick(dt){
   P.cd-=dt;P.inv-=dt;mt-=dt;P.kcd=(P.kcd||0)-dt;P.kn=Math.max(0,(P.kn||0)-dt);P.hintT=(P.hintT||0)-dt;
   if(P.dy>0){P.dy-=dt;if(P.dy<=0){P.dy=0;P.al=0;say(others.some(p=>p.presence.al===1)?'力尽きた… 相棒の助けを待て':'力尽きた…')}}
   if(P.al&&!W.over&&!(P.dy>0)){
-    const lkM=P.sl||P.zsl||P.tk,f=lkM?0:(keys.KeyW?1:0)-(keys.KeyS?1:0),s=lkM?0:(keys.KeyD?1:0)-(keys.KeyA?1:0);
+    const lkM=P.sl||P.zsl||P.tk||P.clb,f=lkM?0:(keys.KeyW?1:0)-(keys.KeyS?1:0),s=lkM?0:(keys.KeyD?1:0)-(keys.KeyA?1:0);
     const run=(keys.ShiftLeft||keys.ShiftRight)&&(f||s)&&!P.ex&&P.st>0&&aim<.3,sv=run?7.5:(aim>.5?2.3:4.5);P.rn=run?1:0;
     if(f||s){const l=Math.hypot(f,s),sy=Math.sin(P.yaw),cy=Math.cos(P.yaw);P.x+=((-sy*f+cy*s)/l)*sv*dt;P.y+=((-cy*f-sy*s)/l)*sv*dt;push(P,.4)}
     P.st=run?P.st-28*dt:Math.min(100,P.st+((f||s)?12:20)*dt);if(P.st<=0){P.st=0;P.ex=1}if(P.ex&&P.st>=30)P.ex=0;
@@ -1305,7 +1315,7 @@ function render(dt){
      d.a+=(tg-d.a)*Math.min(1,dt*(op?6:2.5));d.lf.rotation.y=d.a}}
   {const tr=performance.now()/1000;for(const R of W.radios){if(!R.mesh)continue;R.lamp.visible=R.s===1&&Math.sin(tr*12)>0;if(R.s===1)R.mesh.position.y=R.f*FH+.885+Math.abs(Math.sin(tr*40))*.006;else if(R.s===2){R.mesh.rotation.z=1.25;R.mesh.position.y=R.f*FH+.95}}}
   const t=performance.now()/1000;
-  camUpdate(dt);updRain(dt);lightning(dt,t);sp.intensity=lightOn?3.6:0;fearFx(dt,t);if(STAGE===2&&W.forest)forestRender(dt,t);fl.intensity=flash>0?5:0;flash-=dt;tracer-=dt;if(tracer<=0)trc.visible=false;rtr-=dt;if(rtr<=0){trc2.visible=false;rfl.intensity=0}
+  camUpdate(dt);updRain(dt);lightning(dt,t);sp.intensity=lightOn?3.6:0;fearFx(dt,t);if(STAGE===2&&W.forest)forestRender(dt,t);else $('sla').style.display='none';fl.intensity=flash>0?5:0;flash-=dt;tracer-=dt;if(tracer<=0)trc.visible=false;rtr-=dt;if(rtr<=0){trc2.visible=false;rfl.intensity=0}
   const k=Math.min(1,dt*10);
   W.zs.forEach((z,i)=>{const m=zm[i];if(!m)return;m.visible=z.hp>0&&Math.hypot(z.x-P.x,z.y-P.y)<45&&((z.f||0)===P.f||z.y>MAP||!!stairAt(z.x,z.y)||!!stairAt(P.x,P.y));if(!m.visible)return;mesh(m,z.x,z.y,hOf(z),1);m.rotation.y=Math.atan2(P.x-z.x,P.y-z.y)+Math.PI;const hd=m.userData.h,a=sway(i,t);hd.rotation.z=.12+a*1.5;hd.rotation.x=.22+Math.sin(t*1.7+i)*.05;walk(m,dt,t,i,1);m.rotation.x=-.12;m.rotation.z=a;m.position.y+=Math.abs(Math.sin(t*5.5+i*1.3))*.035*(m.userData.mv||0);if(P.dy>0&&P.kil&&P.kil.z===i)grabPose(m,hd,0)})
   if(bm){mesh(bm,W.boss.x,W.boss.y,hOf(W.boss),1);bm.rotation.y=W.boss.fa!==undefined?W.boss.fa:Math.atan2(P.x-W.boss.x,P.y-W.boss.y)+Math.PI;bossLight.position.set(bm.position.x,bm.position.y+2.6,bm.position.z);walk(bm,dt,t,3,2);if(STAGE!==2)bossLook(bm,dt,t);else{const u=bm.userData,md=W.boss.mode;bm.rotation.x=0;
@@ -1329,7 +1339,7 @@ function render(dt){
   $('hpf').style.width=P.hp+'%';$('hpf').style.background=P.hp>60?'#3cc04a':P.hp>30?'#e2c22c':'#d8231a';$('sbf').style.width=P.st+'%';$('sbf').style.background=P.ex?'#c84':'#4c8';
   $('s1').textContent=(mode===2&&!isHost?'ジャック':'ダニー')+'   '+(P.y>MAP?'屋外':(P.f+1)+'F')+'   '+(P.wp===1?'武器: ナイフ':'武器: 銃 (弾 '+P.am+')')+'   所持: '+(P.it.map(c=>NAMES[c]).join(' ')||'-');
   $('s2').textContent=DF().n+(mode===2?'   ':'')+(mode===2?(room?'オンライン: '+(others.length+1)+'人'+(isHost?' (ホスト)':'')+(others.length?'':' / 仲間を待っています'):'接続中…'):'');
-  $('car').textContent=(STAGE===1?'通用口: '+(W.pw?'開':'停電中')+'   ワゴン: '+['F','B','K'].map(c=>(W.dep[c]?'✔ ':'□ ')+({F:'ガソリン',B:'バッテリー',K:'キー'})[c]).join('  '):STAGE===2?obj2()+'   分かれ道 '+W.fk.map((_,i)=>W.rb[i]?'■':W.ln>i?'◆':'□').join('')+(P.sl?'   サーチライト熱 '+Math.round(W.heat/10*100)+'%'+(W.oh>0?' (オーバーヒート)':'')+'   '+slHint():''):'台帳: '+({0:'女主人が所持',3:'焼却',4:'床に落ちている',5:'祭壇の上'}[W.lh]||(W.lh===myH()?'あなたが持っている':'相棒が持っている'))+(W.lh===5?'   燭台 '+(W.ct[0]>0?'●':'○')+(W.ct[1]>0?'●':'○')+(W.bp>0?'  '+Math.floor(W.bp/5*100)+'%':''):''))+(lightOn?'':'   [ライトOFF]');
+  $('car').textContent=(STAGE===1?'通用口: '+(W.pw?'開':'停電中')+'   ワゴン: '+['F','B','K'].map(c=>(W.dep[c]?'✔ ':'□ ')+({F:'ガソリン',B:'バッテリー',K:'キー'})[c]).join('  '):STAGE===2?obj2()+'   分かれ道 '+W.fk.map((_,i)=>W.rb[i]?'■':W.ln>i?'◆':'□').join('')+(P.sl?'   '+slHint():''):'台帳: '+({0:'女主人が所持',3:'焼却',4:'床に落ちている',5:'祭壇の上'}[W.lh]||(W.lh===myH()?'あなたが持っている':'相棒が持っている'))+(W.lh===5?'   燭台 '+(W.ct[0]>0?'●':'○')+(W.ct[1]>0?'●':'○')+(W.bp>0?'  '+Math.floor(W.bp/5*100)+'%':''):''))+(lightOn?'':'   [ライトOFF]');
   $('cr').style.opacity=.45+.55*aim;$('cr').style.color=aim>.5?'#f66':'#fff';
   {const a=UIO?null:nearAct();$('ia').textContent=a?a.l:''}
   $('msg').style.opacity=mt>0?1:0;MT2-=dt;if(MT2<=0){MT2=.1;drawMap()}$('el').style.opacity=edgeDir>0?.8:0;$('er').style.opacity=edgeDir<0?.8:0;$('lk').textContent=started&&!locked&&!ovMode?'画面をクリックするとマウスが固定され、端で止まらずに視点を回せます(Escで解除)':'';
