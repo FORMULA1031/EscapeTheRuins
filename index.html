@@ -91,7 +91,7 @@ addEventListener('error',e=>{const m=document.getElementById('msg');m.style.opac
 const SNAP='vec2 ps1g=vec2(256.,192.);gl_Position.xy=floor(gl_Position.xy/gl_Position.w*ps1g+.5)/ps1g*gl_Position.w;';
 const DITH='{float q=(mod(gl_FragCoord.x,2.)+mod(gl_FragCoord.y,2.)*2.)/4.-.375;gl_FragColor.rgb=floor(gl_FragColor.rgb*20.+.5+q)/20.;}';
 for(const k of ['MeshLambertMaterial','MeshBasicMaterial']){const O=THREE[k];THREE[k]=class extends O{constructor(p){super(p);this.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n'+SNAP);sh.fragmentShader=sh.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\n'+DITH)}}}}
-const VERSION='4.8.1';let UIO=null,STAGE=1;
+const VERSION='4.9.0';let UIO=null,STAGE=1;
 const STG={1:{n:'STAGE 1 ― ホロウェイ・ハウス'},2:{n:'STAGE 2 ― ブラックパインの森'},3:{n:'STAGE 3 ― 湖畔のホロウェイ邸'}};
 const TH={1:{wall:0x5e3430,wain:0x3a2414,rail:0x24160c,door:0x4a2c18,door2:0x3c2414,cp:['#4a1014','#8a6a2a','#2a0608'],pat:'dia',wd:['#4a3220','#523824','#45301e','#4e3522'],pl:['THE HOLLOWAY HOUSE','EST. 1924  ·  ROOMS  ·  MEALS'],furn:'bed'},
  2:{wall:0x55645a,wain:0x2c3830,rail:0x1c241e,door:0x4a5048,door2:0x3a403a,cp:['#3c3c38','#5a5a52','#2a2a26'],pat:'chk',wd:['#4a4a46','#52524c','#46463f','#4e4e48'],pl:['MARROW CREEK','COUNTY SHERIFF'],furn:'desk'},
@@ -361,12 +361,12 @@ function obj2(){const solo=!others.length,F=W.fk.length,nrb=W.rb.filter(v=>v).le
   if(P.f===1){if(!read)return'目的: 小屋の地図台で、測量地図を解読する';if(allR)return'目的: 巻き上げ機を相棒と同時に固定する';if(W.ln>nrb)return'目的: 相棒が木に印を刻むのを待つ。生き物と扉に注意';return'目的: サーチライトで、矢印の先の白樺を照らす'}
   if(allR)return'目的: 崖下の留め具を相棒と同時に固定する';if(W.ln>nrb)return'目的: 光が差している白樺に、ナイフで印を刻む';return'目的: 相棒がランタンを灯すまで、化け物から逃げ延びる'}
 function pageFlip(){if(!AC)return;const n=AC.currentTime,s2=AC.createBufferSource();s2.buffer=NB||(NB=noise(3));const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=3200;bp.Q.value=.8;const g=AC.createGain();g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.12,n+.03);g.gain.exponentialRampToValueAtTime(.0001,n+.25);s2.connect(bp);bp.connect(g);g.connect(AC.destination);s2.start(n,Math.random()*2);s2.stop(n+.3)}
-function slHint(){const F=W.fk.length,nrb=W.rb.filter(v=>v).length,i=W.ln;if(!reqRead())return'まず地図台で測量地図を解読しよう';if(i>=F)return'すべての目印を見つけた';if(i>nrb||i!==nrb)return'相棒が木に印を刻むのを待とう';
+function slHint(){const F=W.fk.length,nrb=W.rb.filter(v=>v).length,i=W.ln;if(!reqRead())return'まず地図台で測量地図を解読しよう';if(i>=F&&nrb>=F)return'すべての目印を見つけた';if(i>nrb||i!==nrb)return'光が差した白樺 ― 相棒が印を刻むのを待とう';
   const k=W.fk[i],O=W.slO,dx=k.lx-O.x,dz=k.ly-O.z,dist=Math.hypot(dx,dz),fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),cr=fx*dz-fz*dx,dt2=(fx*dx+fz*dz)/dist,ang=Math.acos(Math.max(-1,Math.min(1,dt2)));
   const dir=ang<.12?'正面':ang>2.4?'後ろ':(cr<0?'← 左':'右 →');return'次の目印: '+dir+' 約'+Math.round(dist/5)*5+'m'}
 function forestActs(cand){const o=others[0],op=o&&o.presence,solo=!others.length,F=W.fk.length,nrb=W.rb.filter(v=>v).length,allR=nrb===F,pct=t=>Math.floor(Math.min(1,(P.hold||0)/t)*100)+'%';
   if(P.sl){cand(P.x,P.y,P.f,'[E] サーチライトから離れる',()=>{P.sl=0});return}
-  if(P.zsl||P.tk){if(P.tk)cand(P.x,P.y,P.f,solo?'':'トラックの中 ― 相棒を待っている',null);return}
+  if(P.zsl||P.tk){if(P.tk)cand(P.x,P.y,P.f,'[E] トラックから降りる   (相棒を待っている)',()=>{P.tk=0;say('トラックから降りた')});return}
   if(!W.cl)cand(W.bst.x,W.bst.y,0,solo?'高すぎて、ひとりでは登れない……崖の北側に古い登山道があるはずだ':(op&&op.bs&&P.role!=='c')?'[E長押し] 相棒を押し上げる':'[E長押し] 崖を登る(相棒に押し上げてもらう)',null);
   W.fk.forEach((k,i)=>{if(!W.rb[i])cand(k.lx,k.ly,0,W.ln>i?'[E長押し] ナイフで木に印を刻む   '+pct(2):'ランタンの下がった古い白樺 ― 火が消えている',null)});
   cand(W.tbl.x,W.tbl.y,1,!reqRead()?'[E長押し] 測量地図を解読する   '+Math.floor((W.dcp||0)/DCT*100)+'%':W.ln>=F?'地図台 ― すべての分かれ道を示した':'地図台 ― サーチライトで、地図の目印の白樺を探そう',null);
@@ -395,7 +395,8 @@ function alienSim(dt,ms){if(!W.al)return;
   const m1=ms.filter(m=>(m.p.f||0)===1);
   for(const a of W.al)if(a.st!==1)for(const b of W.al){if(b===a||b.st===1)continue;const dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);if(d<1.0){const k=(1.0-d)/2/(d||1);if(d<.001)a.x+=.05;else{a.x+=dx*k;a.y+=dy*k;b.x-=dx*k;b.y-=dy*k}push(a,.3);push(b,.3)}}
   for(const a of W.al){if(a.st===2){a.t-=dt;if(a.t<=0){a.st=1;a.part=0;a.hp=1}continue}if(a.st!==1)continue;
-    const ox=a.x,oy=a.y;act(a,DF().sp*.6,m1.length?99:0,.6,m1,dt);for(const b of W.al){if(b===a)continue;const dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy),R=b.st===1?.75:1.0;if(d<R){const k=(R-d)/(d||1);if(d<.001){a.x+=.05}else{a.x+=dx*k;a.y+=dy*k}}}push(a,.3);if((a.f||0)!==1||hOf(a)<FH-.5){a.f=1;a.x=W.cab.x;a.y=W.cab.y}const dx=a.x-ox,dy=a.y-oy;if(Math.hypot(dx,dy)>.002)a.fa=Math.atan2(-dx,-dy)}}
+    const ox=a.x,oy=a.y,asp=DF().sp*.6;act(a,asp,m1.length?99:0,.45,m1,dt);
+    if(a.sdT>0){a.sdT-=dt;const tp=m1[0]?m1[0].p:null,hx=tp?tp.x-a.x:-Math.sin(a.fa||0),hy=tp?tp.y-a.y:-Math.cos(a.fa||0),hl=Math.hypot(hx,hy)||1;a.x+=(-hy/hl)*a.sd*asp*.9*dt;a.y+=(hx/hl)*a.sd*asp*.9*dt;push(a,.45)}for(const b of W.al){if(b===a)continue;const dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy),R=b.st===1?.75:1.0;if(d<R){const k=(R-d)/(d||1);if(d<.001){a.x+=.05}else{a.x+=dx*k;a.y+=dy*k}}}push(a,.45);{const mvd=Math.hypot(a.x-ox,a.y-oy);a.stk=mvd<asp*dt*.3?(a.stk||0)+dt:0;if(a.stk>.3&&!(a.sdT>0)){a.sdT=1.1;a.sd=(a.sd||1)*-1;a.stk=0}}if((a.f||0)!==1||hOf(a)<FH-.5){a.f=1;a.x=W.cab.x;a.y=W.cab.y}const dx=a.x-ox,dy=a.y-oy;if(Math.hypot(dx,dy)>.002)a.fa=Math.atan2(-dx,-dy)}}
 function alienSync(L){const keep=new Set();for(let i=0;i+5<L.length;i+=6){const id=L[i];keep.add(id);let a=W.al.find(q=>q.id===id);if(!a){a={id,x:L[i+1],y:L[i+2],f:1};W.al.push(a)}a.tx=L[i+1];a.ty=L[i+2];a.st=L[i+3];a.part=L[i+4];a.fa=L[i+5]}
   W.al=W.al.filter(a=>keep.has(a.id))}
 function alienCry(v,pan){if(!AC||v<.02)return;const n=AC.currentTime,bus=sndOut(pan),f0=700+Math.random()*300;for(const k of[1,1.47]){const o=AC.createOscillator(),lf=AC.createOscillator(),lg=AC.createGain(),bp=AC.createBiquadFilter(),g=AC.createGain();
@@ -469,11 +470,12 @@ function forestScene(box,LM){scene.fog.density=.04;const o3=new THREE.Object3D()
   {const g=new THREE.Group(),dr=C(.25,.25,.6,0x5a4a3a,10);dr.rotation.x=Math.PI/2;dr.position.y=.8;g.add(dr,at(B(.44,.8,.8,0x3a2a1a),0,.4,0),at(B(.05,.3,.05,0x777777),.25,1.0,.35));g.position.set(W.win.x-.35,yb,W.win.y);root.add(g)}
   for(const dx of[-3,3]){const L=new THREE.PointLight(0xffb070,.8,9);L.position.set(C0.x+dx,yb+2.8,C0.y);root.add(L)}W.alM={};
   {const g=new THREE.Group();g.add(at(B(.08,2.4,1.7,0x4a3020),0,1.2,.85),at(B(.1,.1,.1,0x888866),.06,1.15,1.5));g.position.set(XS[9],yb,C0.y-.85);root.add(g);W.cdM=g}
-  W.lnM=W.fk.map(k=>{const g=new THREE.Group();g.add(at(C(.32,.46,9,0xcfc8b8,8),0,4.5,0));for(let i=0;i<7;i++)g.add(at(B(.5,.07+Math.random()*.06,.5,0x1a1814),0,.7+i*1.1+Math.random()*.4,0));
+  const GLT=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');if(x&&x.createRadialGradient){const gr=x.createRadialGradient(32,32,1,32,32,32);gr.addColorStop(0,'rgba(255,245,200,1)');gr.addColorStop(.35,'rgba(255,220,140,.55)');gr.addColorStop(1,'rgba(255,200,120,0)');x.fillStyle=gr;x.fillRect(0,0,64,64)}return new THREE.CanvasTexture(c)})();
+  W.lnM=W.fk.map(k=>{const g=new THREE.Group(),tr=C(.32,.46,9,0xcfc8b8,8);tr.material=tr.material.clone();tr.position.y=4.5;g.add(tr);for(let i=0;i<7;i++)g.add(at(B(.5,.07+Math.random()*.06,.5,0x1a1814),0,.7+i*1.1+Math.random()*.4,0));
     g.add(at(C(.05,.08,1.4,0xb8b0a0,5),0,2.75,.75));g.children[g.children.length-1].rotation.x=Math.PI/2.4;g.add(at(B(.02,.35,.02,0x222222),0,2.45,1.3));
     const gl=new THREE.Mesh(geo('lnb',()=>new THREE.BoxGeometry(.16,.22,.16)),new THREE.MeshBasicMaterial({color:0x332211}));gl.position.set(0,2.18,1.3);g.add(gl);
     const rb=new THREE.Group();for(const r of[.7,-.7]){const c=at(B(.05,.5,.02,0xf0e2bc,0x302010),0,1.35,.42);c.rotation.z=r;rb.add(c)}rb.visible=false;g.add(rb);
-    const L=new THREE.PointLight(0xffa040,0,12);L.position.set(0,2.2,1.3);g.add(L);g.position.set(k.lx,0,k.ly);g.rotation.y=Math.atan2(k.cx-k.lx,k.cy-k.ly);root.add(g);return{g,gl,rb,L}});
+    const L=new THREE.PointLight(0xffa040,0,12);L.position.set(0,2.2,1.3);g.add(L);g.position.set(k.lx,0,k.ly);g.rotation.y=Math.atan2(k.cx-k.lx,k.cy-k.ly);root.add(g);const bc=new THREE.Sprite(new THREE.SpriteMaterial({map:GLT,transparent:true,depthWrite:false,fog:false,blending:THREE.AdditiveBlending}));bc.scale.set(3.2,3.2,1);bc.position.set(0,9.6,0);bc.visible=false;g.add(bc);return{g,gl,rb,L,tr,bc}});
   {const g=new THREE.Group(),c=0x6a3a22;g.add(at(B(4.6,.55,1.9,c),0,.75,0),at(B(1.6,.9,1.84,c),1.0,1.45,0),at(B(1.5,.5,1.86,0x14181c),1.0,1.55,0),at(B(2.6,.5,.08,c),-1.0,1.25,.92),at(B(2.6,.5,.08,c),-1.0,1.25,-.92),at(B(.08,.5,1.9,c),-2.3,1.25,0));
     for(const[x,z]of[[1.5,.95],[1.5,-.95],[-1.5,.95],[-1.5,-.95]]){const wl=C(.38,.38,.26,0x111111,10);wl.rotation.x=Math.PI/2;wl.position.set(x,.38,z);g.add(wl)}g.position.set(W.trk.x,0,W.trk.y);root.add(g)}
   {const g=new THREE.Group();for(let i=0;i<6;i++){const l=C(.3,.3,4,0x4a3422,8);l.rotation.z=Math.PI/2;l.position.set(0,.3+Math.floor(i/3)*.55,(i%3)*.62-(Math.floor(i/3)?-.3:0));g.add(l)}g.position.set(W.trk.x+.5,0,W.trk.y-3.4);root.add(g)}
@@ -489,7 +491,7 @@ function forestScene(box,LM){scene.fog.density=.04;const o3=new THREE.Object3D()
   {const m=new THREE.Mesh(new THREE.ConeGeometry(5.6,40,14,1,true),new THREE.MeshBasicMaterial({color:0xfff0c8,transparent:true,opacity:.07,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));m.visible=false;root.add(m);W.slC=m}
   {const mk=(col,sz)=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');if(x&&x.fillRect){x.fillStyle=col;x.strokeStyle='#000';x.lineWidth=5;x.beginPath();x.moveTo(32,4);x.lineTo(58,32);x.lineTo(32,60);x.lineTo(6,32);x.closePath();x.stroke();x.fill()}
      const t2=new THREE.CanvasTexture(c),m=new THREE.Sprite(new THREE.SpriteMaterial({map:t2,depthTest:false,depthWrite:false,fog:false,sizeAttenuation:false,transparent:true}));m.scale.set(sz,sz,1);m.renderOrder=999;m.visible=false;root.add(m);return m};
-   W.mkP=mk('#4aa8ff',.045);W.mkB=mk('#ff3020',.05);W.mkT=mk('#ffd040',.07)}
+   W.mkP=mk('#4aa8ff',.045);W.mkB=mk('#ff3020',.05);W.mkT=mk('#ffd040',.07);W.mkW=mk('#50e070',.06)}
   {const dirt=LM(0x3a2e1e),mkPath=(cells)=>{const g=new THREE.Group();for(let i=0;i<cells.length;i++){const a=cc((cells[i]/N)|0,cells[i]%N);g.add(at(B(2.2,.02,2.2,0x3a2e1e),a.x,.025,a.y));if(i+1<cells.length){const b=cc((cells[i+1]/N)|0,cells[i+1]%N),L=Math.hypot(b.x-a.x,b.y-a.y),m=new THREE.Mesh(geo('dp',()=>new THREE.BoxGeometry(1,1,1)),dirt);m.scale.set(Math.abs(b.x-a.x)>.1?L:2.0,.02,Math.abs(b.y-a.y)>.1?L:2.0);m.position.set((a.x+b.x)/2,.03,(a.y+b.y)/2);g.add(m)}}root.add(g);return g};
    const deg=k=>W.adj[k].filter(j=>j<NN).length,signs=(cells,col)=>{const g=new THREE.Group();for(let i=0;i<cells.length-1;i++){const k=cells[i];if(deg(k)<3)continue;const a=cc((k/N)|0,k%N),b=cc((cells[i+1]/N)|0,cells[i+1]%N),dx=Math.sign(Math.round(b.x-a.x)),dz=Math.sign(Math.round(b.y-a.y)),px=dz,pz=-dx;
       const s2=new THREE.Group();s2.add(at(C(.05,.06,1.7,0x3a2a1a,6),0,.85,0));const bd=new THREE.Group();bd.add(at(B(.8,.22,.05,col),.25,0,0));const tip=at(B(.2,.2,.05,col),.66,0,0);tip.rotation.z=Math.PI/4;bd.add(tip);bd.position.y=1.5;s2.add(bd);
@@ -501,14 +503,17 @@ function forestScene(box,LM){scene.fog.density=.04;const o3=new THREE.Object3D()
   W.logM=[0,1].map(()=>{const m=C(.38,.42,4.6,0x3a2818,8);m.visible=false;root.add(m);return m});
   for(const n of W.notes){const q=new THREE.Group(),pp=B(.24,.006,.32,0xe6dcc2);pp.position.y=.012;pp.rotation.y=n.i*.9;q.add(pp);const gl=new THREE.Mesh(geo('spk2',()=>new THREE.OctahedronGeometry(.075,0)),SPM);gl.scale.setScalar(.6);gl.position.y=.32;q.add(gl);q.position.set(n.x,n.f*FH+(n.req?.87:0),n.y);root.add(q);n.gl=gl}}
 function forestRender(dt,t){if(!W.forest)return;alienRender(dt,t);
-  {const j=W.fk.findIndex((k,i)=>W.ln>i&&!W.rb[i]);if(j>=0){const k=W.fk[j];W.spotL.intensity=5+Math.sin(t*2.2)*.6;W.spotL.position.set(k.lx,15,k.ly);W.spotL.target.position.set(k.lx,0,k.ly);W.spotD.visible=true;W.spotD.position.set(k.lx,.06,k.ly);W.spotD.material.opacity=.75+Math.sin(t*2.2)*.15}else{W.spotL.intensity=0;W.spotD.visible=false}}if(bm)bm.visible=!bossDormant();
+  {const j=W.fk.findIndex((k,i)=>W.ln>i&&!W.rb[i]);if(j>=0){const k=W.fk[j];W.spotL.intensity=7+Math.sin(t*2.2)*.8;W.spotL.position.set(k.lx,15,k.ly);W.spotL.target.position.set(k.lx,0,k.ly);W.spotD.visible=true;W.spotD.position.set(k.lx,.06,k.ly);W.spotD.material.opacity=.75+Math.sin(t*2.2)*.15}else{W.spotL.intensity=0;W.spotD.visible=false}}if(bm)bm.visible=!bossDormant();
   {const on=!!P.sl;W.canopy.forEach(m=>m.visible=!on);const o=others[0],op=o&&o.presence;W.mkP.visible=on&&!!op&&op.al!==0;if(W.mkP.visible)W.mkP.position.set(+op.x||0,(+op.f||0)*FH+2.6,+op.y||0);
-   W.mkB.visible=on;W.mkB.position.set(W.boss.x,4.4,W.boss.y);const F=W.fk.length,nrb=W.rb.filter(v=>v).length,ti=W.ln;let tg=on&&reqRead()&&ti<F&&ti===nrb?W.fk[ti]:null;W.mkT.visible=!!tg;
+   W.mkB.visible=on;W.mkB.position.set(W.boss.x,4.4,W.boss.y);const F=W.fk.length,nrb=W.rb.filter(v=>v).length,ti=W.ln,lit=W.fk.findIndex((k,i)=>W.ln>i&&!W.rb[i]);let tg=on&&reqRead()?(lit>=0?W.fk[lit]:ti<F&&ti===nrb?W.fk[ti]:null):null;W.mkT.visible=!!tg;
+   {const allR=nrb===F,show=allR&&W.cl&&!W.zip&&others.length>0;W.mkW.visible=show&&(P.f===1||P.f===0);if(W.mkW.visible){const q=P.f===1?W.win:W.anc;W.mkW.position.set(q.x,(P.f===1?FH:0)+2.2+Math.sin(t*4)*.15,q.y)}
+    if(allR&&!W.allSaid){W.allSaid=1;say(!others.length?'すべての印を刻んだ! 伐採キャンプのトラックへ向かおう':P.f===1?'印がそろった! 緑の目印の巻き上げ機を、相棒と同時に固定しよう':'印がそろった! 崖の下の、緑の目印の留め具へ戻ろう')}}
    const el=$('sla');if(tg){W.mkT.position.set(tg.lx,7+Math.sin(t*4)*.4,tg.ly);const v=new THREE.Vector3(tg.lx,1.5,tg.ly).project(cam),w2=innerWidth,h2=innerHeight;let sx=v.x,sy=-v.y;const behind=v.z>1;if(behind){sx=-sx;sy=-sy}
      el.style.display='block';if(!behind&&Math.abs(sx)<.85&&Math.abs(sy)<.85){el.textContent='▼';el.style.transform='translate('+((sx+1)/2*w2-30)+'px,'+((sy+1)/2*h2-150+Math.sin(t*5)*10)+'px)'}
      else{const ang=Math.atan2(sy*h2,sx*w2),R=Math.min(w2,h2)*.36;el.textContent='➤';el.style.transform='translate('+(w2/2+Math.cos(ang)*R-40)+'px,'+(h2/2+Math.sin(ang)*R-50)+'px) rotate('+ang+'rad)'}}
    else el.style.display='none'}
-  W.lnM.forEach((m,i)=>{const on=W.ln>i;m.gl.material.color.setHex(on?0xffc060:0x332211);m.L.intensity=on?1.1+Math.sin(t*9+i)*.12:0;m.rb.visible=!!W.rb[i]});
+  const act2=W.fk.findIndex((k,i)=>W.ln>i&&!W.rb[i]);W.lnM.forEach((m,i)=>{const done=!!W.rb[i],on=W.ln>i&&!done,hot=i===act2;m.gl.material.color.setHex(on?0xffc060:0x221a12);m.L.intensity=on?(hot?2.2:1.1)+Math.sin(t*9+i)*.15:0;m.rb.visible=done;
+    m.tr.material.color.setHex(done?0x4e463c:0xcfc8b8);if(m.tr.material.emissive)m.tr.material.emissive.setHex(hot?(Math.sin(t*3)>0?0x5a4a20:0x3a3014):0);m.bc.visible=hot;if(hot){const sc=3+Math.sin(t*3)*.5;m.bc.scale.set(sc,sc,1)}});
   W.slM.visible=false;W.pathT.visible=W.signT.visible=mode!==2;W.rampM.visible=mode!==2;W.trailRk.visible=mode===2;W.cdM.rotation.y=W.dr?0:-1.35;W.ropeM.visible=!!W.zip;
   W.logM.forEach((m,i)=>{const g=W.logs[i];m.visible=!!g;if(g){m.position.set(g.x,.4,g.y);m.rotation.set(g.o?Math.PI/2:0,0,g.o?0:Math.PI/2)}});
   let sl=null;if(P.sl)sl={a:P.yaw,p:P.pit};else{const o=others.find(o=>o.presence.sl);if(o)sl={a:+o.presence.a||0,p:+o.presence.pt||0}}
