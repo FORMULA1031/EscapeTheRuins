@@ -62,7 +62,7 @@ body.cine .h,body.cine #mm{display:none}
 <div class="h" id="cr">+</div>
 <div class="h" id="car"></div>
 <div class="h" id="msg"></div><div class="h" id="el" style="left:8px;top:50%;font-size:34px;opacity:0">◀</div><div class="h" id="er" style="right:8px;top:50%;font-size:34px;opacity:0">▶</div><div class="h" id="lk" style="bottom:88px;left:50%;transform:translateX(-50%);font-size:13px;opacity:.8"></div>
-<div class="h" id="kh"><b>操作</b><br>WASD 移動 / Shift ダッシュ<br>マウス・矢印キー 視点<br>ホイール・Q 武器切替<br>右クリック長押し 構え<br>左クリック・Space 攻撃<br>E 調べる・使う / F ライト<br>Esc メニュー</div><div class="h" id="ia" style="bottom:58px;left:50%;transform:translateX(-50%);font-size:17px;color:#f0e6b0"></div>
+<div class="h" id="kh"><b>操作</b><br>WASD 移動 / Shift ダッシュ<br>マウス・矢印キー 視点<br>ホイール・Q 武器切替<br>右クリック長押し・Z 構え<br>左クリック・Space・X 攻撃<br>E 調べる・使う / F ライト<br>Esc メニュー</div><div class="h" id="ia" style="bottom:58px;left:50%;transform:translateX(-50%);font-size:17px;color:#f0e6b0"></div>
 <div id="bl" style="position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(90,0,0,0) 25%,rgba(120,0,0,.92) 100%)"></div>
 <div id="sla" style="position:fixed;left:0;top:0;pointer-events:none;display:none;font:bold 96px sans-serif;line-height:1;color:#ffd040;text-shadow:0 0 14px #000,0 0 4px #000,0 0 2px #000;z-index:5;transform-origin:40px 50px"></div>
 <div id="fd" style="position:fixed;inset:0;pointer-events:none;opacity:0;background:#000"></div>
@@ -79,7 +79,7 @@ body.cine .h,body.cine #mm{display:none}
 <p>1997年、オレゴンの山奥。嵐で車を失ったダニーとジャックは、古いホテル「ホロウェイ・ハウス」に迷い込んだ。ここでは死んだ客が永遠に滞在し続け、女主人イヴリンの使用人たちが館を守っている。各ステージの「主」に銃は効かない。<br>1・3 女主人イヴリン:見つめ続けると背後に現れる / 2 森の化け物(分かれ道の木にナイフで印を刻んで道を確保):行く手で枯れ木に化けて待ち伏せし、木を倒して道をふさぐ。銃でわずかに怯み、強い光に弱い</p>
 <p><b>ステージ</b> 1 ホテルから脱出する / 2 迷いの森を抜ける(崖の上と下で分担) / 3 女主人から台帳を奪い、燃やす(タイトルで選べる)</p>
 <p><b>ステージ1の目的</b> 裏のワゴンに<b>ガソリン・バッテリー・キー</b>を積んで脱出する。<br>ヒューズで発電機を動かす → 通用口が開き、充電器が使える<br>携行缶は燃料タンクで満たす / バッテリーは充電器へ / キーはフロントの金庫(番号は館の資料に)</p>
-<p><b>操作</b> WASD 移動 / Shift 走る / マウス 視点 / ホイール・Q 武器切替<br>右クリック 構える / 左クリック 攻撃 / E 調べる / F ライト / Esc メニュー</p>
+<p><b>操作</b> WASD 移動 / Shift 走る / マウス 視点 / ホイール・Q 武器切替<br>右クリック・Z 構える / 左クリック・Space・X 攻撃 / 矢印キー 視点 / E 調べる / F ライト / Esc メニュー</p>
 <p><b>協力プレイ</b> 同じルームコードで合流。倒れた相棒のそばに5秒いれば蘇生できる。</p>
 <button id="b4">もどる</button></div>
 </div>
@@ -91,7 +91,7 @@ addEventListener('error',e=>{const m=document.getElementById('msg');m.style.opac
 const SNAP='vec2 ps1g=vec2(256.,192.);gl_Position.xy=floor(gl_Position.xy/gl_Position.w*ps1g+.5)/ps1g*gl_Position.w;';
 const DITH='{float q=(mod(gl_FragCoord.x,2.)+mod(gl_FragCoord.y,2.)*2.)/4.-.375;gl_FragColor.rgb=floor(gl_FragColor.rgb*20.+.5+q)/20.;}';
 for(const k of ['MeshLambertMaterial','MeshBasicMaterial']){const O=THREE[k];THREE[k]=class extends O{constructor(p){super(p);this.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n'+SNAP);sh.fragmentShader=sh.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\n'+DITH)}}}}
-const VERSION='4.7.0';let UIO=null,STAGE=1;
+const VERSION='4.8.0';let UIO=null,STAGE=1;
 const STG={1:{n:'STAGE 1 ― ホロウェイ・ハウス'},2:{n:'STAGE 2 ― ブラックパインの森'},3:{n:'STAGE 3 ― 湖畔のホロウェイ邸'}};
 const TH={1:{wall:0x5e3430,wain:0x3a2414,rail:0x24160c,door:0x4a2c18,door2:0x3c2414,cp:['#4a1014','#8a6a2a','#2a0608'],pat:'dia',wd:['#4a3220','#523824','#45301e','#4e3522'],pl:['THE HOLLOWAY HOUSE','EST. 1924  ·  ROOMS  ·  MEALS'],furn:'bed'},
  2:{wall:0x55645a,wain:0x2c3830,rail:0x1c241e,door:0x4a5048,door2:0x3a403a,cp:['#3c3c38','#5a5a52','#2a2a26'],pat:'chk',wd:['#4a4a46','#52524c','#46463f','#4e4e48'],pl:['MARROW CREEK','COUNTY SHERIFF'],furn:'desk'},
@@ -326,7 +326,7 @@ function forestSim(dt,ms){alienSim(dt,ms||[]);if(mode===2&&others.length&&(!P.al
   let sl=null;if(P.sl)sl={a:P.yaw,p:P.pit,mr:reqRead()};else{const o=others.find(o=>o.presence.sl);if(o)sl={a:+o.presence.a||0,p:+o.presence.pt||0,mr:!!o.presence.mr}}
   W.oh=0;W.heat=0;{const b=W.boss;b.slI=(b.slI||0)-dt;let hitB=false;
   if(sl){const d=slDir(sl.a,sl.p),O=W.slO,vx=b.x-O.x,vy=1.6-O.y,vz=b.y-O.z,L=Math.hypot(vx,vy,vz);
-    {const i=W.ln,nrb=W.rb.filter(v=>v).length;if(sl.mr&&i<W.fk.length&&i===nrb){const k=W.fk[i],mx=k.lx-O.x,my=1.5-O.y,mz=k.ly-O.z,ml=Math.hypot(mx,my,mz);if((mx*d.x+my*d.y+mz*d.z)/ml>.992){W.ln++;say('目印の白樺を照らした! 森の中で、分かれ道のランタンが灯った')}}}
+    {const i=W.ln,nrb=W.rb.filter(v=>v).length;if(sl.mr&&i<W.fk.length&&i===nrb){const k=W.fk[i],mx=k.lx-O.x,my=1.5-O.y,mz=k.ly-O.z,ml=Math.hypot(mx,my,mz);if((mx*d.x+my*d.y+mz*d.z)/ml>.992){W.ln++;say(P.f===0?'森の中で、分かれ道のランタンが灯った! 矢印の方向へ向かおう':'目印の白樺を照らした! 森の中で、分かれ道のランタンが灯った')}}}
     if(L<80&&(vx*d.x+vy*d.y+vz*d.z)/L>.985&&!(b.slI>0)){hitB=true;b.slT=(b.slT||0)+dt;if(!(b.stun>0))say('サーチライトの光に、化け物が動けなくなった!');b.stun=Math.max(b.stun||0,.5);b.chase=0;
       if(b.slT>=4){b.slT=0;b.slI=6;b.stun=0;say('化け物が光に慣れた……しばらくサーチライトが効かない')}}}
   if(!hitB)b.slT=Math.max(0,(b.slT||0)-dt*.5)}
@@ -355,11 +355,11 @@ function forestLocal(dt){if(STAGE!==2||!W||!W.forest)return;updDyn();P.busy=0;P.
 function obj2(){const solo=!others.length,F=W.fk.length,nrb=W.rb.filter(v=>v).length,allR=nrb===F,read=reqRead();
   if(P.tk)return'目的: 相棒がトラックに乗るのを待つ';
   if(solo){if(!W.v1&&P.f===0&&!allR)return'目的: 崖の北側の古い登山道から、監視塔の小屋へ';if(!read)return'目的: 監視塔の小屋の地図台で、測量地図を解読する';if(W.ln<F)return'目的: 小屋の地図台で、地図と森を照らし合わせる';
-    if(!allR)return P.f===1?'目的: 登山道を下り、ランタンの灯った分かれ道へ':'目的: ランタンの下がった木に、ナイフで印を刻む('+nrb+'/'+F+')';return'目的: 伐採キャンプのトラックへ'}
+    if(!allR)return P.f===1?'目的: 登山道を下り、ランタンの灯った分かれ道へ':'目的: 矢印の先の白樺に、ナイフで印を刻む('+nrb+'/'+F+')';return'目的: 伐採キャンプのトラックへ'}
   if(!W.cl)return'目的: 崖の下で2人そろい、1人を押し上げる';
   if(W.zip&&P.f===0)return'目的: 木の印をたどってトラックへ';
   if(P.f===1){if(!read)return'目的: 小屋の地図台で、測量地図を解読する';if(allR)return'目的: 巻き上げ機を相棒と同時に固定する';if(W.ln>nrb)return'目的: 相棒が木に印を刻むのを待つ。生き物と扉に注意';return'目的: サーチライトで、矢印の先の白樺を照らす'}
-  if(allR)return'目的: 崖下の留め具を相棒と同時に固定する';if(W.ln>nrb)return'目的: ランタンの灯った木へ向かい、ナイフで印を刻む';return'目的: 相棒がランタンを灯すまで、化け物から逃げ延びる'}
+  if(allR)return'目的: 崖下の留め具を相棒と同時に固定する';if(W.ln>nrb)return'目的: 矢印の先の、ランタンが灯った白樺にナイフで印を刻む';return'目的: 相棒がランタンを灯すまで、化け物から逃げ延びる'}
 function pageFlip(){if(!AC)return;const n=AC.currentTime,s2=AC.createBufferSource();s2.buffer=NB||(NB=noise(3));const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=3200;bp.Q.value=.8;const g=AC.createGain();g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.12,n+.03);g.gain.exponentialRampToValueAtTime(.0001,n+.25);s2.connect(bp);bp.connect(g);g.connect(AC.destination);s2.start(n,Math.random()*2);s2.stop(n+.3)}
 function slHint(){const F=W.fk.length,nrb=W.rb.filter(v=>v).length,i=W.ln;if(!reqRead())return'まず地図台で測量地図を解読しよう';if(i>=F)return'すべての目印を見つけた';if(i>nrb||i!==nrb)return'相棒が木に印を刻むのを待とう';
   const k=W.fk[i],O=W.slO,dx=k.lx-O.x,dz=k.ly-O.z,dist=Math.hypot(dx,dz),fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),cr=fx*dz-fz*dx,dt2=(fx*dx+fz*dz)/dist,ang=Math.acos(Math.max(-1,Math.min(1,dt2)));
@@ -499,8 +499,9 @@ function forestScene(box,LM){scene.fog.density=.04;const o3=new THREE.Object3D()
   for(const n of W.notes){const q=new THREE.Group(),pp=B(.24,.006,.32,0xe6dcc2);pp.position.y=.012;pp.rotation.y=n.i*.9;q.add(pp);const gl=new THREE.Mesh(geo('spk2',()=>new THREE.OctahedronGeometry(.075,0)),SPM);gl.scale.setScalar(.6);gl.position.y=.32;q.add(gl);q.position.set(n.x,n.f*FH+(n.req?.87:0),n.y);root.add(q);n.gl=gl}}
 function forestRender(dt,t){if(!W.forest)return;alienRender(dt,t);if(bm)bm.visible=!bossDormant();
   {const on=!!P.sl;W.canopy.forEach(m=>m.visible=!on);const o=others[0],op=o&&o.presence;W.mkP.visible=on&&!!op&&op.al!==0;if(W.mkP.visible)W.mkP.position.set(+op.x||0,(+op.f||0)*FH+2.6,+op.y||0);
-   W.mkB.visible=on;W.mkB.position.set(W.boss.x,4.4,W.boss.y);const F=W.fk.length,nrb=W.rb.filter(v=>v).length,ti=W.ln,tg=on&&reqRead()&&ti<F&&ti===nrb?W.fk[ti]:null;W.mkT.visible=!!tg;
-   const el=$('sla');if(tg){W.mkT.position.set(tg.lx,7+Math.sin(t*4)*.4,tg.ly);const v=new THREE.Vector3(tg.lx,1.5,tg.ly).project(cam),w2=innerWidth,h2=innerHeight;let sx=v.x,sy=-v.y;const behind=v.z>1;if(behind){sx=-sx;sy=-sy}
+   W.mkB.visible=on;W.mkB.position.set(W.boss.x,4.4,W.boss.y);const F=W.fk.length,nrb=W.rb.filter(v=>v).length,ti=W.ln;let tg=on&&reqRead()&&ti<F&&ti===nrb?W.fk[ti]:null;
+   if(!on&&P.f===0&&P.al&&!P.zsl&&!P.tk){const j=W.fk.findIndex((k,i)=>W.ln>i&&!W.rb[i]);if(j>=0){const k=W.fk[j];if(Math.hypot(P.x-k.lx,P.y-k.ly)>3.5)tg=k}}W.mkT.visible=!!tg;
+   const el=$('sla');if(tg){W.mkT.position.set(tg.lx,(on?7:4)+Math.sin(t*4)*.4,tg.ly);const v=new THREE.Vector3(tg.lx,1.5,tg.ly).project(cam),w2=innerWidth,h2=innerHeight;let sx=v.x,sy=-v.y;const behind=v.z>1;if(behind){sx=-sx;sy=-sy}
      el.style.display='block';if(!behind&&Math.abs(sx)<.85&&Math.abs(sy)<.85){el.textContent='▼';el.style.transform='translate('+((sx+1)/2*w2-30)+'px,'+((sy+1)/2*h2-150+Math.sin(t*5)*10)+'px)'}
      else{const ang=Math.atan2(sy*h2,sx*w2),R=Math.min(w2,h2)*.36;el.textContent='➤';el.style.transform='translate('+(w2/2+Math.cos(ang)*R-40)+'px,'+(h2/2+Math.sin(ang)*R-50)+'px) rotate('+ang+'rad)'}}
    else el.style.display='none'}
@@ -1059,7 +1060,7 @@ function grabLedger(ev){W.lh=myH();W.lhG=performance.now()+1500;if(!isHost)queue
 function dialClick(){if(!AC)return;const n=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=2400;g.gain.setValueAtTime(.06,n);g.gain.exponentialRampToValueAtTime(.0001,n+.03);o.connect(g);g.connect(AC.destination);o.start(n);o.stop(n+.04)}
 const holderPos=()=>{if(W.lh===1)return isHost?P:(hostPeer?{x:+hostPeer.presence.x||0,y:+hostPeer.presence.y||0,f:+hostPeer.presence.f||0}:null);if(W.lh===2){if(!isHost)return P;const o=others[0];return o?{x:+o.presence.x||0,y:+o.presence.y||0,f:+o.presence.f||0}:null}return null};
 function stagePz(z){const nw=performance.now();
-  if(STAGE===2&&W.forest){const pcl=W.cl,pln=W.ln;W.cl=+z[0]||0;W.ln=Math.max(+z[1]||0,isHost?0:W.ln*0+(+z[1]||0));W.rb=W.rb.map((v,i)=>v||((z[2]>>i)&1));if(!(W.drG>performance.now()))W.dr=+z[3]||0;W.lp=(+z[4]||0)/10;W.zip=+z[5]||0;W.heat=(+z[6]||0)/10;W.oh=z[7]?1:0;W.logs=[];for(let i=8;i+2<z.length;i+=3)W.logs.push({x:z[i],y:z[i+1],o:z[i+2],t:1});if(W.ln>pln&&P.f===0)say('森の中で、分かれ道のランタンが灯った!');if(!pcl&&W.cl===1){crash(.5);say('相棒が崖の上に登った……森の奥で、木が裂けるような音がした')}}
+  if(STAGE===2&&W.forest){const pcl=W.cl,pln=W.ln;W.cl=+z[0]||0;W.ln=Math.max(+z[1]||0,isHost?0:W.ln*0+(+z[1]||0));W.rb=W.rb.map((v,i)=>v||((z[2]>>i)&1));if(!(W.drG>performance.now()))W.dr=+z[3]||0;W.lp=(+z[4]||0)/10;W.zip=+z[5]||0;W.heat=(+z[6]||0)/10;W.oh=z[7]?1:0;W.logs=[];for(let i=8;i+2<z.length;i+=3)W.logs.push({x:z[i],y:z[i+1],o:z[i+2],t:1});if(W.ln>pln&&P.f===0)say('森の中で、分かれ道のランタンが灯った! 矢印の方向へ向かおう');if(!pcl&&W.cl===1){crash(.5);say('相棒が崖の上に登った……森の奥で、木が裂けるような音がした')}}
   if(STAGE===3&&W.cand){if(!(W.lhG>nw)){const nl=+z[0]||0;if(nl===0&&W.lh!==0&&W.lh!==3)say('女主人が台帳を取り戻した…');W.lh=nl}W.ldp={x:+z[1]||0,y:+z[2]||0,f:+z[3]||0};W.ct=[z[4]?1:0,z[5]?1:0];W.bp=(+z[6]||0)/10}}
 function stageSim(dt,ms){
   if(false){W.rnT=(W.rnT||0)-dt;if(W.rnT<=0){W.rnT=.5;if(P.rn&&P.al)heard(P,10);for(const o of others){const q=o.presence;if(q.rn&&q.al)heard({x:+q.x||0,y:+q.y||0,f:+q.f||0},10)}}
@@ -1176,7 +1177,7 @@ function tick(dt){
     if(f||s){const l=Math.hypot(f,s),sy=Math.sin(P.yaw),cy=Math.cos(P.yaw);P.x+=((-sy*f+cy*s)/l)*sv*dt;P.y+=((-cy*f-sy*s)/l)*sv*dt;push(P,.4)}
     P.st=run?P.st-28*dt:Math.min(100,P.st+((f||s)?12:20)*dt);if(P.st<=0){P.st=0;P.ex=1}if(P.ex&&P.st>=30)P.ex=0;
     jailTick(dt);forestLocal(dt);P.tx=0;P.hc=-1;if(keys.KeyE&&!UIO&&!P.jail){if(STAGE===2&&W.ph2&&P.f===(W.con.f||0)&&Math.hypot(P.x-W.con.x,P.y-W.con.y)<2)P.tx=1;if(STAGE===3&&W.lh===5&&P.f===0)W.cand.forEach((c,i)=>{if(Math.hypot(P.x-c.x,P.y-c.y)<1.8)P.hc=i})}
-    if((keys.Space||keys.Mouse)&&!P.tx&&P.hc<0&&!P.busy){if(P.wp!==1){if(P.cd<=0)shoot()}else if((P.kcd||0)<=0)knife()}
+    if((keys.Space||keys.Mouse||keys.KeyX)&&!P.tx&&P.hc<0&&!P.busy){if(P.wp!==1){if(P.cd<=0)shoot()}else if((P.kcd||0)<=0)knife()}
     for(let i=W.items.length-1;i>=0;i--){const t=W.items[i];if(near(P,t,1.4)){W.items.splice(i,1);P.it.push(t.t);if(!isHost){pend.add(t.id);queue('i',t.id)}say(PICK[t.t]||NAMES[t.t]+'を手に入れた')}}
     for(let i=W.ammo.length-1;i>=0;i--){const t=W.ammo[i];if(near(P,t,1.4)){W.ammo.splice(i,1);P.am+=3;if(!isHost){pend.add(t.id);queue('m',t.id)}say('弾を拾った')}}
     {const dl=P.it.filter(c=>'FBK'.includes(c));if(P.f===0&&Math.hypot(P.x-car.x,P.y-car.y)<4.3&&dl.length){const s2=dl.join('');for(const c of s2)W.dep[c]=1;if(!isHost)queue('d',s2);say(s2.split('').map(c=>NAMES[c]).join('・')+'をワゴンに積み込んだ');P.it=P.it.filter(c=>!'FBK'.includes(c))}}
@@ -1227,7 +1228,7 @@ function playerAnim(m,dt,o){const u=m.userData;if(!u.kf)return;const px=m.positi
   u.armL.rotation.set(Q.aLx,0,Q.aLz);u.armR.rotation.set(Q.aRx,Q.aRy,Q.aRz);u.armL.userData.e.rotation.x=Q.eL;u.armR.userData.e.rotation.x=Q.eR;
   u.gun.visible=!kn;u.kf.visible=kn;m.rotation.x=Q.lean;m.position.y+=Q.bob;u.h.rotation.x=Q.hd+Math.max(-.4,Math.min(.4,(o.pit||0)*.5))}
 function camUpdate(dt){
-  aim+=((keys.Aim&&P.al?1:0)-aim)*Math.min(1,dt*9);camOff=.62-.12*aim;
+  aim+=(((keys.Aim||keys.KeyZ)&&P.al?1:0)-aim)*Math.min(1,dt*9);camOff=.62-.12*aim;
   const base=hOf(P),cp=Math.cos(P.pit),fx=-Math.sin(P.yaw)*cp,fy=Math.sin(P.pit),fz=-Math.cos(P.yaw)*cp,rxs=Math.cos(P.yaw),rzs=-Math.sin(P.yaw);
   let so=Math.max(0,Math.min(camOff,wallDistH(P.x,P.y,rxs,rzs,camOff+.4,P.f)-.32)),d=2.2-1.52*aim;
   {const hl=Math.max(.05,cp),bx=-fx/hl,bz=-fz/hl;for(let tr=0;tr<2;tr++){const px0=P.x+rxs*so,pz0=P.y+rzs*so,bk=wallDistH(px0,pz0,bx,bz,d*hl+.4,P.f);d=Math.max(.05,Math.min(d,(bk-.32)/hl));
